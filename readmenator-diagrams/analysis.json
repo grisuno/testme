@@ -1,0 +1,2927 @@
+{
+ "metadata": {
+  "generated_at": "2026-12-09T04:36:30.259909+00:00",
+  "source_tree_hash": "555eec4c4eb2d5948ae69e3200647a4260f296dfa396b2c65143dde58d7b9785",
+  "repo_name": "testme",
+  "depth_level": 2,
+  "depth_cap": 3,
+  "file_coverage_summary": {
+   "total_files": 27,
+   "analyzed": 27,
+   "not_analyzed": 0,
+   "not_analyzed_by_reason": {}
+  },
+  "tree_spec": {}
+ },
+ "description": "Static architecture map of 27 files (py) in 4 components: src/testme/grounding, src/testme: cli, src/testme/mcp, src/testme: law. Structure is extracted statically without LLM calls; component prose may be enriched locally.",
+ "files": {
+  "conftest.py": {
+   "language": "py",
+   "symbols": 0
+  },
+  "examples/code_mode.py": {
+   "language": "py",
+   "symbols": 0
+  },
+  "examples/suma.py": {
+   "language": "py",
+   "symbols": 2
+  },
+  "src/testme/__init__.py": {
+   "language": "py",
+   "symbols": 0
+  },
+  "src/testme/__main__.py": {
+   "language": "py",
+   "symbols": 0
+  },
+  "src/testme/api.py": {
+   "language": "py",
+   "symbols": 35
+  },
+  "src/testme/audit/__init__.py": {
+   "language": "py",
+   "symbols": 4
+  },
+  "src/testme/cli.py": {
+   "language": "py",
+   "symbols": 11
+  },
+  "src/testme/determinism.py": {
+   "language": "py",
+   "symbols": 10
+  },
+  "src/testme/emit/__init__.py": {
+   "language": "py",
+   "symbols": 3
+  },
+  "src/testme/grounding/__init__.py": {
+   "language": "py",
+   "symbols": 6
+  },
+  "src/testme/law.py": {
+   "language": "py",
+   "symbols": 5
+  },
+  "src/testme/mcp/__init__.py": {
+   "language": "py",
+   "symbols": 0
+  },
+  "src/testme/mcp/__main__.py": {
+   "language": "py",
+   "symbols": 0
+  },
+  "src/testme/mcp/server.py": {
+   "language": "py",
+   "symbols": 3
+  },
+  "src/testme/plugin.py": {
+   "language": "py",
+   "symbols": 4
+  },
+  "src/testme/sandbox.py": {
+   "language": "py",
+   "symbols": 9
+  },
+  "src/testme/tir/__init__.py": {
+   "language": "py",
+   "symbols": 10
+  },
+  "tests/test_api.py": {
+   "language": "py",
+   "symbols": 14
+  },
+  "tests/test_audit.py": {
+   "language": "py",
+   "symbols": 4
+  },
+  "tests/test_cli.py": {
+   "language": "py",
+   "symbols": 8
+  },
+  "tests/test_determinism.py": {
+   "language": "py",
+   "symbols": 5
+  },
+  "tests/test_grounding.py": {
+   "language": "py",
+   "symbols": 4
+  },
+  "tests/test_lean_build.py": {
+   "language": "py",
+   "symbols": 2
+  },
+  "tests/test_mcp.py": {
+   "language": "py",
+   "symbols": 3
+  },
+  "tests/test_plugin.py": {
+   "language": "py",
+   "symbols": 4
+  },
+  "tests/test_sandbox.py": {
+   "language": "py",
+   "symbols": 7
+  }
+ },
+ "methods_index": {
+  "examples/suma.py|examples/suma.py::suma": {
+   "file_path": "examples/suma.py",
+   "qualified_name": "examples/suma.py::suma",
+   "start_line": 4,
+   "end_line": 11,
+   "type": "FUNCTION",
+   "content_hash": "a2373b843fbed752"
+  },
+  "examples/suma.py|examples/suma.py::test_suma_append": {
+   "file_path": "examples/suma.py",
+   "qualified_name": "examples/suma.py::test_suma_append",
+   "start_line": 12,
+   "end_line": 13,
+   "type": "FUNCTION",
+   "content_hash": "b707c09484cd9b97"
+  },
+  "src/testme/api.py|src/testme/api.py::TestmeError": {
+   "file_path": "src/testme/api.py",
+   "qualified_name": "src/testme/api.py::TestmeError",
+   "start_line": 35,
+   "end_line": 35,
+   "type": "CLASS",
+   "content_hash": "971583e4e5ba0dee"
+  },
+  "src/testme/api.py|src/testme/api.py::__init__": {
+   "file_path": "src/testme/api.py",
+   "qualified_name": "src/testme/api.py::__init__",
+   "start_line": 36,
+   "end_line": 41,
+   "type": "FUNCTION",
+   "content_hash": "c4f98572cc3b7dad"
+  },
+  "src/testme/api.py|src/testme/api.py::to_json": {
+   "file_path": "src/testme/api.py",
+   "qualified_name": "src/testme/api.py::to_json",
+   "start_line": 155,
+   "end_line": 163,
+   "type": "FUNCTION",
+   "content_hash": "b4deea67081ef491"
+  },
+  "src/testme/api.py|src/testme/api.py::Location": {
+   "file_path": "src/testme/api.py",
+   "qualified_name": "src/testme/api.py::Location",
+   "start_line": 50,
+   "end_line": 54,
+   "type": "CLASS",
+   "content_hash": "d09324425b80f036"
+  },
+  "src/testme/api.py|src/testme/api.py::Diagnostic": {
+   "file_path": "src/testme/api.py",
+   "qualified_name": "src/testme/api.py::Diagnostic",
+   "start_line": 60,
+   "end_line": 65,
+   "type": "CLASS",
+   "content_hash": "0488a521913e991b"
+  },
+  "src/testme/api.py|src/testme/api.py::Law": {
+   "file_path": "src/testme/api.py",
+   "qualified_name": "src/testme/api.py::Law",
+   "start_line": 76,
+   "end_line": 81,
+   "type": "CLASS",
+   "content_hash": "4049564bb6e17cf0"
+  },
+  "src/testme/api.py|src/testme/api.py::AxiomReport": {
+   "file_path": "src/testme/api.py",
+   "qualified_name": "src/testme/api.py::AxiomReport",
+   "start_line": 92,
+   "end_line": 97,
+   "type": "CLASS",
+   "content_hash": "3dd4678557aa7717"
+  },
+  "src/testme/api.py|src/testme/api.py::GroundingReport": {
+   "file_path": "src/testme/api.py",
+   "qualified_name": "src/testme/api.py::GroundingReport",
+   "start_line": 108,
+   "end_line": 116,
+   "type": "CLASS",
+   "content_hash": "eeef6dff5bcde52e"
+  },
+  "src/testme/api.py|src/testme/api.py::TranslationResult": {
+   "file_path": "src/testme/api.py",
+   "qualified_name": "src/testme/api.py::TranslationResult",
+   "start_line": 130,
+   "end_line": 136,
+   "type": "CLASS",
+   "content_hash": "f1b5e04b415552bf"
+  },
+  "src/testme/api.py|src/testme/api.py::VerifyResult": {
+   "file_path": "src/testme/api.py",
+   "qualified_name": "src/testme/api.py::VerifyResult",
+   "start_line": 148,
+   "end_line": 154,
+   "type": "CLASS",
+   "content_hash": "cf48f23506ee46b5"
+  },
+  "src/testme/api.py|src/testme/api.py::format": {
+   "file_path": "src/testme/api.py",
+   "qualified_name": "src/testme/api.py::format",
+   "start_line": 164,
+   "end_line": 170,
+   "type": "FUNCTION",
+   "content_hash": "2bba3159eb1e4b6f"
+  },
+  "src/testme/api.py|src/testme/api.py::lean_toolchain": {
+   "file_path": "src/testme/api.py",
+   "qualified_name": "src/testme/api.py::lean_toolchain",
+   "start_line": 171,
+   "end_line": 171,
+   "type": "FUNCTION",
+   "content_hash": "3bae0fb73739033b"
+  },
+  "src/testme/api.py|src/testme/api.py::find": {
+   "file_path": "src/testme/api.py",
+   "qualified_name": "src/testme/api.py::find",
+   "start_line": 172,
+   "end_line": 178,
+   "type": "FUNCTION",
+   "content_hash": "fa15efadee69f8b4"
+  },
+  "src/testme/api.py|src/testme/api.py::project_dir": {
+   "file_path": "src/testme/api.py",
+   "qualified_name": "src/testme/api.py::project_dir",
+   "start_line": 179,
+   "end_line": 205,
+   "type": "FUNCTION",
+   "content_hash": "983de12aba1c9030"
+  },
+  "src/testme/api.py|src/testme/api.py::translate": {
+   "file_path": "src/testme/api.py",
+   "qualified_name": "src/testme/api.py::translate",
+   "start_line": 206,
+   "end_line": 222,
+   "type": "FUNCTION",
+   "content_hash": "78fd09d6a53c8426"
+  },
+  "src/testme/api.py|src/testme/api.py::verify": {
+   "file_path": "src/testme/api.py",
+   "qualified_name": "src/testme/api.py::verify",
+   "start_line": 223,
+   "end_line": 306,
+   "type": "FUNCTION",
+   "content_hash": "a25bee30bbbb3ee1"
+  },
+  "src/testme/api.py|src/testme/api.py::check_axioms": {
+   "file_path": "src/testme/api.py",
+   "qualified_name": "src/testme/api.py::check_axioms",
+   "start_line": 307,
+   "end_line": 312,
+   "type": "FUNCTION",
+   "content_hash": "5171319ac86bdc24"
+  },
+  "src/testme/api.py|src/testme/api.py::ground": {
+   "file_path": "src/testme/api.py",
+   "qualified_name": "src/testme/api.py::ground",
+   "start_line": 313,
+   "end_line": 318,
+   "type": "FUNCTION",
+   "content_hash": "7b829131fbb9019a"
+  },
+  "src/testme/api.py|src/testme/api.py::_Cache": {
+   "file_path": "src/testme/api.py",
+   "qualified_name": "src/testme/api.py::_Cache",
+   "start_line": 319,
+   "end_line": 319,
+   "type": "CLASS",
+   "content_hash": "c57b56e9550ebc23"
+  },
+  "src/testme/api.py|src/testme/api.py::root": {
+   "file_path": "src/testme/api.py",
+   "qualified_name": "src/testme/api.py::root",
+   "start_line": 320,
+   "end_line": 322,
+   "type": "FUNCTION",
+   "content_hash": "79ae9800000fd6b3"
+  },
+  "src/testme/api.py|src/testme/api.py::stats": {
+   "file_path": "src/testme/api.py",
+   "qualified_name": "src/testme/api.py::stats",
+   "start_line": 323,
+   "end_line": 329,
+   "type": "FUNCTION",
+   "content_hash": "7efa1471c4d0d5fd"
+  },
+  "src/testme/api.py|src/testme/api.py::invalidate": {
+   "file_path": "src/testme/api.py",
+   "qualified_name": "src/testme/api.py::invalidate",
+   "start_line": 330,
+   "end_line": 338,
+   "type": "FUNCTION",
+   "content_hash": "7338440be80b5094"
+  },
+  "src/testme/api.py|src/testme/api.py::key": {
+   "file_path": "src/testme/api.py",
+   "qualified_name": "src/testme/api.py::key",
+   "start_line": 339,
+   "end_line": 361,
+   "type": "FUNCTION",
+   "content_hash": "7e0f89f3c7b23432"
+  },
+  "src/testme/api.py|src/testme/api.py::_set_emitter": {
+   "file_path": "src/testme/api.py",
+   "qualified_name": "src/testme/api.py::_set_emitter",
+   "start_line": 362,
+   "end_line": 366,
+   "type": "FUNCTION",
+   "content_hash": "c3a6b987957fa9a0"
+  },
+  "src/testme/api.py|src/testme/api.py::emit": {
+   "file_path": "src/testme/api.py",
+   "qualified_name": "src/testme/api.py::emit",
+   "start_line": 367,
+   "end_line": 373,
+   "type": "FUNCTION",
+   "content_hash": "615f9a52020f0ea2"
+  },
+  "src/testme/api.py|src/testme/api.py::export": {
+   "file_path": "src/testme/api.py",
+   "qualified_name": "src/testme/api.py::export",
+   "start_line": 374,
+   "end_line": 381,
+   "type": "FUNCTION",
+   "content_hash": "0852c6244b3cf4fe"
+  },
+  "src/testme/api.py|src/testme/api.py::report": {
+   "file_path": "src/testme/api.py",
+   "qualified_name": "src/testme/api.py::report",
+   "start_line": 382,
+   "end_line": 433,
+   "type": "FUNCTION",
+   "content_hash": "2c08c5693c6f4946"
+  },
+  "src/testme/api.py|src/testme/api.py::help": {
+   "file_path": "src/testme/api.py",
+   "qualified_name": "src/testme/api.py::help",
+   "start_line": 434,
+   "end_line": 449,
+   "type": "FUNCTION",
+   "content_hash": "b859cf213ac00873"
+  },
+  "src/testme/audit/__init__.py|src/testme/audit/__init__.py::AxiomReport": {
+   "file_path": "src/testme/audit/__init__.py",
+   "qualified_name": "src/testme/audit/__init__.py::AxiomReport",
+   "start_line": 25,
+   "end_line": 30,
+   "type": "CLASS",
+   "content_hash": "86674696101b1ce9"
+  },
+  "src/testme/audit/__init__.py|src/testme/audit/__init__.py::to_json": {
+   "file_path": "src/testme/audit/__init__.py",
+   "qualified_name": "src/testme/audit/__init__.py::to_json",
+   "start_line": 31,
+   "end_line": 39,
+   "type": "FUNCTION",
+   "content_hash": "b1713a0eb3b8269c"
+  },
+  "src/testme/audit/__init__.py|src/testme/audit/__init__.py::audit_axioms": {
+   "file_path": "src/testme/audit/__init__.py",
+   "qualified_name": "src/testme/audit/__init__.py::audit_axioms",
+   "start_line": 40,
+   "end_line": 53,
+   "type": "FUNCTION",
+   "content_hash": "3ea28d5c016faee9"
+  },
+  "src/testme/audit/__init__.py|src/testme/audit/__init__.py::audit_lean_source": {
+   "file_path": "src/testme/audit/__init__.py",
+   "qualified_name": "src/testme/audit/__init__.py::audit_lean_source",
+   "start_line": 54,
+   "end_line": 67,
+   "type": "FUNCTION",
+   "content_hash": "31972d992818182a"
+  },
+  "src/testme/cli.py|src/testme/cli.py::_cmd_version": {
+   "file_path": "src/testme/cli.py",
+   "qualified_name": "src/testme/cli.py::_cmd_version",
+   "start_line": 26,
+   "end_line": 30,
+   "type": "FUNCTION",
+   "content_hash": "83948c4f130a62bc"
+  },
+  "src/testme/cli.py|src/testme/cli.py::_cmd_help": {
+   "file_path": "src/testme/cli.py",
+   "qualified_name": "src/testme/cli.py::_cmd_help",
+   "start_line": 31,
+   "end_line": 35,
+   "type": "FUNCTION",
+   "content_hash": "1b5b958144b4a655"
+  },
+  "src/testme/cli.py|src/testme/cli.py::_cmd_translate": {
+   "file_path": "src/testme/cli.py",
+   "qualified_name": "src/testme/cli.py::_cmd_translate",
+   "start_line": 36,
+   "end_line": 52,
+   "type": "FUNCTION",
+   "content_hash": "47c407de1321d961"
+  },
+  "src/testme/cli.py|src/testme/cli.py::_cmd_verify": {
+   "file_path": "src/testme/cli.py",
+   "qualified_name": "src/testme/cli.py::_cmd_verify",
+   "start_line": 53,
+   "end_line": 62,
+   "type": "FUNCTION",
+   "content_hash": "6a17b1e77cf74e70"
+  },
+  "src/testme/cli.py|src/testme/cli.py::_cmd_run": {
+   "file_path": "src/testme/cli.py",
+   "qualified_name": "src/testme/cli.py::_cmd_run",
+   "start_line": 63,
+   "end_line": 75,
+   "type": "FUNCTION",
+   "content_hash": "444fdddcb4f72027"
+  },
+  "src/testme/cli.py|src/testme/cli.py::_cmd_audit": {
+   "file_path": "src/testme/cli.py",
+   "qualified_name": "src/testme/cli.py::_cmd_audit",
+   "start_line": 76,
+   "end_line": 88,
+   "type": "FUNCTION",
+   "content_hash": "73604daf3caacf4c"
+  },
+  "src/testme/cli.py|src/testme/cli.py::_cmd_ground": {
+   "file_path": "src/testme/cli.py",
+   "qualified_name": "src/testme/cli.py::_cmd_ground",
+   "start_line": 89,
+   "end_line": 96,
+   "type": "FUNCTION",
+   "content_hash": "e5b53df0dadac163"
+  },
+  "src/testme/cli.py|src/testme/cli.py::_cmd_cache": {
+   "file_path": "src/testme/cli.py",
+   "qualified_name": "src/testme/cli.py::_cmd_cache",
+   "start_line": 97,
+   "end_line": 104,
+   "type": "FUNCTION",
+   "content_hash": "8b99c065a939e078"
+  },
+  "src/testme/cli.py|src/testme/cli.py::_cmd_mcp": {
+   "file_path": "src/testme/cli.py",
+   "qualified_name": "src/testme/cli.py::_cmd_mcp",
+   "start_line": 105,
+   "end_line": 113,
+   "type": "FUNCTION",
+   "content_hash": "058bd408dd705db0"
+  },
+  "src/testme/cli.py|src/testme/cli.py::build_parser": {
+   "file_path": "src/testme/cli.py",
+   "qualified_name": "src/testme/cli.py::build_parser",
+   "start_line": 114,
+   "end_line": 172,
+   "type": "FUNCTION",
+   "content_hash": "07016a89ab074787"
+  },
+  "src/testme/cli.py|src/testme/cli.py::main": {
+   "file_path": "src/testme/cli.py",
+   "qualified_name": "src/testme/cli.py::main",
+   "start_line": 173,
+   "end_line": 179,
+   "type": "FUNCTION",
+   "content_hash": "61d0070e5fea928d"
+  },
+  "src/testme/determinism.py|src/testme/determinism.py::nfc": {
+   "file_path": "src/testme/determinism.py",
+   "qualified_name": "src/testme/determinism.py::nfc",
+   "start_line": 13,
+   "end_line": 16,
+   "type": "FUNCTION",
+   "content_hash": "5a2dbc6daa3a8140"
+  },
+  "src/testme/determinism.py|src/testme/determinism.py::_normalize": {
+   "file_path": "src/testme/determinism.py",
+   "qualified_name": "src/testme/determinism.py::_normalize",
+   "start_line": 17,
+   "end_line": 26,
+   "type": "FUNCTION",
+   "content_hash": "77261a66623c2074"
+  },
+  "src/testme/determinism.py|src/testme/determinism.py::canonical_json": {
+   "file_path": "src/testme/determinism.py",
+   "qualified_name": "src/testme/determinism.py::canonical_json",
+   "start_line": 27,
+   "end_line": 36,
+   "type": "FUNCTION",
+   "content_hash": "4a51b0247ab83fd9"
+  },
+  "src/testme/determinism.py|src/testme/determinism.py::canonical_bytes": {
+   "file_path": "src/testme/determinism.py",
+   "qualified_name": "src/testme/determinism.py::canonical_bytes",
+   "start_line": 37,
+   "end_line": 40,
+   "type": "FUNCTION",
+   "content_hash": "75a2fa918b96d5d5"
+  },
+  "src/testme/determinism.py|src/testme/determinism.py::sha256_text": {
+   "file_path": "src/testme/determinism.py",
+   "qualified_name": "src/testme/determinism.py::sha256_text",
+   "start_line": 41,
+   "end_line": 44,
+   "type": "FUNCTION",
+   "content_hash": "2c9056c17a0c49f1"
+  },
+  "src/testme/determinism.py|src/testme/determinism.py::sha256_file": {
+   "file_path": "src/testme/determinism.py",
+   "qualified_name": "src/testme/determinism.py::sha256_file",
+   "start_line": 45,
+   "end_line": 52,
+   "type": "FUNCTION",
+   "content_hash": "5bebdad1587353e2"
+  },
+  "src/testme/determinism.py|src/testme/determinism.py::hash_map": {
+   "file_path": "src/testme/determinism.py",
+   "qualified_name": "src/testme/determinism.py::hash_map",
+   "start_line": 53,
+   "end_line": 56,
+   "type": "FUNCTION",
+   "content_hash": "bb02fc03edf1b3ca"
+  },
+  "src/testme/determinism.py|src/testme/determinism.py::cache_key": {
+   "file_path": "src/testme/determinism.py",
+   "qualified_name": "src/testme/determinism.py::cache_key",
+   "start_line": 57,
+   "end_line": 78,
+   "type": "FUNCTION",
+   "content_hash": "aebf30ecb667144a"
+  },
+  "src/testme/determinism.py|src/testme/determinism.py::relative_path": {
+   "file_path": "src/testme/determinism.py",
+   "qualified_name": "src/testme/determinism.py::relative_path",
+   "start_line": 79,
+   "end_line": 87,
+   "type": "FUNCTION",
+   "content_hash": "586c385f5c5bc7ae"
+  },
+  "src/testme/determinism.py|src/testme/determinism.py::platform_fingerprint": {
+   "file_path": "src/testme/determinism.py",
+   "qualified_name": "src/testme/determinism.py::platform_fingerprint",
+   "start_line": 88,
+   "end_line": 96,
+   "type": "FUNCTION",
+   "content_hash": "8ffbbdfa00dc1e5b"
+  },
+  "src/testme/emit/__init__.py|src/testme/emit/__init__.py::EmitResult": {
+   "file_path": "src/testme/emit/__init__.py",
+   "qualified_name": "src/testme/emit/__init__.py::EmitResult",
+   "start_line": 10,
+   "end_line": 14,
+   "type": "CLASS",
+   "content_hash": "bd5fe7bbd0c5059a"
+  },
+  "src/testme/emit/__init__.py|src/testme/emit/__init__.py::to_json": {
+   "file_path": "src/testme/emit/__init__.py",
+   "qualified_name": "src/testme/emit/__init__.py::to_json",
+   "start_line": 15,
+   "end_line": 22,
+   "type": "FUNCTION",
+   "content_hash": "436c876f88e51bf7"
+  },
+  "src/testme/emit/__init__.py|src/testme/emit/__init__.py::emit_module": {
+   "file_path": "src/testme/emit/__init__.py",
+   "qualified_name": "src/testme/emit/__init__.py::emit_module",
+   "start_line": 23,
+   "end_line": 34,
+   "type": "FUNCTION",
+   "content_hash": "828fb22dfd8d384a"
+  },
+  "src/testme/grounding/__init__.py|src/testme/grounding/__init__.py::GroundingReport": {
+   "file_path": "src/testme/grounding/__init__.py",
+   "qualified_name": "src/testme/grounding/__init__.py::GroundingReport",
+   "start_line": 14,
+   "end_line": 22,
+   "type": "CLASS",
+   "content_hash": "6335c0b940c24231"
+  },
+  "src/testme/grounding/__init__.py|src/testme/grounding/__init__.py::to_json": {
+   "file_path": "src/testme/grounding/__init__.py",
+   "qualified_name": "src/testme/grounding/__init__.py::to_json",
+   "start_line": 23,
+   "end_line": 34,
+   "type": "FUNCTION",
+   "content_hash": "d5b980dd3cc9592a"
+  },
+  "src/testme/grounding/__init__.py|src/testme/grounding/__init__.py::capture": {
+   "file_path": "src/testme/grounding/__init__.py",
+   "qualified_name": "src/testme/grounding/__init__.py::capture",
+   "start_line": 35,
+   "end_line": 41,
+   "type": "FUNCTION",
+   "content_hash": "248ba20e751877db"
+  },
+  "src/testme/grounding/__init__.py|src/testme/grounding/__init__.py::differential": {
+   "file_path": "src/testme/grounding/__init__.py",
+   "qualified_name": "src/testme/grounding/__init__.py::differential",
+   "start_line": 42,
+   "end_line": 57,
+   "type": "FUNCTION",
+   "content_hash": "6b28b0b210f54843"
+  },
+  "src/testme/grounding/__init__.py|src/testme/grounding/__init__.py::_int_lists": {
+   "file_path": "src/testme/grounding/__init__.py",
+   "qualified_name": "src/testme/grounding/__init__.py::_int_lists",
+   "start_line": 58,
+   "end_line": 77,
+   "type": "FUNCTION",
+   "content_hash": "f7660443ff86b3f8"
+  },
+  "src/testme/grounding/__init__.py|src/testme/grounding/__init__.py::ground_builtin": {
+   "file_path": "src/testme/grounding/__init__.py",
+   "qualified_name": "src/testme/grounding/__init__.py::ground_builtin",
+   "start_line": 78,
+   "end_line": 123,
+   "type": "FUNCTION",
+   "content_hash": "5bf5edf33897619f"
+  },
+  "src/testme/law.py|src/testme/law.py::Law": {
+   "file_path": "src/testme/law.py",
+   "qualified_name": "src/testme/law.py::Law",
+   "start_line": 17,
+   "end_line": 23,
+   "type": "CLASS",
+   "content_hash": "ebdeef21cc08be35"
+  },
+  "src/testme/law.py|src/testme/law.py::to_api": {
+   "file_path": "src/testme/law.py",
+   "qualified_name": "src/testme/law.py::to_api",
+   "start_line": 24,
+   "end_line": 32,
+   "type": "FUNCTION",
+   "content_hash": "2e6705ae0dfb42bb"
+  },
+  "src/testme/law.py|src/testme/law.py::law": {
+   "file_path": "src/testme/law.py",
+   "qualified_name": "src/testme/law.py::law",
+   "start_line": 33,
+   "end_line": 33,
+   "type": "FUNCTION",
+   "content_hash": "7b866943092b4c59"
+  },
+  "src/testme/law.py|src/testme/law.py::decorate": {
+   "file_path": "src/testme/law.py",
+   "qualified_name": "src/testme/law.py::decorate",
+   "start_line": 34,
+   "end_line": 43,
+   "type": "FUNCTION",
+   "content_hash": "daabbde415e3ba88"
+  },
+  "src/testme/law.py|src/testme/law.py::wrapper": {
+   "file_path": "src/testme/law.py",
+   "qualified_name": "src/testme/law.py::wrapper",
+   "start_line": 44,
+   "end_line": 71,
+   "type": "FUNCTION",
+   "content_hash": "e66b86ee597122ea"
+  },
+  "src/testme/mcp/server.py|src/testme/mcp/server.py::build_server": {
+   "file_path": "src/testme/mcp/server.py",
+   "qualified_name": "src/testme/mcp/server.py::build_server",
+   "start_line": 10,
+   "end_line": 27,
+   "type": "FUNCTION",
+   "content_hash": "35d9547d3c0b6feb"
+  },
+  "src/testme/mcp/server.py|src/testme/mcp/server.py::run": {
+   "file_path": "src/testme/mcp/server.py",
+   "qualified_name": "src/testme/mcp/server.py::run",
+   "start_line": 28,
+   "end_line": 34,
+   "type": "FUNCTION",
+   "content_hash": "81c20e7e17c21efb"
+  },
+  "src/testme/mcp/server.py|src/testme/mcp/server.py::main": {
+   "file_path": "src/testme/mcp/server.py",
+   "qualified_name": "src/testme/mcp/server.py::main",
+   "start_line": 35,
+   "end_line": 40,
+   "type": "FUNCTION",
+   "content_hash": "d18dea5da0c18d03"
+  },
+  "src/testme/plugin.py|src/testme/plugin.py::pytest_addoption": {
+   "file_path": "src/testme/plugin.py",
+   "qualified_name": "src/testme/plugin.py::pytest_addoption",
+   "start_line": 10,
+   "end_line": 25,
+   "type": "FUNCTION",
+   "content_hash": "c3bbc60022a29a9f"
+  },
+  "src/testme/plugin.py|src/testme/plugin.py::pytest_configure": {
+   "file_path": "src/testme/plugin.py",
+   "qualified_name": "src/testme/plugin.py::pytest_configure",
+   "start_line": 26,
+   "end_line": 31,
+   "type": "FUNCTION",
+   "content_hash": "c07b8470dbbc2119"
+  },
+  "src/testme/plugin.py|src/testme/plugin.py::pytest_unconfigure": {
+   "file_path": "src/testme/plugin.py",
+   "qualified_name": "src/testme/plugin.py::pytest_unconfigure",
+   "start_line": 32,
+   "end_line": 36,
+   "type": "FUNCTION",
+   "content_hash": "cf1ac32195ed4429"
+  },
+  "src/testme/plugin.py|src/testme/plugin.py::pytest_collection_modifyitems": {
+   "file_path": "src/testme/plugin.py",
+   "qualified_name": "src/testme/plugin.py::pytest_collection_modifyitems",
+   "start_line": 37,
+   "end_line": 43,
+   "type": "FUNCTION",
+   "content_hash": "b8db40a5ac2778fe"
+  },
+  "src/testme/sandbox.py|src/testme/sandbox.py::RunResult": {
+   "file_path": "src/testme/sandbox.py",
+   "qualified_name": "src/testme/sandbox.py::RunResult",
+   "start_line": 80,
+   "end_line": 88,
+   "type": "CLASS",
+   "content_hash": "f27d183058637a6c"
+  },
+  "src/testme/sandbox.py|src/testme/sandbox.py::to_json": {
+   "file_path": "src/testme/sandbox.py",
+   "qualified_name": "src/testme/sandbox.py::to_json",
+   "start_line": 89,
+   "end_line": 100,
+   "type": "FUNCTION",
+   "content_hash": "37e0c1b4995b9639"
+  },
+  "src/testme/sandbox.py|src/testme/sandbox.py::preflight": {
+   "file_path": "src/testme/sandbox.py",
+   "qualified_name": "src/testme/sandbox.py::preflight",
+   "start_line": 101,
+   "end_line": 114,
+   "type": "FUNCTION",
+   "content_hash": "2e1df2582b997bfb"
+  },
+  "src/testme/sandbox.py|src/testme/sandbox.py::add": {
+   "file_path": "src/testme/sandbox.py",
+   "qualified_name": "src/testme/sandbox.py::add",
+   "start_line": 115,
+   "end_line": 146,
+   "type": "FUNCTION",
+   "content_hash": "dbf907f9dbc61356"
+  },
+  "src/testme/sandbox.py|src/testme/sandbox.py::_environment": {
+   "file_path": "src/testme/sandbox.py",
+   "qualified_name": "src/testme/sandbox.py::_environment",
+   "start_line": 147,
+   "end_line": 161,
+   "type": "FUNCTION",
+   "content_hash": "bbb32cab95c0ba6e"
+  },
+  "src/testme/sandbox.py|src/testme/sandbox.py::_limits": {
+   "file_path": "src/testme/sandbox.py",
+   "qualified_name": "src/testme/sandbox.py::_limits",
+   "start_line": 162,
+   "end_line": 162,
+   "type": "FUNCTION",
+   "content_hash": "bb8323f5c2274703"
+  },
+  "src/testme/sandbox.py|src/testme/sandbox.py::apply": {
+   "file_path": "src/testme/sandbox.py",
+   "qualified_name": "src/testme/sandbox.py::apply",
+   "start_line": 163,
+   "end_line": 174,
+   "type": "FUNCTION",
+   "content_hash": "71f8e40c372034d3"
+  },
+  "src/testme/sandbox.py|src/testme/sandbox.py::_decode": {
+   "file_path": "src/testme/sandbox.py",
+   "qualified_name": "src/testme/sandbox.py::_decode",
+   "start_line": 175,
+   "end_line": 182,
+   "type": "FUNCTION",
+   "content_hash": "3565c0440f98f4e2"
+  },
+  "src/testme/sandbox.py|src/testme/sandbox.py::run_code": {
+   "file_path": "src/testme/sandbox.py",
+   "qualified_name": "src/testme/sandbox.py::run_code",
+   "start_line": 183,
+   "end_line": 264,
+   "type": "FUNCTION",
+   "content_hash": "5a5da628efa09591"
+  },
+  "src/testme/tir/__init__.py|src/testme/tir/__init__.py::_location": {
+   "file_path": "src/testme/tir/__init__.py",
+   "qualified_name": "src/testme/tir/__init__.py::_location",
+   "start_line": 148,
+   "end_line": 155,
+   "type": "FUNCTION",
+   "content_hash": "ab23638669f9a933"
+  },
+  "src/testme/tir/__init__.py|src/testme/tir/__init__.py::_diagnostic": {
+   "file_path": "src/testme/tir/__init__.py",
+   "qualified_name": "src/testme/tir/__init__.py::_diagnostic",
+   "start_line": 156,
+   "end_line": 159,
+   "type": "FUNCTION",
+   "content_hash": "7c4499cc149dc44e"
+  },
+  "src/testme/tir/__init__.py|src/testme/tir/__init__.py::_dedupe": {
+   "file_path": "src/testme/tir/__init__.py",
+   "qualified_name": "src/testme/tir/__init__.py::_dedupe",
+   "start_line": 160,
+   "end_line": 170,
+   "type": "FUNCTION",
+   "content_hash": "4d1f7ca571806c33"
+  },
+  "src/testme/tir/__init__.py|src/testme/tir/__init__.py::_is_law_decorator": {
+   "file_path": "src/testme/tir/__init__.py",
+   "qualified_name": "src/testme/tir/__init__.py::_is_law_decorator",
+   "start_line": 171,
+   "end_line": 178,
+   "type": "FUNCTION",
+   "content_hash": "7a002768c9583ff1"
+  },
+  "src/testme/tir/__init__.py|src/testme/tir/__init__.py::_check_function": {
+   "file_path": "src/testme/tir/__init__.py",
+   "qualified_name": "src/testme/tir/__init__.py::_check_function",
+   "start_line": 179,
+   "end_line": 235,
+   "type": "FUNCTION",
+   "content_hash": "ea4d9e43063018c2"
+  },
+  "src/testme/tir/__init__.py|src/testme/tir/__init__.py::_check_call": {
+   "file_path": "src/testme/tir/__init__.py",
+   "qualified_name": "src/testme/tir/__init__.py::_check_call",
+   "start_line": 236,
+   "end_line": 276,
+   "type": "FUNCTION",
+   "content_hash": "f070199263e5f54c"
+  },
+  "src/testme/tir/__init__.py|src/testme/tir/__init__.py::_expr": {
+   "file_path": "src/testme/tir/__init__.py",
+   "qualified_name": "src/testme/tir/__init__.py::_expr",
+   "start_line": 277,
+   "end_line": 354,
+   "type": "FUNCTION",
+   "content_hash": "2e235ccb7d0f04c5"
+  },
+  "src/testme/tir/__init__.py|src/testme/tir/__init__.py::_statement": {
+   "file_path": "src/testme/tir/__init__.py",
+   "qualified_name": "src/testme/tir/__init__.py::_statement",
+   "start_line": 355,
+   "end_line": 400,
+   "type": "FUNCTION",
+   "content_hash": "0f4232f86afc8e14"
+  },
+  "src/testme/tir/__init__.py|src/testme/tir/__init__.py::_function": {
+   "file_path": "src/testme/tir/__init__.py",
+   "qualified_name": "src/testme/tir/__init__.py::_function",
+   "start_line": 401,
+   "end_line": 414,
+   "type": "FUNCTION",
+   "content_hash": "df835e2c8c144815"
+  },
+  "src/testme/tir/__init__.py|src/testme/tir/__init__.py::translate_source": {
+   "file_path": "src/testme/tir/__init__.py",
+   "qualified_name": "src/testme/tir/__init__.py::translate_source",
+   "start_line": 415,
+   "end_line": 484,
+   "type": "FUNCTION",
+   "content_hash": "9884914b43fe8bd3"
+  },
+  "tests/test_api.py|tests/test_api.py::test_translate_pure_function": {
+   "file_path": "tests/test_api.py",
+   "qualified_name": "tests/test_api.py::test_translate_pure_function",
+   "start_line": 5,
+   "end_line": 13,
+   "type": "FUNCTION",
+   "content_hash": "035849c79dc28e21"
+  },
+  "tests/test_api.py|tests/test_api.py::test_translate_from_path": {
+   "file_path": "tests/test_api.py",
+   "qualified_name": "tests/test_api.py::test_translate_from_path",
+   "start_line": 14,
+   "end_line": 21,
+   "type": "FUNCTION",
+   "content_hash": "95c7c201097fb126"
+  },
+  "tests/test_api.py|tests/test_api.py::test_reject_impure_builtin": {
+   "file_path": "tests/test_api.py",
+   "qualified_name": "tests/test_api.py::test_reject_impure_builtin",
+   "start_line": 22,
+   "end_line": 28,
+   "type": "FUNCTION",
+   "content_hash": "aa050512d5446acf"
+  },
+  "tests/test_api.py|tests/test_api.py::test_reject_foreign_import": {
+   "file_path": "tests/test_api.py",
+   "qualified_name": "tests/test_api.py::test_reject_foreign_import",
+   "start_line": 29,
+   "end_line": 34,
+   "type": "FUNCTION",
+   "content_hash": "6121da8787fffed7"
+  },
+  "tests/test_api.py|tests/test_api.py::test_reject_mutation": {
+   "file_path": "tests/test_api.py",
+   "qualified_name": "tests/test_api.py::test_reject_mutation",
+   "start_line": 35,
+   "end_line": 40,
+   "type": "FUNCTION",
+   "content_hash": "b0f9120866bf4513"
+  },
+  "tests/test_api.py|tests/test_api.py::test_reject_class": {
+   "file_path": "tests/test_api.py",
+   "qualified_name": "tests/test_api.py::test_reject_class",
+   "start_line": 41,
+   "end_line": 45,
+   "type": "FUNCTION",
+   "content_hash": "ab0a83648d0568dc"
+  },
+  "tests/test_api.py|tests/test_api.py::test_reject_syntax_error": {
+   "file_path": "tests/test_api.py",
+   "qualified_name": "tests/test_api.py::test_reject_syntax_error",
+   "start_line": 46,
+   "end_line": 51,
+   "type": "FUNCTION",
+   "content_hash": "fadde2a981c64d55"
+  },
+  "tests/test_api.py|tests/test_api.py::test_reject_unknown_callable": {
+   "file_path": "tests/test_api.py",
+   "qualified_name": "tests/test_api.py::test_reject_unknown_callable",
+   "start_line": 52,
+   "end_line": 57,
+   "type": "FUNCTION",
+   "content_hash": "25cef306fcb66fd7"
+  },
+  "tests/test_api.py|tests/test_api.py::test_verify_is_structured_and_deterministic": {
+   "file_path": "tests/test_api.py",
+   "qualified_name": "tests/test_api.py::test_verify_is_structured_and_deterministic",
+   "start_line": 58,
+   "end_line": 68,
+   "type": "FUNCTION",
+   "content_hash": "0340dd74ee14aede"
+  },
+  "tests/test_api.py|tests/test_api.py::test_receipt_shape_matches_schema_contract": {
+   "file_path": "tests/test_api.py",
+   "qualified_name": "tests/test_api.py::test_receipt_shape_matches_schema_contract",
+   "start_line": 69,
+   "end_line": 84,
+   "type": "FUNCTION",
+   "content_hash": "f7097776df3a534f"
+  },
+  "tests/test_api.py|tests/test_api.py::test_verify_reports_missing_proof": {
+   "file_path": "tests/test_api.py",
+   "qualified_name": "tests/test_api.py::test_verify_reports_missing_proof",
+   "start_line": 85,
+   "end_line": 89,
+   "type": "FUNCTION",
+   "content_hash": "334fa1fdcd7bcf5f"
+  },
+  "tests/test_api.py|tests/test_api.py::test_check_axioms": {
+   "file_path": "tests/test_api.py",
+   "qualified_name": "tests/test_api.py::test_check_axioms",
+   "start_line": 90,
+   "end_line": 94,
+   "type": "FUNCTION",
+   "content_hash": "72346f3842a2b0fa"
+  },
+  "tests/test_api.py|tests/test_api.py::test_cache_stats": {
+   "file_path": "tests/test_api.py",
+   "qualified_name": "tests/test_api.py::test_cache_stats",
+   "start_line": 95,
+   "end_line": 103,
+   "type": "FUNCTION",
+   "content_hash": "410a833ac03e1e90"
+  },
+  "tests/test_api.py|tests/test_api.py::test_help_topics": {
+   "file_path": "tests/test_api.py",
+   "qualified_name": "tests/test_api.py::test_help_topics",
+   "start_line": 104,
+   "end_line": 107,
+   "type": "FUNCTION",
+   "content_hash": "8270d51c7262e41a"
+  },
+  "tests/test_audit.py|tests/test_audit.py::test_allowed_axioms": {
+   "file_path": "tests/test_audit.py",
+   "qualified_name": "tests/test_audit.py::test_allowed_axioms",
+   "start_line": 4,
+   "end_line": 9,
+   "type": "FUNCTION",
+   "content_hash": "c1887b28ea9a4af4"
+  },
+  "tests/test_audit.py|tests/test_audit.py::test_forbidden_axiom": {
+   "file_path": "tests/test_audit.py",
+   "qualified_name": "tests/test_audit.py::test_forbidden_axiom",
+   "start_line": 10,
+   "end_line": 16,
+   "type": "FUNCTION",
+   "content_hash": "72bca3b48df5e5e0"
+  },
+  "tests/test_audit.py|tests/test_audit.py::test_lean_source_patterns": {
+   "file_path": "tests/test_audit.py",
+   "qualified_name": "tests/test_audit.py::test_lean_source_patterns",
+   "start_line": 17,
+   "end_line": 24,
+   "type": "FUNCTION",
+   "content_hash": "c58fd3ddb780cd57"
+  },
+  "tests/test_audit.py|tests/test_audit.py::test_lean_source_clean": {
+   "file_path": "tests/test_audit.py",
+   "qualified_name": "tests/test_audit.py::test_lean_source_clean",
+   "start_line": 25,
+   "end_line": 26,
+   "type": "FUNCTION",
+   "content_hash": "3e7bccae36b6104c"
+  },
+  "tests/test_cli.py|tests/test_cli.py::test_version": {
+   "file_path": "tests/test_cli.py",
+   "qualified_name": "tests/test_cli.py::test_version",
+   "start_line": 6,
+   "end_line": 10,
+   "type": "FUNCTION",
+   "content_hash": "74c5f235eef58b97"
+  },
+  "tests/test_cli.py|tests/test_cli.py::test_help_topic": {
+   "file_path": "tests/test_cli.py",
+   "qualified_name": "tests/test_cli.py::test_help_topic",
+   "start_line": 11,
+   "end_line": 16,
+   "type": "FUNCTION",
+   "content_hash": "f41c619d58694585"
+  },
+  "tests/test_cli.py|tests/test_cli.py::test_translate_ok": {
+   "file_path": "tests/test_cli.py",
+   "qualified_name": "tests/test_cli.py::test_translate_ok",
+   "start_line": 17,
+   "end_line": 25,
+   "type": "FUNCTION",
+   "content_hash": "6280b572080c0081"
+  },
+  "tests/test_cli.py|tests/test_cli.py::test_translate_rejected": {
+   "file_path": "tests/test_cli.py",
+   "qualified_name": "tests/test_cli.py::test_translate_rejected",
+   "start_line": 26,
+   "end_line": 32,
+   "type": "FUNCTION",
+   "content_hash": "0a40187ebe24706c"
+  },
+  "tests/test_cli.py|tests/test_cli.py::test_verify_prints_receipt": {
+   "file_path": "tests/test_cli.py",
+   "qualified_name": "tests/test_cli.py::test_verify_prints_receipt",
+   "start_line": 33,
+   "end_line": 39,
+   "type": "FUNCTION",
+   "content_hash": "20f35793314d7d20"
+  },
+  "tests/test_cli.py|tests/test_cli.py::test_audit_lean": {
+   "file_path": "tests/test_cli.py",
+   "qualified_name": "tests/test_cli.py::test_audit_lean",
+   "start_line": 40,
+   "end_line": 47,
+   "type": "FUNCTION",
+   "content_hash": "b24b696598ee9b0d"
+  },
+  "tests/test_cli.py|tests/test_cli.py::test_ground_unknown": {
+   "file_path": "tests/test_cli.py",
+   "qualified_name": "tests/test_cli.py::test_ground_unknown",
+   "start_line": 48,
+   "end_line": 53,
+   "type": "FUNCTION",
+   "content_hash": "18f37412315d66e4"
+  },
+  "tests/test_cli.py|tests/test_cli.py::test_cache_stats": {
+   "file_path": "tests/test_cli.py",
+   "qualified_name": "tests/test_cli.py::test_cache_stats",
+   "start_line": 54,
+   "end_line": 57,
+   "type": "FUNCTION",
+   "content_hash": "421d1e5fc37094e7"
+  },
+  "tests/test_determinism.py|tests/test_determinism.py::test_canonical_json_sorts_keys_and_normalizes_unicode": {
+   "file_path": "tests/test_determinism.py",
+   "qualified_name": "tests/test_determinism.py::test_canonical_json_sorts_keys_and_normalizes_unicode",
+   "start_line": 4,
+   "end_line": 7,
+   "type": "FUNCTION",
+   "content_hash": "412ffd4d48f92735"
+  },
+  "tests/test_determinism.py|tests/test_determinism.py::test_canonical_json_rejects_nan": {
+   "file_path": "tests/test_determinism.py",
+   "qualified_name": "tests/test_determinism.py::test_canonical_json_rejects_nan",
+   "start_line": 8,
+   "end_line": 14,
+   "type": "FUNCTION",
+   "content_hash": "ca0d792ec76ce3f1"
+  },
+  "tests/test_determinism.py|tests/test_determinism.py::test_cache_key_is_stable": {
+   "file_path": "tests/test_determinism.py",
+   "qualified_name": "tests/test_determinism.py::test_cache_key_is_stable",
+   "start_line": 15,
+   "end_line": 25,
+   "type": "FUNCTION",
+   "content_hash": "54bdd7b6209d0f05"
+  },
+  "tests/test_determinism.py|tests/test_determinism.py::test_cache_key_changes_with_proof": {
+   "file_path": "tests/test_determinism.py",
+   "qualified_name": "tests/test_determinism.py::test_cache_key_changes_with_proof",
+   "start_line": 26,
+   "end_line": 35,
+   "type": "FUNCTION",
+   "content_hash": "1d9f8c103265aa91"
+  },
+  "tests/test_determinism.py|tests/test_determinism.py::test_sha256_file": {
+   "file_path": "tests/test_determinism.py",
+   "qualified_name": "tests/test_determinism.py::test_sha256_file",
+   "start_line": 36,
+   "end_line": 39,
+   "type": "FUNCTION",
+   "content_hash": "a44a800579f5fe72"
+  },
+  "tests/test_grounding.py|tests/test_grounding.py::test_differential_detects_divergence": {
+   "file_path": "tests/test_grounding.py",
+   "qualified_name": "tests/test_grounding.py::test_differential_detects_divergence",
+   "start_line": 4,
+   "end_line": 10,
+   "type": "FUNCTION",
+   "content_hash": "168a8e93c933334c"
+  },
+  "tests/test_grounding.py|tests/test_grounding.py::test_ground_without_lean_is_explicit": {
+   "file_path": "tests/test_grounding.py",
+   "qualified_name": "tests/test_grounding.py::test_ground_without_lean_is_explicit",
+   "start_line": 11,
+   "end_line": 16,
+   "type": "FUNCTION",
+   "content_hash": "6ef12adc4907a689"
+  },
+  "tests/test_grounding.py|tests/test_grounding.py::test_ground_with_reference_model": {
+   "file_path": "tests/test_grounding.py",
+   "qualified_name": "tests/test_grounding.py::test_ground_with_reference_model",
+   "start_line": 17,
+   "end_line": 22,
+   "type": "FUNCTION",
+   "content_hash": "d15fae2ce84495f6"
+  },
+  "tests/test_grounding.py|tests/test_grounding.py::test_ground_unknown_builtin": {
+   "file_path": "tests/test_grounding.py",
+   "qualified_name": "tests/test_grounding.py::test_ground_unknown_builtin",
+   "start_line": 23,
+   "end_line": 25,
+   "type": "FUNCTION",
+   "content_hash": "b33a5756b505c6fc"
+  },
+  "tests/test_lean_build.py|tests/test_lean_build.py::_lake": {
+   "file_path": "tests/test_lean_build.py",
+   "qualified_name": "tests/test_lean_build.py::_lake",
+   "start_line": 10,
+   "end_line": 18,
+   "type": "FUNCTION",
+   "content_hash": "9c6b827e99ce7b41"
+  },
+  "tests/test_lean_build.py|tests/test_lean_build.py::test_lean_library_builds": {
+   "file_path": "tests/test_lean_build.py",
+   "qualified_name": "tests/test_lean_build.py::test_lean_library_builds",
+   "start_line": 19,
+   "end_line": 27,
+   "type": "FUNCTION",
+   "content_hash": "e47514206ec73a0e"
+  },
+  "tests/test_mcp.py|tests/test_mcp.py::test_single_run_tool": {
+   "file_path": "tests/test_mcp.py",
+   "qualified_name": "tests/test_mcp.py::test_single_run_tool",
+   "start_line": 7,
+   "end_line": 12,
+   "type": "FUNCTION",
+   "content_hash": "88fa4e1646d09d18"
+  },
+  "tests/test_mcp.py|tests/test_mcp.py::test_run_tool_executes_code_mode": {
+   "file_path": "tests/test_mcp.py",
+   "qualified_name": "tests/test_mcp.py::test_run_tool_executes_code_mode",
+   "start_line": 13,
+   "end_line": 25,
+   "type": "FUNCTION",
+   "content_hash": "2da6e90719cb6902"
+  },
+  "tests/test_mcp.py|tests/test_mcp.py::test_run_tool_reports_sandbox_violation": {
+   "file_path": "tests/test_mcp.py",
+   "qualified_name": "tests/test_mcp.py::test_run_tool_reports_sandbox_violation",
+   "start_line": 26,
+   "end_line": 31,
+   "type": "FUNCTION",
+   "content_hash": "7db0d5d367ef8100"
+  },
+  "tests/test_plugin.py|tests/test_plugin.py::sample_law": {
+   "file_path": "tests/test_plugin.py",
+   "qualified_name": "tests/test_plugin.py::sample_law",
+   "start_line": 7,
+   "end_line": 10,
+   "type": "FUNCTION",
+   "content_hash": "22f232e71e5d174d"
+  },
+  "tests/test_plugin.py|tests/test_plugin.py::test_metadata": {
+   "file_path": "tests/test_plugin.py",
+   "qualified_name": "tests/test_plugin.py::test_metadata",
+   "start_line": 11,
+   "end_line": 18,
+   "type": "FUNCTION",
+   "content_hash": "aac1a59ee89413ce"
+  },
+  "tests/test_plugin.py|tests/test_plugin.py::test_skips_without_verify": {
+   "file_path": "tests/test_plugin.py",
+   "qualified_name": "tests/test_plugin.py::test_skips_without_verify",
+   "start_line": 19,
+   "end_line": 24,
+   "type": "FUNCTION",
+   "content_hash": "c60e55d389445bb5"
+  },
+  "tests/test_plugin.py|tests/test_plugin.py::test_verify_mode_without_toolchain_skips": {
+   "file_path": "tests/test_plugin.py",
+   "qualified_name": "tests/test_plugin.py::test_verify_mode_without_toolchain_skips",
+   "start_line": 25,
+   "end_line": 28,
+   "type": "FUNCTION",
+   "content_hash": "7c3f79147b85baf7"
+  },
+  "tests/test_sandbox.py|tests/test_sandbox.py::test_run_emits_canonical_value": {
+   "file_path": "tests/test_sandbox.py",
+   "qualified_name": "tests/test_sandbox.py::test_run_emits_canonical_value",
+   "start_line": 4,
+   "end_line": 9,
+   "type": "FUNCTION",
+   "content_hash": "0a6a4b94b134848a"
+  },
+  "tests/test_sandbox.py|tests/test_sandbox.py::test_blocks_open": {
+   "file_path": "tests/test_sandbox.py",
+   "qualified_name": "tests/test_sandbox.py::test_blocks_open",
+   "start_line": 10,
+   "end_line": 16,
+   "type": "FUNCTION",
+   "content_hash": "cfbecdaf91e456f8"
+  },
+  "tests/test_sandbox.py|tests/test_sandbox.py::test_blocks_foreign_import": {
+   "file_path": "tests/test_sandbox.py",
+   "qualified_name": "tests/test_sandbox.py::test_blocks_foreign_import",
+   "start_line": 17,
+   "end_line": 21,
+   "type": "FUNCTION",
+   "content_hash": "e8c832689a5c9623"
+  },
+  "tests/test_sandbox.py|tests/test_sandbox.py::test_blocks_dunder_access": {
+   "file_path": "tests/test_sandbox.py",
+   "qualified_name": "tests/test_sandbox.py::test_blocks_dunder_access",
+   "start_line": 22,
+   "end_line": 26,
+   "type": "FUNCTION",
+   "content_hash": "1bd9950acccf4411"
+  },
+  "tests/test_sandbox.py|tests/test_sandbox.py::test_user_exception_is_reported": {
+   "file_path": "tests/test_sandbox.py",
+   "qualified_name": "tests/test_sandbox.py::test_user_exception_is_reported",
+   "start_line": 27,
+   "end_line": 33,
+   "type": "FUNCTION",
+   "content_hash": "acdf79c60d039fc7"
+  },
+  "tests/test_sandbox.py|tests/test_sandbox.py::test_syntax_error_is_structured": {
+   "file_path": "tests/test_sandbox.py",
+   "qualified_name": "tests/test_sandbox.py::test_syntax_error_is_structured",
+   "start_line": 34,
+   "end_line": 39,
+   "type": "FUNCTION",
+   "content_hash": "413ba6a309fc9b7c"
+  },
+  "tests/test_sandbox.py|tests/test_sandbox.py::test_timeout_is_bounded": {
+   "file_path": "tests/test_sandbox.py",
+   "qualified_name": "tests/test_sandbox.py::test_timeout_is_bounded",
+   "start_line": 40,
+   "end_line": 43,
+   "type": "FUNCTION",
+   "content_hash": "1fc6e9a5684b9618"
+  }
+ },
+ "components": [
+  {
+   "name": "src/testme/grounding",
+   "description": "src/testme/grounding groups 6 files (py) around TestmeError, __init__, to_json, Location, to_json.",
+   "key_entities": [
+    {
+     "qualified_name": "src/testme/api.py::TestmeError",
+     "reference_file": "src/testme/api.py",
+     "reference_start_line": 35,
+     "reference_end_line": 35
+    },
+    {
+     "qualified_name": "src/testme/api.py::__init__",
+     "reference_file": "src/testme/api.py",
+     "reference_start_line": 36,
+     "reference_end_line": 41
+    },
+    {
+     "qualified_name": "src/testme/api.py::to_json",
+     "reference_file": "src/testme/api.py",
+     "reference_start_line": 42,
+     "reference_end_line": 49
+    },
+    {
+     "qualified_name": "src/testme/api.py::Location",
+     "reference_file": "src/testme/api.py",
+     "reference_start_line": 50,
+     "reference_end_line": 54
+    },
+    {
+     "qualified_name": "src/testme/api.py::to_json",
+     "reference_file": "src/testme/api.py",
+     "reference_start_line": 55,
+     "reference_end_line": 59
+    },
+    {
+     "qualified_name": "src/testme/api.py::Diagnostic",
+     "reference_file": "src/testme/api.py",
+     "reference_start_line": 60,
+     "reference_end_line": 65
+    },
+    {
+     "qualified_name": "src/testme/api.py::to_json",
+     "reference_file": "src/testme/api.py",
+     "reference_start_line": 66,
+     "reference_end_line": 75
+    },
+    {
+     "qualified_name": "src/testme/api.py::Law",
+     "reference_file": "src/testme/api.py",
+     "reference_start_line": 76,
+     "reference_end_line": 81
+    }
+   ],
+   "source_cluster_ids": [],
+   "file_methods": [
+    {
+     "file_path": "examples/code_mode.py",
+     "methods": []
+    },
+    {
+     "file_path": "src/testme/api.py",
+     "methods": [
+      "src/testme/api.py::TestmeError",
+      "src/testme/api.py::__init__",
+      "src/testme/api.py::to_json",
+      "src/testme/api.py::Location",
+      "src/testme/api.py::to_json",
+      "src/testme/api.py::Diagnostic",
+      "src/testme/api.py::to_json",
+      "src/testme/api.py::Law",
+      "src/testme/api.py::to_json",
+      "src/testme/api.py::AxiomReport",
+      "src/testme/api.py::to_json",
+      "src/testme/api.py::GroundingReport",
+      "src/testme/api.py::to_json",
+      "src/testme/api.py::TranslationResult",
+      "src/testme/api.py::to_json",
+      "src/testme/api.py::VerifyResult",
+      "src/testme/api.py::to_json",
+      "src/testme/api.py::format",
+      "src/testme/api.py::lean_toolchain",
+      "src/testme/api.py::find",
+      "src/testme/api.py::project_dir",
+      "src/testme/api.py::translate",
+      "src/testme/api.py::verify",
+      "src/testme/api.py::check_axioms",
+      "src/testme/api.py::ground",
+      "src/testme/api.py::_Cache",
+      "src/testme/api.py::root",
+      "src/testme/api.py::stats",
+      "src/testme/api.py::invalidate",
+      "src/testme/api.py::key",
+      "src/testme/api.py::_set_emitter",
+      "src/testme/api.py::emit",
+      "src/testme/api.py::export",
+      "src/testme/api.py::report",
+      "src/testme/api.py::help"
+     ]
+    },
+    {
+     "file_path": "src/testme/audit/__init__.py",
+     "methods": [
+      "src/testme/audit/__init__.py::AxiomReport",
+      "src/testme/audit/__init__.py::to_json",
+      "src/testme/audit/__init__.py::audit_axioms",
+      "src/testme/audit/__init__.py::audit_lean_source"
+     ]
+    },
+    {
+     "file_path": "src/testme/emit/__init__.py",
+     "methods": [
+      "src/testme/emit/__init__.py::EmitResult",
+      "src/testme/emit/__init__.py::to_json",
+      "src/testme/emit/__init__.py::emit_module"
+     ]
+    },
+    {
+     "file_path": "src/testme/grounding/__init__.py",
+     "methods": [
+      "src/testme/grounding/__init__.py::GroundingReport",
+      "src/testme/grounding/__init__.py::to_json",
+      "src/testme/grounding/__init__.py::capture",
+      "src/testme/grounding/__init__.py::differential",
+      "src/testme/grounding/__init__.py::_int_lists",
+      "src/testme/grounding/__init__.py::ground_builtin"
+     ]
+    },
+    {
+     "file_path": "src/testme/tir/__init__.py",
+     "methods": [
+      "src/testme/tir/__init__.py::_location",
+      "src/testme/tir/__init__.py::_diagnostic",
+      "src/testme/tir/__init__.py::_dedupe",
+      "src/testme/tir/__init__.py::_is_law_decorator",
+      "src/testme/tir/__init__.py::_check_function",
+      "src/testme/tir/__init__.py::_check_call",
+      "src/testme/tir/__init__.py::_expr",
+      "src/testme/tir/__init__.py::_statement",
+      "src/testme/tir/__init__.py::_function",
+      "src/testme/tir/__init__.py::translate_source"
+     ]
+    }
+   ],
+   "component_id": "1",
+   "can_expand": true,
+   "components": [
+    {
+     "name": "examples",
+     "description": "examples groups 1 files (py).",
+     "key_entities": [],
+     "source_cluster_ids": [],
+     "file_methods": [
+      {
+       "file_path": "examples/code_mode.py",
+       "methods": []
+      }
+     ],
+     "component_id": "1.1",
+     "can_expand": false,
+     "components": [],
+     "components_relations": [],
+     "layer": "utility",
+     "symbol_count": 0,
+     "top_symbols": [],
+     "top_symbols_more": 0
+    },
+    {
+     "name": "src",
+     "description": "src groups 5 files (py) around TestmeError, __init__, to_json, Location, to_json.",
+     "key_entities": [
+      {
+       "qualified_name": "src/testme/api.py::TestmeError",
+       "reference_file": "src/testme/api.py",
+       "reference_start_line": 35,
+       "reference_end_line": 35
+      },
+      {
+       "qualified_name": "src/testme/api.py::__init__",
+       "reference_file": "src/testme/api.py",
+       "reference_start_line": 36,
+       "reference_end_line": 41
+      },
+      {
+       "qualified_name": "src/testme/api.py::to_json",
+       "reference_file": "src/testme/api.py",
+       "reference_start_line": 42,
+       "reference_end_line": 49
+      },
+      {
+       "qualified_name": "src/testme/api.py::Location",
+       "reference_file": "src/testme/api.py",
+       "reference_start_line": 50,
+       "reference_end_line": 54
+      },
+      {
+       "qualified_name": "src/testme/api.py::to_json",
+       "reference_file": "src/testme/api.py",
+       "reference_start_line": 55,
+       "reference_end_line": 59
+      },
+      {
+       "qualified_name": "src/testme/api.py::Diagnostic",
+       "reference_file": "src/testme/api.py",
+       "reference_start_line": 60,
+       "reference_end_line": 65
+      },
+      {
+       "qualified_name": "src/testme/api.py::to_json",
+       "reference_file": "src/testme/api.py",
+       "reference_start_line": 66,
+       "reference_end_line": 75
+      },
+      {
+       "qualified_name": "src/testme/api.py::Law",
+       "reference_file": "src/testme/api.py",
+       "reference_start_line": 76,
+       "reference_end_line": 81
+      }
+     ],
+     "source_cluster_ids": [],
+     "file_methods": [
+      {
+       "file_path": "src/testme/api.py",
+       "methods": [
+        "src/testme/api.py::TestmeError",
+        "src/testme/api.py::__init__",
+        "src/testme/api.py::to_json",
+        "src/testme/api.py::Location",
+        "src/testme/api.py::to_json",
+        "src/testme/api.py::Diagnostic",
+        "src/testme/api.py::to_json",
+        "src/testme/api.py::Law",
+        "src/testme/api.py::to_json",
+        "src/testme/api.py::AxiomReport",
+        "src/testme/api.py::to_json",
+        "src/testme/api.py::GroundingReport",
+        "src/testme/api.py::to_json",
+        "src/testme/api.py::TranslationResult",
+        "src/testme/api.py::to_json",
+        "src/testme/api.py::VerifyResult",
+        "src/testme/api.py::to_json",
+        "src/testme/api.py::format",
+        "src/testme/api.py::lean_toolchain",
+        "src/testme/api.py::find",
+        "src/testme/api.py::project_dir",
+        "src/testme/api.py::translate",
+        "src/testme/api.py::verify",
+        "src/testme/api.py::check_axioms",
+        "src/testme/api.py::ground",
+        "src/testme/api.py::_Cache",
+        "src/testme/api.py::root",
+        "src/testme/api.py::stats",
+        "src/testme/api.py::invalidate",
+        "src/testme/api.py::key",
+        "src/testme/api.py::_set_emitter",
+        "src/testme/api.py::emit",
+        "src/testme/api.py::export",
+        "src/testme/api.py::report",
+        "src/testme/api.py::help"
+       ]
+      },
+      {
+       "file_path": "src/testme/audit/__init__.py",
+       "methods": [
+        "src/testme/audit/__init__.py::AxiomReport",
+        "src/testme/audit/__init__.py::to_json",
+        "src/testme/audit/__init__.py::audit_axioms",
+        "src/testme/audit/__init__.py::audit_lean_source"
+       ]
+      },
+      {
+       "file_path": "src/testme/emit/__init__.py",
+       "methods": [
+        "src/testme/emit/__init__.py::EmitResult",
+        "src/testme/emit/__init__.py::to_json",
+        "src/testme/emit/__init__.py::emit_module"
+       ]
+      },
+      {
+       "file_path": "src/testme/grounding/__init__.py",
+       "methods": [
+        "src/testme/grounding/__init__.py::GroundingReport",
+        "src/testme/grounding/__init__.py::to_json",
+        "src/testme/grounding/__init__.py::capture",
+        "src/testme/grounding/__init__.py::differential",
+        "src/testme/grounding/__init__.py::_int_lists",
+        "src/testme/grounding/__init__.py::ground_builtin"
+       ]
+      },
+      {
+       "file_path": "src/testme/tir/__init__.py",
+       "methods": [
+        "src/testme/tir/__init__.py::_location",
+        "src/testme/tir/__init__.py::_diagnostic",
+        "src/testme/tir/__init__.py::_dedupe",
+        "src/testme/tir/__init__.py::_is_law_decorator",
+        "src/testme/tir/__init__.py::_check_function",
+        "src/testme/tir/__init__.py::_check_call",
+        "src/testme/tir/__init__.py::_expr",
+        "src/testme/tir/__init__.py::_statement",
+        "src/testme/tir/__init__.py::_function",
+        "src/testme/tir/__init__.py::translate_source"
+       ]
+      }
+     ],
+     "component_id": "1.2",
+     "can_expand": false,
+     "components": [],
+     "components_relations": [],
+     "layer": "testing",
+     "symbol_count": 58,
+     "top_symbols": [
+      {
+       "n": "TestmeError",
+       "k": "class"
+      },
+      {
+       "n": "__init__",
+       "k": "method"
+      },
+      {
+       "n": "to_json",
+       "k": "method"
+      }
+     ],
+     "top_symbols_more": 43
+    }
+   ],
+   "components_relations": [
+    {
+     "relation": "calls into",
+     "src_name": "examples",
+     "dst_name": "src",
+     "evidence": "1 imports, 3 calls across the boundary",
+     "import_count": 1,
+     "call_count": 3,
+     "key_edges": [
+      {
+       "source": "examples/code_mode.py|examples/code_mode.py",
+       "target": "src/testme/api.py|src/testme/api.py::translate",
+       "call_sites": [
+        {
+         "line": 8,
+         "column": 9
+        }
+       ],
+       "description": ""
+      },
+      {
+       "source": "examples/code_mode.py|examples/code_mode.py",
+       "target": "src/testme/api.py|src/testme/api.py::emit",
+       "call_sites": [
+        {
+         "line": 9,
+         "column": 0
+        }
+       ],
+       "description": ""
+      },
+      {
+       "source": "examples/code_mode.py|examples/code_mode.py",
+       "target": "src/testme/api.py|src/testme/api.py::to_json",
+       "call_sites": [
+        {
+         "line": 9,
+         "column": 8
+        }
+       ],
+       "description": ""
+      }
+     ],
+     "src_id": "1.1",
+     "dst_id": "1.2",
+     "is_static": true,
+     "all_edges": [
+      {
+       "source": "examples/code_mode.py|examples/code_mode.py",
+       "target": "src/testme/api.py|src/testme/api.py::translate",
+       "call_sites": [
+        {
+         "line": 8,
+         "column": 9
+        }
+       ],
+       "description": ""
+      },
+      {
+       "source": "examples/code_mode.py|examples/code_mode.py",
+       "target": "src/testme/api.py|src/testme/api.py::emit",
+       "call_sites": [
+        {
+         "line": 9,
+         "column": 0
+        }
+       ],
+       "description": ""
+      },
+      {
+       "source": "examples/code_mode.py|examples/code_mode.py",
+       "target": "src/testme/api.py|src/testme/api.py::to_json",
+       "call_sites": [
+        {
+         "line": 9,
+         "column": 8
+        }
+       ],
+       "description": ""
+      }
+     ]
+    }
+   ],
+   "layer": "testing",
+   "symbol_count": 58,
+   "top_symbols": [
+    {
+     "n": "TestmeError",
+     "k": "class"
+    },
+    {
+     "n": "__init__",
+     "k": "method"
+    },
+    {
+     "n": "to_json",
+     "k": "method"
+    }
+   ],
+   "top_symbols_more": 43,
+   "hub": true
+  },
+  {
+   "name": "src/testme: cli",
+   "description": "src/testme: cli groups 5 files (py) around RunResult, to_json, preflight, add, _environment.",
+   "key_entities": [
+    {
+     "qualified_name": "src/testme/sandbox.py::RunResult",
+     "reference_file": "src/testme/sandbox.py",
+     "reference_start_line": 80,
+     "reference_end_line": 88
+    },
+    {
+     "qualified_name": "src/testme/sandbox.py::to_json",
+     "reference_file": "src/testme/sandbox.py",
+     "reference_start_line": 89,
+     "reference_end_line": 100
+    },
+    {
+     "qualified_name": "src/testme/sandbox.py::preflight",
+     "reference_file": "src/testme/sandbox.py",
+     "reference_start_line": 101,
+     "reference_end_line": 114
+    },
+    {
+     "qualified_name": "src/testme/sandbox.py::add",
+     "reference_file": "src/testme/sandbox.py",
+     "reference_start_line": 115,
+     "reference_end_line": 146
+    },
+    {
+     "qualified_name": "src/testme/sandbox.py::_environment",
+     "reference_file": "src/testme/sandbox.py",
+     "reference_start_line": 147,
+     "reference_end_line": 161
+    },
+    {
+     "qualified_name": "src/testme/sandbox.py::_limits",
+     "reference_file": "src/testme/sandbox.py",
+     "reference_start_line": 162,
+     "reference_end_line": 162
+    },
+    {
+     "qualified_name": "src/testme/sandbox.py::apply",
+     "reference_file": "src/testme/sandbox.py",
+     "reference_start_line": 163,
+     "reference_end_line": 174
+    },
+    {
+     "qualified_name": "src/testme/sandbox.py::_decode",
+     "reference_file": "src/testme/sandbox.py",
+     "reference_start_line": 175,
+     "reference_end_line": 182
+    }
+   ],
+   "source_cluster_ids": [],
+   "file_methods": [
+    {
+     "file_path": "src/testme/__main__.py",
+     "methods": []
+    },
+    {
+     "file_path": "src/testme/cli.py",
+     "methods": [
+      "src/testme/cli.py::_cmd_version",
+      "src/testme/cli.py::_cmd_help",
+      "src/testme/cli.py::_cmd_translate",
+      "src/testme/cli.py::_cmd_verify",
+      "src/testme/cli.py::_cmd_run",
+      "src/testme/cli.py::_cmd_audit",
+      "src/testme/cli.py::_cmd_ground",
+      "src/testme/cli.py::_cmd_cache",
+      "src/testme/cli.py::_cmd_mcp",
+      "src/testme/cli.py::build_parser",
+      "src/testme/cli.py::main"
+     ]
+    },
+    {
+     "file_path": "src/testme/sandbox.py",
+     "methods": [
+      "src/testme/sandbox.py::RunResult",
+      "src/testme/sandbox.py::to_json",
+      "src/testme/sandbox.py::preflight",
+      "src/testme/sandbox.py::add",
+      "src/testme/sandbox.py::_environment",
+      "src/testme/sandbox.py::_limits",
+      "src/testme/sandbox.py::apply",
+      "src/testme/sandbox.py::_decode",
+      "src/testme/sandbox.py::run_code"
+     ]
+    },
+    {
+     "file_path": "tests/test_cli.py",
+     "methods": [
+      "tests/test_cli.py::test_version",
+      "tests/test_cli.py::test_help_topic",
+      "tests/test_cli.py::test_translate_ok",
+      "tests/test_cli.py::test_translate_rejected",
+      "tests/test_cli.py::test_verify_prints_receipt",
+      "tests/test_cli.py::test_audit_lean",
+      "tests/test_cli.py::test_ground_unknown",
+      "tests/test_cli.py::test_cache_stats"
+     ]
+    },
+    {
+     "file_path": "tests/test_sandbox.py",
+     "methods": [
+      "tests/test_sandbox.py::test_run_emits_canonical_value",
+      "tests/test_sandbox.py::test_blocks_open",
+      "tests/test_sandbox.py::test_blocks_foreign_import",
+      "tests/test_sandbox.py::test_blocks_dunder_access",
+      "tests/test_sandbox.py::test_user_exception_is_reported",
+      "tests/test_sandbox.py::test_syntax_error_is_structured",
+      "tests/test_sandbox.py::test_timeout_is_bounded"
+     ]
+    }
+   ],
+   "component_id": "2",
+   "can_expand": false,
+   "components": [],
+   "components_relations": [],
+   "layer": "testing",
+   "symbol_count": 35,
+   "top_symbols": [
+    {
+     "n": "RunResult",
+     "k": "class"
+    },
+    {
+     "n": "to_json",
+     "k": "method"
+    },
+    {
+     "n": "preflight",
+     "k": "function"
+    }
+   ],
+   "top_symbols_more": 32,
+   "hub": false
+  },
+  {
+   "name": "src/testme/mcp",
+   "description": "src/testme/mcp groups 4 files (py) around build_server, run, main, nfc, _normalize.",
+   "key_entities": [
+    {
+     "qualified_name": "src/testme/mcp/server.py::build_server",
+     "reference_file": "src/testme/mcp/server.py",
+     "reference_start_line": 10,
+     "reference_end_line": 27
+    },
+    {
+     "qualified_name": "src/testme/mcp/server.py::run",
+     "reference_file": "src/testme/mcp/server.py",
+     "reference_start_line": 28,
+     "reference_end_line": 34
+    },
+    {
+     "qualified_name": "src/testme/mcp/server.py::main",
+     "reference_file": "src/testme/mcp/server.py",
+     "reference_start_line": 35,
+     "reference_end_line": 40
+    },
+    {
+     "qualified_name": "src/testme/determinism.py::nfc",
+     "reference_file": "src/testme/determinism.py",
+     "reference_start_line": 13,
+     "reference_end_line": 16
+    },
+    {
+     "qualified_name": "src/testme/determinism.py::_normalize",
+     "reference_file": "src/testme/determinism.py",
+     "reference_start_line": 17,
+     "reference_end_line": 26
+    },
+    {
+     "qualified_name": "src/testme/determinism.py::canonical_json",
+     "reference_file": "src/testme/determinism.py",
+     "reference_start_line": 27,
+     "reference_end_line": 36
+    },
+    {
+     "qualified_name": "src/testme/determinism.py::canonical_bytes",
+     "reference_file": "src/testme/determinism.py",
+     "reference_start_line": 37,
+     "reference_end_line": 40
+    },
+    {
+     "qualified_name": "src/testme/determinism.py::sha256_text",
+     "reference_file": "src/testme/determinism.py",
+     "reference_start_line": 41,
+     "reference_end_line": 44
+    }
+   ],
+   "source_cluster_ids": [],
+   "file_methods": [
+    {
+     "file_path": "src/testme/determinism.py",
+     "methods": [
+      "src/testme/determinism.py::nfc",
+      "src/testme/determinism.py::_normalize",
+      "src/testme/determinism.py::canonical_json",
+      "src/testme/determinism.py::canonical_bytes",
+      "src/testme/determinism.py::sha256_text",
+      "src/testme/determinism.py::sha256_file",
+      "src/testme/determinism.py::hash_map",
+      "src/testme/determinism.py::cache_key",
+      "src/testme/determinism.py::relative_path",
+      "src/testme/determinism.py::platform_fingerprint"
+     ]
+    },
+    {
+     "file_path": "src/testme/mcp/__main__.py",
+     "methods": []
+    },
+    {
+     "file_path": "src/testme/mcp/server.py",
+     "methods": [
+      "src/testme/mcp/server.py::build_server",
+      "src/testme/mcp/server.py::run",
+      "src/testme/mcp/server.py::main"
+     ]
+    },
+    {
+     "file_path": "tests/test_mcp.py",
+     "methods": [
+      "tests/test_mcp.py::test_single_run_tool",
+      "tests/test_mcp.py::test_run_tool_executes_code_mode",
+      "tests/test_mcp.py::test_run_tool_reports_sandbox_violation"
+     ]
+    }
+   ],
+   "component_id": "3",
+   "can_expand": false,
+   "components": [],
+   "components_relations": [],
+   "layer": "testing",
+   "symbol_count": 16,
+   "top_symbols": [
+    {
+     "n": "build_server",
+     "k": "function"
+    },
+    {
+     "n": "run",
+     "k": "function"
+    },
+    {
+     "n": "main",
+     "k": "function"
+    }
+   ],
+   "top_symbols_more": 13,
+   "hub": false
+  },
+  {
+   "name": "src/testme: law",
+   "description": "src/testme: law groups 3 files (py) around Law, to_api, law, decorate, wrapper.",
+   "key_entities": [
+    {
+     "qualified_name": "src/testme/law.py::Law",
+     "reference_file": "src/testme/law.py",
+     "reference_start_line": 17,
+     "reference_end_line": 23
+    },
+    {
+     "qualified_name": "src/testme/law.py::to_api",
+     "reference_file": "src/testme/law.py",
+     "reference_start_line": 24,
+     "reference_end_line": 32
+    },
+    {
+     "qualified_name": "src/testme/law.py::law",
+     "reference_file": "src/testme/law.py",
+     "reference_start_line": 33,
+     "reference_end_line": 33
+    },
+    {
+     "qualified_name": "src/testme/law.py::decorate",
+     "reference_file": "src/testme/law.py",
+     "reference_start_line": 34,
+     "reference_end_line": 43
+    },
+    {
+     "qualified_name": "src/testme/law.py::wrapper",
+     "reference_file": "src/testme/law.py",
+     "reference_start_line": 44,
+     "reference_end_line": 71
+    },
+    {
+     "qualified_name": "tests/test_plugin.py::sample_law",
+     "reference_file": "tests/test_plugin.py",
+     "reference_start_line": 7,
+     "reference_end_line": 10
+    },
+    {
+     "qualified_name": "tests/test_plugin.py::test_metadata",
+     "reference_file": "tests/test_plugin.py",
+     "reference_start_line": 11,
+     "reference_end_line": 18
+    },
+    {
+     "qualified_name": "tests/test_plugin.py::test_skips_without_verify",
+     "reference_file": "tests/test_plugin.py",
+     "reference_start_line": 19,
+     "reference_end_line": 24
+    }
+   ],
+   "source_cluster_ids": [],
+   "file_methods": [
+    {
+     "file_path": "src/testme/__init__.py",
+     "methods": []
+    },
+    {
+     "file_path": "src/testme/law.py",
+     "methods": [
+      "src/testme/law.py::Law",
+      "src/testme/law.py::to_api",
+      "src/testme/law.py::law",
+      "src/testme/law.py::decorate",
+      "src/testme/law.py::wrapper"
+     ]
+    },
+    {
+     "file_path": "tests/test_plugin.py",
+     "methods": [
+      "tests/test_plugin.py::sample_law",
+      "tests/test_plugin.py::test_metadata",
+      "tests/test_plugin.py::test_skips_without_verify",
+      "tests/test_plugin.py::test_verify_mode_without_toolchain_skips"
+     ]
+    }
+   ],
+   "component_id": "4",
+   "can_expand": false,
+   "components": [],
+   "components_relations": [],
+   "layer": "testing",
+   "symbol_count": 9,
+   "top_symbols": [
+    {
+     "n": "Law",
+     "k": "class"
+    },
+    {
+     "n": "to_api",
+     "k": "method"
+    },
+    {
+     "n": "law",
+     "k": "function"
+    }
+   ],
+   "top_symbols_more": 6,
+   "hub": false
+  }
+ ],
+ "components_relations": [
+  {
+   "relation": "calls into",
+   "src_name": "src/testme/grounding",
+   "dst_name": "src/testme: cli",
+   "evidence": "0 imports, 2 calls across the boundary",
+   "import_count": 0,
+   "call_count": 2,
+   "key_edges": [
+    {
+     "source": "src/testme/tir/__init__.py|src/testme/tir/__init__.py::_dedupe",
+     "target": "src/testme/sandbox.py|src/testme/sandbox.py::add",
+     "call_sites": [
+      {
+       "line": 166,
+       "column": 12
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "src/testme/tir/__init__.py|src/testme/tir/__init__.py::_check_function",
+     "target": "src/testme/sandbox.py|src/testme/sandbox.py::add",
+     "call_sites": [
+      {
+       "line": 231,
+       "column": 20
+      }
+     ],
+     "description": ""
+    }
+   ],
+   "src_id": "1",
+   "dst_id": "2",
+   "is_static": true,
+   "all_edges": [
+    {
+     "source": "src/testme/tir/__init__.py|src/testme/tir/__init__.py::_dedupe",
+     "target": "src/testme/sandbox.py|src/testme/sandbox.py::add",
+     "call_sites": [
+      {
+       "line": 166,
+       "column": 12
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "src/testme/tir/__init__.py|src/testme/tir/__init__.py::_check_function",
+     "target": "src/testme/sandbox.py|src/testme/sandbox.py::add",
+     "call_sites": [
+      {
+       "line": 231,
+       "column": 20
+      }
+     ],
+     "description": ""
+    }
+   ]
+  },
+  {
+   "relation": "calls into",
+   "src_name": "src/testme/grounding",
+   "dst_name": "src/testme/mcp",
+   "evidence": "0 imports, 9 calls across the boundary",
+   "import_count": 0,
+   "call_count": 9,
+   "key_edges": [
+    {
+     "source": "src/testme/api.py|src/testme/api.py::to_json",
+     "target": "src/testme/determinism.py|src/testme/determinism.py::sha256_text",
+     "call_sites": [
+      {
+       "line": 87,
+       "column": 28
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "src/testme/api.py|src/testme/api.py::lean_toolchain",
+     "target": "src/testme/mcp/server.py|src/testme/mcp/server.py::run",
+     "call_sites": [
+      {
+       "line": 191,
+       "column": 24
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "src/testme/api.py|src/testme/api.py::verify",
+     "target": "src/testme/determinism.py|src/testme/determinism.py::relative_path",
+     "call_sites": [
+      {
+       "line": 237,
+       "column": 20
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "src/testme/api.py|src/testme/api.py::verify",
+     "target": "src/testme/determinism.py|src/testme/determinism.py::sha256_file",
+     "call_sites": [
+      {
+       "line": 237,
+       "column": 47
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "src/testme/api.py|src/testme/api.py::verify",
+     "target": "src/testme/determinism.py|src/testme/determinism.py::cache_key",
+     "call_sites": [
+      {
+       "line": 273,
+       "column": 21
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "src/testme/api.py|src/testme/api.py::verify",
+     "target": "src/testme/determinism.py|src/testme/determinism.py::sha256_text",
+     "call_sites": [
+      {
+       "line": 288,
+       "column": 31
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "src/testme/api.py|src/testme/api.py::verify",
+     "target": "src/testme/determinism.py|src/testme/determinism.py::canonical_json",
+     "call_sites": [
+      {
+       "line": 289,
+       "column": 8
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "src/testme/api.py|src/testme/api.py::key",
+     "target": "src/testme/determinism.py|src/testme/determinism.py::cache_key",
+     "call_sites": [
+      {
+       "line": 348,
+       "column": 15
+      }
+     ],
+     "description": ""
+    }
+   ],
+   "src_id": "1",
+   "dst_id": "3",
+   "is_static": true,
+   "all_edges": [
+    {
+     "source": "src/testme/api.py|src/testme/api.py::to_json",
+     "target": "src/testme/determinism.py|src/testme/determinism.py::sha256_text",
+     "call_sites": [
+      {
+       "line": 87,
+       "column": 28
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "src/testme/api.py|src/testme/api.py::lean_toolchain",
+     "target": "src/testme/mcp/server.py|src/testme/mcp/server.py::run",
+     "call_sites": [
+      {
+       "line": 191,
+       "column": 24
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "src/testme/api.py|src/testme/api.py::verify",
+     "target": "src/testme/determinism.py|src/testme/determinism.py::relative_path",
+     "call_sites": [
+      {
+       "line": 237,
+       "column": 20
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "src/testme/api.py|src/testme/api.py::verify",
+     "target": "src/testme/determinism.py|src/testme/determinism.py::sha256_file",
+     "call_sites": [
+      {
+       "line": 237,
+       "column": 47
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "src/testme/api.py|src/testme/api.py::verify",
+     "target": "src/testme/determinism.py|src/testme/determinism.py::cache_key",
+     "call_sites": [
+      {
+       "line": 273,
+       "column": 21
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "src/testme/api.py|src/testme/api.py::verify",
+     "target": "src/testme/determinism.py|src/testme/determinism.py::sha256_text",
+     "call_sites": [
+      {
+       "line": 288,
+       "column": 31
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "src/testme/api.py|src/testme/api.py::verify",
+     "target": "src/testme/determinism.py|src/testme/determinism.py::canonical_json",
+     "call_sites": [
+      {
+       "line": 289,
+       "column": 8
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "src/testme/api.py|src/testme/api.py::key",
+     "target": "src/testme/determinism.py|src/testme/determinism.py::cache_key",
+     "call_sites": [
+      {
+       "line": 348,
+       "column": 15
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "src/testme/api.py|src/testme/api.py::emit",
+     "target": "src/testme/determinism.py|src/testme/determinism.py::canonical_json",
+     "call_sites": [
+      {
+       "line": 371,
+       "column": 14
+      }
+     ],
+     "description": ""
+    }
+   ]
+  },
+  {
+   "relation": "calls into",
+   "src_name": "src/testme: cli",
+   "dst_name": "src/testme/grounding",
+   "evidence": "1 imports, 12 calls across the boundary",
+   "import_count": 1,
+   "call_count": 12,
+   "key_edges": [
+    {
+     "source": "src/testme/cli.py|src/testme/cli.py::_cmd_help",
+     "target": "src/testme/api.py|src/testme/api.py::help",
+     "call_sites": [
+      {
+       "line": 32,
+       "column": 29
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "src/testme/cli.py|src/testme/cli.py::_cmd_translate",
+     "target": "src/testme/api.py|src/testme/api.py::translate",
+     "call_sites": [
+      {
+       "line": 37,
+       "column": 13
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "src/testme/cli.py|src/testme/cli.py::_cmd_verify",
+     "target": "src/testme/api.py|src/testme/api.py::verify",
+     "call_sites": [
+      {
+       "line": 58,
+       "column": 13
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "src/testme/cli.py|src/testme/cli.py::_cmd_audit",
+     "target": "src/testme/audit/__init__.py|src/testme/audit/__init__.py::audit_axioms",
+     "call_sites": [
+      {
+       "line": 82,
+       "column": 17
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "src/testme/cli.py|src/testme/cli.py::_cmd_audit",
+     "target": "src/testme/audit/__init__.py|src/testme/audit/__init__.py::audit_lean_source",
+     "call_sites": [
+      {
+       "line": 84,
+       "column": 17
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "src/testme/cli.py|src/testme/cli.py::_cmd_ground",
+     "target": "src/testme/api.py|src/testme/api.py::ground",
+     "call_sites": [
+      {
+       "line": 90,
+       "column": 13
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "src/testme/cli.py|src/testme/cli.py::_cmd_cache",
+     "target": "src/testme/api.py|src/testme/api.py::stats",
+     "call_sites": [
+      {
+       "line": 99,
+       "column": 33
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "src/testme/cli.py|src/testme/cli.py::_cmd_cache",
+     "target": "src/testme/api.py|src/testme/api.py::invalidate",
+     "call_sites": [
+      {
+       "line": 101,
+       "column": 33
+      }
+     ],
+     "description": ""
+    }
+   ],
+   "src_id": "2",
+   "dst_id": "1",
+   "is_static": true,
+   "all_edges": [
+    {
+     "source": "src/testme/cli.py|src/testme/cli.py::_cmd_help",
+     "target": "src/testme/api.py|src/testme/api.py::help",
+     "call_sites": [
+      {
+       "line": 32,
+       "column": 29
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "src/testme/cli.py|src/testme/cli.py::_cmd_translate",
+     "target": "src/testme/api.py|src/testme/api.py::translate",
+     "call_sites": [
+      {
+       "line": 37,
+       "column": 13
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "src/testme/cli.py|src/testme/cli.py::_cmd_verify",
+     "target": "src/testme/api.py|src/testme/api.py::verify",
+     "call_sites": [
+      {
+       "line": 58,
+       "column": 13
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "src/testme/cli.py|src/testme/cli.py::_cmd_audit",
+     "target": "src/testme/audit/__init__.py|src/testme/audit/__init__.py::audit_axioms",
+     "call_sites": [
+      {
+       "line": 82,
+       "column": 17
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "src/testme/cli.py|src/testme/cli.py::_cmd_audit",
+     "target": "src/testme/audit/__init__.py|src/testme/audit/__init__.py::audit_lean_source",
+     "call_sites": [
+      {
+       "line": 84,
+       "column": 17
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "src/testme/cli.py|src/testme/cli.py::_cmd_ground",
+     "target": "src/testme/api.py|src/testme/api.py::ground",
+     "call_sites": [
+      {
+       "line": 90,
+       "column": 13
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "src/testme/cli.py|src/testme/cli.py::_cmd_cache",
+     "target": "src/testme/api.py|src/testme/api.py::stats",
+     "call_sites": [
+      {
+       "line": 99,
+       "column": 33
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "src/testme/cli.py|src/testme/cli.py::_cmd_cache",
+     "target": "src/testme/api.py|src/testme/api.py::invalidate",
+     "call_sites": [
+      {
+       "line": 101,
+       "column": 33
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "src/testme/sandbox.py|src/testme/sandbox.py::preflight",
+     "target": "src/testme/api.py|src/testme/api.py::Diagnostic",
+     "call_sites": [
+      {
+       "line": 106,
+       "column": 12
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "src/testme/sandbox.py|src/testme/sandbox.py::preflight",
+     "target": "src/testme/api.py|src/testme/api.py::Location",
+     "call_sites": [
+      {
+       "line": 109,
+       "column": 16
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "src/testme/sandbox.py|src/testme/sandbox.py::add",
+     "target": "src/testme/api.py|src/testme/api.py::Diagnostic",
+     "call_sites": [
+      {
+       "line": 117,
+       "column": 12
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "src/testme/sandbox.py|src/testme/sandbox.py::add",
+     "target": "src/testme/api.py|src/testme/api.py::Location",
+     "call_sites": [
+      {
+       "line": 120,
+       "column": 16
+      }
+     ],
+     "description": ""
+    }
+   ]
+  },
+  {
+   "relation": "calls into",
+   "src_name": "src/testme: cli",
+   "dst_name": "src/testme/mcp",
+   "evidence": "1 imports, 10 calls across the boundary",
+   "import_count": 1,
+   "call_count": 10,
+   "key_edges": [
+    {
+     "source": "src/testme/cli.py|src/testme/cli.py::_cmd_help",
+     "target": "src/testme/determinism.py|src/testme/determinism.py::canonical_json",
+     "call_sites": [
+      {
+       "line": 32,
+       "column": 10
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "src/testme/cli.py|src/testme/cli.py::_cmd_translate",
+     "target": "src/testme/determinism.py|src/testme/determinism.py::canonical_json",
+     "call_sites": [
+      {
+       "line": 39,
+       "column": 14
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "src/testme/cli.py|src/testme/cli.py::_cmd_verify",
+     "target": "src/testme/determinism.py|src/testme/determinism.py::canonical_json",
+     "call_sites": [
+      {
+       "line": 59,
+       "column": 10
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "src/testme/cli.py|src/testme/cli.py::_cmd_run",
+     "target": "src/testme/determinism.py|src/testme/determinism.py::canonical_json",
+     "call_sites": [
+      {
+       "line": 68,
+       "column": 10
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "src/testme/cli.py|src/testme/cli.py::_cmd_audit",
+     "target": "src/testme/determinism.py|src/testme/determinism.py::canonical_json",
+     "call_sites": [
+      {
+       "line": 85,
+       "column": 10
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "src/testme/cli.py|src/testme/cli.py::_cmd_ground",
+     "target": "src/testme/determinism.py|src/testme/determinism.py::canonical_json",
+     "call_sites": [
+      {
+       "line": 91,
+       "column": 10
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "src/testme/cli.py|src/testme/cli.py::_cmd_cache",
+     "target": "src/testme/determinism.py|src/testme/determinism.py::canonical_json",
+     "call_sites": [
+      {
+       "line": 99,
+       "column": 14
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "src/testme/cli.py|src/testme/cli.py::_cmd_cache",
+     "target": "src/testme/determinism.py|src/testme/determinism.py::canonical_json",
+     "call_sites": [
+      {
+       "line": 101,
+       "column": 14
+      }
+     ],
+     "description": ""
+    }
+   ],
+   "src_id": "2",
+   "dst_id": "3",
+   "is_static": true,
+   "all_edges": [
+    {
+     "source": "src/testme/cli.py|src/testme/cli.py::_cmd_help",
+     "target": "src/testme/determinism.py|src/testme/determinism.py::canonical_json",
+     "call_sites": [
+      {
+       "line": 32,
+       "column": 10
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "src/testme/cli.py|src/testme/cli.py::_cmd_translate",
+     "target": "src/testme/determinism.py|src/testme/determinism.py::canonical_json",
+     "call_sites": [
+      {
+       "line": 39,
+       "column": 14
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "src/testme/cli.py|src/testme/cli.py::_cmd_verify",
+     "target": "src/testme/determinism.py|src/testme/determinism.py::canonical_json",
+     "call_sites": [
+      {
+       "line": 59,
+       "column": 10
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "src/testme/cli.py|src/testme/cli.py::_cmd_run",
+     "target": "src/testme/determinism.py|src/testme/determinism.py::canonical_json",
+     "call_sites": [
+      {
+       "line": 68,
+       "column": 10
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "src/testme/cli.py|src/testme/cli.py::_cmd_audit",
+     "target": "src/testme/determinism.py|src/testme/determinism.py::canonical_json",
+     "call_sites": [
+      {
+       "line": 85,
+       "column": 10
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "src/testme/cli.py|src/testme/cli.py::_cmd_ground",
+     "target": "src/testme/determinism.py|src/testme/determinism.py::canonical_json",
+     "call_sites": [
+      {
+       "line": 91,
+       "column": 10
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "src/testme/cli.py|src/testme/cli.py::_cmd_cache",
+     "target": "src/testme/determinism.py|src/testme/determinism.py::canonical_json",
+     "call_sites": [
+      {
+       "line": 99,
+       "column": 14
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "src/testme/cli.py|src/testme/cli.py::_cmd_cache",
+     "target": "src/testme/determinism.py|src/testme/determinism.py::canonical_json",
+     "call_sites": [
+      {
+       "line": 101,
+       "column": 14
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "src/testme/sandbox.py|src/testme/sandbox.py::run_code",
+     "target": "src/testme/determinism.py|src/testme/determinism.py::canonical_bytes",
+     "call_sites": [
+      {
+       "line": 207,
+       "column": 14
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "src/testme/sandbox.py|src/testme/sandbox.py::run_code",
+     "target": "src/testme/mcp/server.py|src/testme/mcp/server.py::run",
+     "call_sites": [
+      {
+       "line": 212,
+       "column": 19
+      }
+     ],
+     "description": ""
+    }
+   ]
+  },
+  {
+   "relation": "calls into",
+   "src_name": "src/testme/mcp",
+   "dst_name": "src/testme: cli",
+   "evidence": "1 imports, 2 calls across the boundary",
+   "import_count": 1,
+   "call_count": 2,
+   "key_edges": [
+    {
+     "source": "src/testme/mcp/server.py|src/testme/mcp/server.py::run",
+     "target": "src/testme/sandbox.py|src/testme/sandbox.py::run_code",
+     "call_sites": [
+      {
+       "line": 29,
+       "column": 17
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "src/testme/mcp/server.py|src/testme/mcp/server.py::run",
+     "target": "src/testme/sandbox.py|src/testme/sandbox.py::to_json",
+     "call_sites": [
+      {
+       "line": 30,
+       "column": 30
+      }
+     ],
+     "description": ""
+    }
+   ],
+   "src_id": "3",
+   "dst_id": "2",
+   "is_static": true,
+   "all_edges": [
+    {
+     "source": "src/testme/mcp/server.py|src/testme/mcp/server.py::run",
+     "target": "src/testme/sandbox.py|src/testme/sandbox.py::run_code",
+     "call_sites": [
+      {
+       "line": 29,
+       "column": 17
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "src/testme/mcp/server.py|src/testme/mcp/server.py::run",
+     "target": "src/testme/sandbox.py|src/testme/sandbox.py::to_json",
+     "call_sites": [
+      {
+       "line": 30,
+       "column": 30
+      }
+     ],
+     "description": ""
+    }
+   ]
+  },
+  {
+   "relation": "calls into",
+   "src_name": "src/testme: law",
+   "dst_name": "src/testme/grounding",
+   "evidence": "0 imports, 1 calls across the boundary",
+   "import_count": 0,
+   "call_count": 1,
+   "key_edges": [
+    {
+     "source": "src/testme/law.py|src/testme/law.py::wrapper",
+     "target": "src/testme/api.py|src/testme/api.py::verify",
+     "call_sites": [
+      {
+       "line": 46,
+       "column": 25
+      }
+     ],
+     "description": ""
+    }
+   ],
+   "src_id": "4",
+   "dst_id": "1",
+   "is_static": true,
+   "all_edges": [
+    {
+     "source": "src/testme/law.py|src/testme/law.py::wrapper",
+     "target": "src/testme/api.py|src/testme/api.py::verify",
+     "call_sites": [
+      {
+       "line": 46,
+       "column": 25
+      }
+     ],
+     "description": ""
+    }
+   ]
+  },
+  {
+   "relation": "calls into",
+   "src_name": "src/testme: law",
+   "dst_name": "src/testme/mcp",
+   "evidence": "0 imports, 1 calls across the boundary",
+   "import_count": 0,
+   "call_count": 1,
+   "key_edges": [
+    {
+     "source": "src/testme/law.py|src/testme/law.py::wrapper",
+     "target": "src/testme/determinism.py|src/testme/determinism.py::canonical_json",
+     "call_sites": [
+      {
+       "line": 52,
+       "column": 41
+      }
+     ],
+     "description": ""
+    }
+   ],
+   "src_id": "4",
+   "dst_id": "3",
+   "is_static": true,
+   "all_edges": [
+    {
+     "source": "src/testme/law.py|src/testme/law.py::wrapper",
+     "target": "src/testme/determinism.py|src/testme/determinism.py::canonical_json",
+     "call_sites": [
+      {
+       "line": 52,
+       "column": 41
+      }
+     ],
+     "description": ""
+    }
+   ]
+  }
+ ]
+}

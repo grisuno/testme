@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edge Bundles | Edge Bundles</title>
+<style>
+:root{--canvas:#020617;--stage:#030a1c;--mask:#0b1224;--mask2:#111c33;--ink:#f8fafc;--muted:#94a3b8;--faint:#475569;--border:#1e293b;--accent:#22d3ee;--accent2:#f472b6;--warn:#fb7185;--ok:#34d399;--caution:#fbbf24;--glow:rgba(34,211,238,.16);--label-bg:rgba(2,6,23,.80);--label-ink:#e2e8f0;--sphere:rgba(148,163,184,.10)}
+html[data-theme="light"]{--canvas:#f8fafc;--stage:#eef2f7;--mask:#ffffff;--mask2:#f1f5f9;--ink:#0f172a;--muted:#475569;--faint:#94a3b8;--border:#e2e8f0;--accent:#0891b2;--accent2:#db2777;--warn:#e11d48;--ok:#059669;--caution:#b45309;--glow:rgba(8,145,178,.10);--label-bg:rgba(255,255,255,.90);--label-ink:#0f172a;--sphere:rgba(71,85,105,.14)}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--canvas);color:var(--ink);font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.5;display:flex;flex-direction:column}
+a{color:var(--accent)}
+button{font:inherit;font-size:12px;background:var(--mask);border:1px solid var(--border);border-radius:9px;padding:6px 10px;color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s}
+button:hover,button:focus-visible{border-color:var(--accent);outline:none}
+button[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 18%,var(--mask));border-color:var(--accent)}
+kbd{border:1px solid var(--border);border-bottom-width:2px;border-radius:5px;padding:0 5px;font-size:10.5px;color:var(--muted)}
+[hidden]{display:none!important}
+.topbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid var(--border);background:color-mix(in srgb,var(--mask) 92%,transparent);backdrop-filter:blur(8px);position:relative;z-index:10}
+.brand{display:flex;flex-direction:column;min-width:0;margin-right:6px}
+.brand b{font-size:14px;background:linear-gradient(90deg,var(--ink),var(--accent) 70%,var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:36ch}
+.brand span{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.home{font-size:12px;text-decoration:none;border:1px solid var(--border);border-radius:9px;padding:6px 10px;color:var(--ink)}
+.home:hover{border-color:var(--accent)}
+.searchbox{position:relative;flex:1;min-width:200px;max-width:420px}
+.searchbox input{width:100%;background:var(--canvas);border:1px solid var(--border);border-radius:10px;color:var(--ink);padding:8px 10px;font:inherit;font-size:12px}
+.searchbox input:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px var(--glow)}
+.results{position:absolute;left:0;right:0;top:calc(100% + 4px);background:var(--mask);border:1px solid var(--border);border-radius:10px;box-shadow:0 18px 40px rgba(0,0,0,.35);overflow:hidden;display:none;z-index:20}
+.results.open{display:block}
+.result{display:flex;gap:8px;align-items:center;padding:7px 10px;cursor:pointer;border-bottom:1px solid var(--border);width:100%;border-radius:0;border-left:none;border-right:none;border-top:none;text-align:left}
+.result:last-child{border-bottom:none}
+.result:hover,.result:focus-visible{background:var(--mask2)}
+.result i{flex:none;width:9px;height:9px;border-radius:3px}
+.result span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.result em{margin-left:auto;font-style:normal;color:var(--muted);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:50%}
+.seg{display:inline-flex;border:1px solid var(--border);border-radius:10px;overflow:hidden;flex:none}
+.seg button{border:none;border-radius:0;border-right:1px solid var(--border)}
+.seg button:last-child{border-right:none}
+.beta{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);border:1px solid var(--border);border-radius:10px;padding:4px 10px}
+.beta input{width:110px;accent-color:var(--accent)}
+.beta b{color:var(--ink);min-width:3ch}
+.app{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 370px;min-height:0}
+#stage{position:relative;background:radial-gradient(900px 600px at 50% 45%,var(--glow),transparent 72%),var(--stage);overflow:hidden;min-height:420px;touch-action:none;cursor:grab}
+#stage.dragging{cursor:grabbing}
+#stage.pointing{cursor:pointer}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block}
+.overlay{position:absolute;z-index:3;background:color-mix(in srgb,var(--mask) 88%,transparent);border:1px solid var(--border);border-radius:12px;backdrop-filter:blur(14px) saturate(150%);box-shadow:0 10px 34px rgba(0,0,0,.38),inset 0 1px 0 color-mix(in srgb,var(--ink) 7%,transparent)}
+#stage::before{content:"";position:absolute;inset:-20%;pointer-events:none;background:radial-gradient(38% 34% at 22% 28%,color-mix(in srgb,var(--accent) 17%,transparent),transparent 70%),radial-gradient(34% 30% at 78% 70%,color-mix(in srgb,var(--accent2) 15%,transparent),transparent 70%),radial-gradient(30% 28% at 62% 16%,rgba(124,90,239,.14),transparent 70%);filter:blur(24px);animation:rm-drift 46s ease-in-out infinite alternate}
+html[data-theme="light"] #stage::before{opacity:.45}
+@keyframes rm-drift{from{transform:translate3d(-3%,-2%,0) scale(1)}to{transform:translate3d(3%,2%,0) scale(1.08)}}
+.topbar::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--accent) 30%,var(--accent2) 70%,transparent);opacity:.75}
+button{transition:border-color .15s,background .15s,box-shadow .2s,transform .12s}
+button:hover{box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 35%,transparent),0 6px 18px color-mix(in srgb,var(--accent) 16%,transparent)}
+button[aria-pressed="true"]{box-shadow:inset 0 0 12px color-mix(in srgb,var(--accent) 22%,transparent),0 0 14px color-mix(in srgb,var(--accent) 28%,transparent)}
+@media (prefers-reduced-motion:reduce){#stage::before{animation:none}}
+#hud{left:12px;top:12px;padding:6px 10px;font-size:11px;color:var(--muted);display:flex;gap:12px;align-items:center;flex-wrap:wrap;max-width:calc(100% - 24px)}
+#hud b{color:var(--ink)}
+#legend{left:12px;bottom:12px;width:270px;max-height:min(55%,480px);overflow:auto;padding:8px 10px;font-size:11.5px}
+#legend.collapsed{width:auto}
+#legend.collapsed .lg-body{display:none}
+.lg-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.lg-top h3{margin:0;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.lg-top button{padding:1px 8px;font-size:10.5px}
+.key{display:flex;align-items:center;gap:7px;width:100%;text-align:left;border:1px solid transparent;background:transparent;padding:3px 5px;border-radius:7px}
+.key:hover,.key[aria-pressed="true"]{border-color:var(--border);background:var(--mask2)}
+.key i{flex:none;width:10px;height:10px;border-radius:3px;box-shadow:0 0 8px currentColor}
+.key span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.key em{margin-left:auto;font-style:normal;color:var(--muted)}
+#tip{position:fixed;z-index:30;pointer-events:none;display:none;max-width:340px;background:var(--mask);color:var(--ink);border:1px solid var(--border);border-radius:10px;padding:8px 10px;font-size:11.5px;line-height:1.55;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+#tip b{font-size:12.5px}
+#tip .m{color:var(--muted)}
+#tip .o{color:var(--accent)}
+#tip .i{color:var(--accent2)}
+#panel{border-left:1px solid var(--border);background:var(--mask);overflow:auto;min-height:0}
+.p-head{padding:16px 18px 12px;border-bottom:1px solid var(--border)}
+.p-head .type{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:6px}
+.p-head .type i{width:10px;height:10px;border-radius:3px}
+.p-head h2{margin:4px 0;font-size:16px;word-break:break-word}
+.p-head .path{color:var(--muted);font-size:11px;word-break:break-all}
+.badges{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}
+.badge{font-size:10.5px;border:1px solid var(--border);border-radius:999px;padding:1px 8px;color:var(--ink);background:transparent}
+button.badge{cursor:pointer}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px 18px;border-bottom:1px solid var(--border)}
+.metric{background:var(--mask2);border:1px solid var(--border);border-radius:10px;padding:8px}
+.metric b{display:block;font-size:17px}
+.metric span{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+.doc{padding:12px 18px;border-bottom:1px solid var(--border);font-size:12.5px;line-height:1.7}
+.actions{display:flex;gap:6px;flex-wrap:wrap;padding:10px 18px;border-bottom:1px solid var(--border)}
+.actions a{font-size:12px;text-decoration:none;border:1px solid var(--accent);border-radius:9px;padding:6px 10px;color:var(--ink);background:color-mix(in srgb,var(--accent) 12%,var(--mask))}
+.sec{padding:10px 18px 6px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between}
+.sec .o{color:var(--accent)}
+.sec .i{color:var(--accent2)}
+.list{padding:0 12px 10px;border-bottom:1px solid var(--border)}
+.nb{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:1px solid transparent;background:transparent;padding:4px 6px;border-radius:7px}
+.nb:hover,.nb:focus-visible{border-color:var(--border);background:var(--mask2)}
+.nb i{flex:none;width:8px;height:8px;border-radius:2px}
+.nb span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nb em{margin-left:auto;font-style:normal;color:var(--muted);font-size:10.5px;flex:none}
+.more{color:var(--muted);font-size:11px;padding:4px 6px}
+.intro{padding:18px;color:var(--muted);font-size:12px;line-height:1.8;border-bottom:1px solid var(--border)}
+.intro h2{color:var(--ink);font-size:14px;margin:0 0 8px}
+.intro p{margin:0 0 8px}
+.intro b{color:var(--ink)}
+.bar{height:5px;border-radius:999px;background:var(--border);margin:3px 6px 6px;overflow:hidden}
+.bar i{display:block;height:100%}
+:root{--code:#0b1224;--kw:#7dd3fc;--str:#86efac;--cm:#64748b;--fn:#fbbf24;--num:#f472b6;--dec:#c4b5fd}
+html[data-theme="light"]{--code:#f1f5f9;--kw:#0369a1;--str:#15803d;--cm:#94a3b8;--fn:#b45309;--num:#be185d;--dec:#6d28d9}
+#src-scrim{position:fixed;inset:0;z-index:39;background:rgba(2,6,23,.55);opacity:0;pointer-events:none;transition:opacity .25s}
+#src-scrim.open{opacity:1;pointer-events:auto}
+#src-viewer{position:fixed;top:0;right:0;bottom:0;width:min(880px,100%);z-index:40;background:var(--mask);border-left:1px solid var(--border);box-shadow:-20px 0 60px rgba(0,0,0,.45);transform:translateX(100%);transition:transform .28s ease;display:flex;flex-direction:column}
+#src-viewer.open{transform:none}
+.src-bar{display:flex;gap:8px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--border)}
+.src-bar h2{font-size:13px;margin:0;flex:1;word-break:break-all}
+.src-bar button{background:transparent;color:var(--ink);border:1px solid var(--border);border-radius:8px;padding:6px 10px;font-size:12px;cursor:pointer}
+.src-meta{padding:8px 16px;border-bottom:1px solid var(--border);color:var(--muted);font-size:11px}
+.src-body{flex:1;overflow:auto;background:var(--code);padding:0 0 24px;font-size:12px;line-height:1.65}
+.src-line{display:flex;min-width:max-content}
+.src-line:hover{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.src-line.hl{background:color-mix(in srgb,var(--caution) 22%,transparent)}
+.src-no{flex:none;width:52px;text-align:right;padding-right:12px;color:var(--faint);user-select:none}
+.src-code{white-space:pre;padding-right:24px;flex:1}
+.tok-kw{color:var(--kw)}.tok-str{color:var(--str)}.tok-cm{color:var(--cm);font-style:italic}.tok-fn{color:var(--fn)}.tok-num{color:var(--num)}.tok-dec{color:var(--dec);font-weight:600}
+.tok-sym{color:var(--dec);text-decoration:underline dotted;cursor:pointer;border-radius:4px}
+.tok-sym:hover{background:color-mix(in srgb,var(--accent) 18%,transparent)}
+.src-hint{padding:8px 16px;border-top:1px solid var(--border);color:var(--muted);font-size:11px}
+#src-tip{position:fixed;z-index:50;pointer-events:none;display:none;max-width:360px;background:var(--mask);color:var(--ink);border:1px solid var(--border);border-radius:10px;padding:8px 10px;font-size:11.5px;line-height:1.55;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+#src-tip b{font-size:12px;color:var(--dec)}
+#src-tip .m{color:var(--muted)}#src-tip code{color:var(--muted);font-size:10.5px;display:block;margin-top:4px;white-space:pre-wrap;word-break:break-word}
+.btn-view{border-color:var(--accent)!important;background:color-mix(in srgb,var(--accent) 14%,var(--mask))!important}
+@media (max-width:900px){.app{grid-template-columns:1fr;grid-template-rows:minmax(420px,62vh) auto}#panel{border-left:none;border-top:1px solid var(--border)}.beta input{width:80px}}
+<style>
+#rm-cfg-scrim{position:fixed;inset:0;z-index:90;background:rgba(2,6,23,.6);opacity:0;pointer-events:none;transition:opacity .2s}
+#rm-cfg-scrim.open{opacity:1;pointer-events:auto}
+#rm-cfg-modal{position:fixed;z-index:91;top:50%;left:50%;transform:translate(-50%,-50%) scale(.98);width:min(560px,calc(100vw - 32px));max-height:min(82vh,760px);overflow:auto;background:var(--mask,var(--panel,#0b1224));color:var(--ink,var(--text,#f8fafc));border:1px solid var(--accent,#22d3ee);border-radius:14px;padding:18px 20px;box-shadow:0 24px 70px rgba(0,0,0,.5);display:none}
+#rm-cfg-modal.open{display:block;transform:translate(-50%,-50%) scale(1)}
+#rm-cfg-modal h2{margin:0 0 4px;font-size:16px}
+#rm-cfg-modal .rm-cfg-sub{color:var(--muted,#94a3b8);font-size:12px;margin:0 0 12px;line-height:1.6}
+#rm-cfg-modal .rm-cfg-row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--border,var(--line,#1e293b))}
+#rm-cfg-modal label{font-size:12px;font-weight:600}
+#rm-cfg-modal .rm-cfg-help{font-size:11px;color:var(--muted,#94a3b8);grid-column:1/-1;margin:-4px 0 0}
+#rm-cfg-modal input[type="number"],#rm-cfg-modal input[type="text"],#rm-cfg-modal select,#rm-cfg-modal textarea{width:100%;background:var(--canvas,var(--bg,#020617));border:1px solid var(--border,var(--line,#1e293b));border-radius:8px;color:var(--ink,var(--text,#f8fafc));padding:6px 8px;font:inherit;font-size:12px}
+#rm-cfg-modal textarea{resize:vertical;min-height:56px;line-height:1.5}
+#rm-cfg-modal .rm-cfg-sec{margin:14px 0 2px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted,#94a3b8)}
+.rm-home-icon{width:12px;height:12px;flex:none;vertical-align:-1px}
+a.home .rm-home-icon{margin-right:5px}
+#rm-cfg-modal input[type="checkbox"]{width:18px;height:18px;accent-color:var(--accent,#22d3ee)}
+#rm-cfg-modal .rm-cfg-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+#rm-cfg-modal .rm-cfg-actions button{font-size:12px;border-radius:9px;padding:7px 12px;cursor:pointer}
+#rm-cfg-status{font-size:11.5px;color:var(--muted,#94a3b8);margin-top:10px;min-height:18px}
+@media (prefers-reduced-motion:reduce){#rm-cfg-scrim,#rm-cfg-modal{transition:none}}
+:root{--accent:#22d3ee;--accent2:#f472b6}</style>
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><b>Edge Bundles</b><span>Edge bundle explorer</span></div>
+  <a class="home" href="index.html">← Maps gallery</a>
+  <a class="home" href="graph-force.html" title="Open the force-graph explorer (2D and 3D)">Force graph →</a>
+  <div class="searchbox"><input id="q" type="search" placeholder="Find a file  ( / )" autocomplete="off" aria-label="Find a file"><div id="results" class="results" role="listbox"></div></div>
+  <div class="seg" role="group" aria-label="View">
+    <button data-view="2d" title="Circle: files on a ring grouped by community (key 2)">Circle 2D</button>
+    <button data-view="3d" title="Sphere: every community owns a cap of the globe (key 3)">Sphere 3D</button>
+  </div>
+  <div class="seg" role="group" aria-label="Color by">
+    <button data-color="community" title="Color wires and files by community (key C cycles)">Community</button>
+    <button data-color="layer" title="Color by architectural layer">Layer</button>
+    <button data-color="language" title="Color by language">Language</button>
+  </div>
+  <div class="seg" role="group" aria-label="Direction">
+    <button data-dir="both" title="Show imports in both directions">Both</button>
+    <button data-dir="out" title="Only what the focus imports (cyan)">Imports</button>
+    <button data-dir="in" title="Only what imports the focus (pink)">Imported by</button>
+  </div>
+  <label class="beta" title="Bundling strength: 0 draws straight chords, 1 routes every wire fully through the community tree ([ and ] keys)">beta <input id="beta" type="range" min="0" max="1" step="0.01"><b id="betav"></b></label>
+  <button id="cross" aria-pressed="false" title="Hide wires inside a community and keep only the seams between communities (key X)">Crossing only</button>
+  <button id="rotate" aria-pressed="false" title="Auto-rotate the sphere (key R)">Rotate</button>
+  <button id="reset" title="Reset camera and focus (double-click the canvas)">Reset</button>
+  <button id="png" title="Save the current view as PNG">PNG</button>
+  <button id="theme" title="Toggle light and dark theme">Theme</button>
+  <button type="button" data-rm-config title="Viewer config (no reload)">Config</button>
+</header>
+<main class="app">
+  <section id="stage" aria-label="Edge bundle canvas">
+    <canvas id="c"></canvas>
+    <div id="hud" class="overlay"></div>
+    <div id="legend" class="overlay"><div class="lg-top"><h3 id="lgtitle">Communities</h3><button id="lgtoggle" title="Collapse or expand the legend">-</button></div><div id="lgbody" class="lg-body"></div></div>
+  </section>
+  <aside id="panel" aria-live="polite"></aside>
+</main>
+<div id="tip" role="tooltip"></div>
+<div id="src-scrim"></div>
+<aside id="src-viewer" role="dialog" aria-modal="true" aria-labelledby="src-title" aria-hidden="true"><div class="src-bar"><h2 id="src-title">Source</h2><span id="src-lang" class="badge"></span><button type="button" id="src-close" title="Close source viewer ( Esc )">Close</button></div><div id="src-meta" class="src-meta">Pick View on any file to read it here with syntax colors.</div><div id="src-body" class="src-body" tabindex="0"></div><div class="src-hint">Hover a symbol for docs &middot; Ctrl+Click jumps to its definition &middot; Esc closes</div></aside>
+<div id="src-tip" role="tooltip"></div>
+<div id="rm-cfg-scrim"></div><div id="rm-cfg-modal" role="dialog" aria-modal="true" aria-labelledby="rm-cfg-title" aria-hidden="true"><h2 id="rm-cfg-title">Viewer config</h2><p class="rm-cfg-sub">Project view options from readmenator.toml ([viewer], [branding], [maps], [messages]). Apply re-renders only the affected segment, no full reload. Copy TOML persists the choice for the next rebuild.</p><div id="rm-cfg-form"></div><div class="rm-cfg-actions"><button type="button" id="rm-cfg-apply" title="Apply without reloading">Apply</button><button type="button" id="rm-cfg-copy" title="Copy TOML sections to clipboard">Copy TOML</button><button type="button" id="rm-cfg-reset" title="Clear local overrides">Reset</button><button type="button" id="rm-cfg-close" title="Close ( Esc )">Close</button></div><div id="rm-cfg-status" role="status" aria-live="polite"></div></div>
+<script>function readmenatorPayload(id,fallback){
+  var el=document.getElementById(id),text=el?el.textContent:"";
+  if(!text||!text.trim())return Promise.resolve(fallback===undefined?null:fallback);
+  if(el.getAttribute("data-encoding")!=="gzip+base64")return Promise.resolve(JSON.parse(text));
+  if(typeof DecompressionStream==="undefined")return Promise.reject(new Error("This browser cannot decompress the embedded data (DecompressionStream missing). Open the page in a current Chrome, Edge, Firefox or Safari."));
+  var bin=atob(text.replace(/\s+/g,"")),bytes=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).text().then(JSON.parse);
+}
+function readmenatorPayloads(specs){
+  return Promise.all(specs.map(function(spec){return readmenatorPayload(spec[0],spec[1]);}));
+}
+function readmenatorPayloadError(err){
+  var box=document.createElement("pre");box.setAttribute("role","alert");
+  box.style.cssText="position:relative;z-index:9999;margin:24px;padding:16px;border:1px solid #f87171;border-radius:8px;background:#1f1115;color:#fecaca;white-space:pre-wrap";
+  box.textContent="Could not load the embedded data: "+(err&&err.message?err.message:String(err));
+  document.body.insertBefore(box,document.body.firstChild);
+}</script>
+<script type="application/json" id="bundle-data">{"nodes": [{"id": "file:conftest.py", "f": "conftest.py", "l": "conftest.py", "g": 4, "c": "hsl(19, 66%, 60%)", "ly": "testing", "lg": "py", "r": 0.021412, "rp": 7, "fd": 0, "d": "", "a": 3.65852, "p": [0.26963, 0.96296, 0.0], "src": "import sys\nfrom pathlib import Path\n\nsys.path.insert(0, str(Path(__file__).resolve().parent / \"src\"))", "src_lines": 4, "src_cut": 0, "src_why": "", "syms": []}, {"id": "file:examples/code_mode.py", "f": "examples/code_mode.py", "l": "code_mode.py", "g": 0, "c": "hsl(354, 62%, 58%)", "ly": "utility", "lg": "py", "r": 0.021412, "rp": 7, "fd": 0, "d": "", "a": -1.00754, "p": [-0.54785, -0.51852, -0.65651], "src": "import testme.api as tm\n\nsource = \"\"\"\ndef double(x):\n    return x * 2\n\"\"\"\n\nresult = tm.translate(source)\ntm.emit(result.to_json())", "src_lines": 9, "src_cut": 0, "src_why": "", "syms": []}, {"id": "file:examples/suma.py", "f": "examples/suma.py", "l": "suma.py", "g": 4, "c": "hsl(177, 57%, 62%)", "ly": "utility", "lg": "py", "r": 0.021412, "rp": 7, "fd": 0, "d": "", "a": 3.43322, "p": [0.40874, 0.74074, 0.53313], "src": "from testme import law\n\n\ndef suma(xs):\n    return sum(xs)\n\n\n@law(\n    requires=\"is_int_list(l) and is_int_list(r)\",\n    ensures=\"suma(l) + suma(r) == suma(l + r)\",\n)\ndef test_suma_append(l, r):\n    assert suma(l) + suma(r) == suma(l + r)", "src_lines": 13, "src_cut": 0, "src_why": "", "syms": [{"n": "suma", "k": "function", "l": 4, "s": "def suma(xs)", "d": ""}, {"n": "test_suma_append", "k": "function", "l": 12, "s": "def test_suma_append(l, r)", "d": ""}]}, {"id": "file:src/testme/__init__.py", "f": "src/testme/__init__.py", "l": "__init__.py", "g": 3, "c": "hsl(204, 58%, 62%)", "ly": "testing", "lg": "py", "r": 0.021412, "rp": 7, "fd": 0, "d": "", "a": 2.0414, "p": [0.24477, -0.96296, -0.11309], "src": "from testme import api\nfrom testme.law import law\n\n__version__ = \"0.1.0\"\n__all__ = [\"api\", \"law\", \"__version__\"]", "src_lines": 5, "src_cut": 0, "src_why": "", "syms": []}, {"id": "file:src/testme/__main__.py", "f": "src/testme/__main__.py", "l": "__main__.py", "g": 1, "c": "hsl(112, 57%, 62%)", "ly": "testing", "lg": "py", "r": 0.021412, "rp": 7, "fd": 0, "d": "", "a": 0.60958, "p": [-0.04138, -0.44444, 0.89485], "src": "from testme.cli import main\n\nraise SystemExit(main())", "src_lines": 3, "src_cut": 0, "src_why": "", "syms": []}, {"id": "file:src/testme/api.py", "f": "src/testme/api.py", "l": "api.py", "g": 0, "c": "hsl(354, 62%, 58%)", "ly": "presentation", "lg": "py", "r": 0.196727, "rp": 1, "fd": 0, "d": "", "a": -0.78224, "p": [-0.12709, -0.14815, -0.98076], "src": "from __future__ import annotations\n\nimport functools\nimport os\nimport platform\nimport shutil\nimport subprocess\nfrom dataclasses import dataclass\nfrom pathlib import Path\nfrom typing import Any, Callable, Iterable\n\nfrom testme import determinism as det\n\n__all__ = [\n    \"AxiomReport\",\n    \"Diagnostic\",\n    \"GroundingReport\",\n    \"Law\",\n    \"Location\",\n    \"TestmeError\",\n    \"TranslationResult\",\n    \"VerifyResult\",\n    \"cache\",\n    \"check_axioms\",\n    \"emit\",\n    \"export\",\n    \"ground\",\n    \"help\",\n    \"report\",\n    \"translate\",\n    \"verify\",\n]\n\n\nclass TestmeError(Exception):\n    def __init__(self, code: str, message: str, hint: str | None = None) -\u003e None:\n        super().__init__(message)\n        self.code = code\n        self.message = message\n        self.hint = hint\n\n    def to_json(self) -\u003e dict[str, Any]:\n        data: dict[str, Any] = {\"code\": self.code, \"message\": self.message}\n        if self.hint is not None:\n            data[\"hint\"] = self.hint\n        return data\n\n\n@dataclass(frozen=True)\nclass Location:\n    file: str\n    line: int\n    column: int\n\n    def to_json(self) -\u003e dict[str, Any]:\n        return {\"file\": self.file, \"line\": self.line, \"column\": self.column}\n\n\n@dataclass(frozen=True)\nclass Diagnostic:\n    code: str\n    message: str\n    location: Location | None = None\n    hint: str | None = None\n\n    def to_json(self) -\u003e dict[str, Any]:\n        data: dict[str, Any] = {\"code\": self.code, \"message\": self.message}\n        if self.location is not None:\n            data[\"location\"] = self.location.to_json()\n        if self.hint is not None:\n            data[\"hint\"] = self.hint\n        return data\n\n\n@dataclass(frozen=True)\nclass Law:\n    name: str\n    requires: str\n    ensures: str\n    proof: str | None = None\n\n    def to_json(self) -\u003e dict[str, Any]:\n        return {\n            \"name\": self.name,\n            \"requires\": self.requires,\n            \"ensures\": self.ensures,\n            \"proof_sha256\": det.sha256_text(self.proof) if self.proof is not None else None,\n        }\n\n\n@dataclass(frozen=True)\nclass AxiomReport:\n    ok: bool\n    axioms: tuple[str, ...]\n    forbidden: tuple[str, ...]\n    findings: tuple[Diagnostic, ...]\n\n    def to_json(self) -\u003e dict[str, Any]:\n        return {\n            \"ok\": self.ok,\n            \"axioms\": list(self.axioms),\n            \"forbidden\": list(self.forbidden),\n            \"findings\": [finding.to_json() for finding in self.findings],\n        }\n\n\n@dataclass(frozen=True)\nclass GroundingReport:\n    ok: bool\n    builtin: str\n    status: str\n    checked: int\n    seed: int\n    divergences: tuple[dict[str, Any], ...]\n    diagnostics: tuple[Diagnostic, ...]\n\n    def to_json(self) -\u003e dict[str, Any]:\n        return {\n            \"ok\": self.ok,\n            \"builtin\": self.builtin,\n            \"status\": self.status,\n            \"checked\": self.checked,\n            \"seed\": self.seed,\n            \"divergences\": list(self.divergences),\n            \"diagnostics\": [diagnostic.to_json() for diagnostic in self.diagnostics],\n        }\n\n\n@dataclass(frozen=True)\nclass TranslationResult:\n    ok: bool\n    module: str\n    functions: tuple[str, ...]\n    tir: dict[str, Any] | None\n    diagnostics: tuple[Diagnostic, ...]\n\n    def to_json(self) -\u003e dict[str, Any]:\n        return {\n            \"ok\": self.ok,\n            \"module\": self.module,\n            \"functions\": list(self.functions),\n            \"tir\": self.tir,\n            \"diagnostics\": [diagnostic.to_json() for diagnostic in self.diagnostics],\n        }\n\n\n@dataclass(frozen=True)\nclass VerifyResult:\n    ok: bool\n    status: str\n    law: Law\n    diagnostics: tuple[Diagnostic, ...]\n    receipt: dict[str, Any]\n\n    def to_json(self) -\u003e dict[str, Any]:\n        return {\n            \"ok\": self.ok,\n            \"status\": self.status,\n            \"law\": self.law.to_json(),\n            \"diagnostics\": [diagnostic.to_json() for diagnostic in self.diagnostics],\n            \"receipt\": self.receipt,\n        }\n\n    def format(self) -\u003e str:\n        lines = [f\"law: {self.law.name}\", f\"status: {self.status}\", f\"ok: {str(self.ok).lower()}\"]\n        lines.extend(f\"- {d.code}: {d.message}\" for d in self.diagnostics)\n        return \"\\n\".join(lines)\n\n\n@functools.lru_cache(maxsize=1)\ndef lean_toolchain() -\u003e dict[str, str | None]:\n    def find(name: str) -\u003e str | None:\n        found = shutil.which(name)\n        if found is not None:\n            return found\n        candidate = Path.home() / \".elan\" / \"bin\" / name\n        return str(candidate) if candidate.is_file() else None\n\n    def project_dir() -\u003e Path | None:\n        for candidate in (Path.cwd(), Path.cwd() / \"Lean\"):\n            if (candidate / \"lean-toolchain\").is_file():\n                return candidate\n        return None\n\n    lean = find(\"lean\")\n    lake = find(\"lake\")\n    version: str | None = None\n    if lean is not None:\n        directory = project_dir()\n        try:\n            completed = subprocess.run(\n                [lean, \"--version\"],\n                capture_output=True,\n                text=True,\n                timeout=10,\n                check=False,\n                cwd=str(directory) if directory is not None else None,\n            )\n            output = (completed.stdout or completed.stderr).strip()\n            version = output if completed.returncode == 0 else None\n        except (OSError, subprocess.SubprocessError):\n            version = None\n    return {\"lean\": lean, \"lake\": lake, \"version\": version}\n\n\ndef translate(source: str | Path, module: str | None = None) -\u003e TranslationResult:\n    from testme.tir import translate_source\n\n    if isinstance(source, Path):\n        path = source\n        text = path.read_text(encoding=\"utf-8\")\n        name = module or path.stem\n    elif \"\\n\" not in source and source.endswith(\".py\") and Path(source).is_file():\n        path = Path(source)\n        text = path.read_text(encoding=\"utf-8\")\n        name = module or path.stem\n    else:\n        text = source\n        name = module or \"\u003cstring\u003e\"\n    return translate_source(text, module=name)\n\n\ndef verify(law: Law, *, proof: str | None = None, source: str | Path | None = None) -\u003e VerifyResult:\n    proof_text = proof if proof is not None else law.proof\n    diagnostics: list[Diagnostic] = []\n    if not law.requires.strip():\n        diagnostics.append(Diagnostic(\"TM2001\", \"law requires a non-empty `requires` clause\"))\n    if not law.ensures.strip():\n        diagnostics.append(Diagnostic(\"TM2002\", \"law requires a non-empty `ensures` clause\"))\n\n    sources: dict[str, str] = {}\n    if source is not None:\n        path = Path(source)\n        if not path.is_file():\n            diagnostics.append(Diagnostic(\"TM2003\", f\"source not found: {path}\"))\n        else:\n            sources[det.relative_path(path)] = det.sha256_file(path)\n\n    toolchain = lean_toolchain()\n    if proof_text is None:\n        diagnostics.append(\n            Diagnostic(\"TM3002\", \"no proof supplied for law\", hint=\"pass proof=... or set proof= in @law\")\n        )\n    if toolchain[\"lean\"] is None or toolchain[\"lake\"] is None:\n        diagnostics.append(\n            Diagnostic(\n                \"TM3001\",\n                \"Lean toolchain not found\",\n                hint=\"install elan/Lean 4 and pin it in Lean/lakefile.toml\",\n            )\n        )\n\n    if any(d.code == \"TM3001\" for d in diagnostics):\n        status = \"toolchain_missing\"\n    elif diagnostics:\n        status = \"invalid\"\n    else:\n        diagnostics.append(\n            Diagnostic(\n                \"TM3003\",\n                \"kernel verification is not available in this build\",\n                hint=\"lands in M3 of PLAN.md\",\n            )\n        )\n        status = \"unsupported\"\n\n    lean_version = toolchain[\"version\"] or \"unavailable\"\n    receipt: dict[str, Any] = {\n        \"schema\": det.RECEIPT_SCHEMA,\n        \"status\": status,\n        \"law\": law.to_json(),\n        \"sources\": sources,\n        \"cache_key\": det.cache_key(\n            sources=sources,\n            law=law.to_json(),\n            proof=proof_text,\n            lean_version=lean_version,\n            python_version=platform.python_version(),\n        ),\n        \"toolchain\": {\n            \"lean\": lean_version,\n            \"lake\": toolchain[\"lake\"] is not None,\n            \"python\": platform.python_version(),\n        },\n        \"axioms\": [],\n        \"diagnostics\": [diagnostic.to_json() for diagnostic in diagnostics],\n    }\n    receipt[\"result_sha256\"] = det.sha256_text(\n        det.canonical_json(\n            {\n                \"status\": receipt[\"status\"],\n                \"law\": receipt[\"law\"],\n                \"sources\": receipt[\"sources\"],\n                \"diagnostics\": receipt[\"diagnostics\"],\n            }\n        )\n    )\n    return VerifyResult(\n        ok=status == \"verified\",\n        status=status,\n        law=law,\n        diagnostics=tuple(diagnostics),\n        receipt=receipt,\n    )\n\n\ndef check_axioms(lean_src: str, filename: str = \"\u003clean\u003e\") -\u003e AxiomReport:\n    from testme.audit import audit_lean_source\n\n    return audit_lean_source(lean_src, filename=filename)\n\n\ndef ground(builtin: str, n: int = 1000, seed: int = 0) -\u003e GroundingReport:\n    from testme.grounding import LEAN_EVALUATORS, ground_builtin\n\n    return ground_builtin(builtin, n=n, seed=seed, lean_evaluator=LEAN_EVALUATORS.get(builtin))\n\n\nclass _Cache:\n    def root(self) -\u003e Path:\n        return Path(os.environ.get(\"TESTME_CACHE_DIR\", Path.home() / \".cache\" / \"testme\"))\n\n    def stats(self) -\u003e dict[str, Any]:\n        root = self.root()\n        if not root.exists():\n            return {\"entries\": 0, \"bytes\": 0}\n        files = [path for path in root.rglob(\"*\") if path.is_file()]\n        return {\"entries\": len(files), \"bytes\": sum(path.stat().st_size for path in files)}\n\n    def invalidate(self) -\u003e dict[str, Any]:\n        import shutil as _shutil\n\n        before = self.stats()\n        root = self.root()\n        if root.exists():\n            _shutil.rmtree(root)\n        return {\"removed\": before}\n\n    def key(\n        self,\n        *,\n        sources: dict[str, str],\n        law: dict[str, Any],\n        proof: str | None,\n        lean_version: str,\n        python_version: str,\n    ) -\u003e str:\n        return det.cache_key(\n            sources=sources,\n            law=law,\n            proof=proof,\n            lean_version=lean_version,\n            python_version=python_version,\n        )\n\n\ncache = _Cache()\n\n_EMITTER: Callable[[Any], None] | None = None\n\n\ndef _set_emitter(emitter: Callable[[Any], None] | None) -\u003e None:\n    global _EMITTER\n    _EMITTER = emitter\n\n\ndef emit(value: Any) -\u003e None:\n    if _EMITTER is not None:\n        _EMITTER(value)\n    else:\n        print(det.canonical_json(value))\n\n\ndef export(name: str) -\u003e str:\n    raise TestmeError(\n        \"TM3004\",\n        f\"no exported artifact named {name!r}\",\n        hint=\"run a verification with TESTME_EXPORT set first\",\n    )\n\n\ndef report(receipt: dict[str, Any]) -\u003e str:\n    law = receipt.get(\"law\") or {}\n    lines = [\n        f\"law: {law.get('name', '?')}\",\n        f\"status: {receipt.get('status', '?')}\",\n        f\"schema: {receipt.get('schema', '?')}\",\n        f\"cache_key: {receipt.get('cache_key', '?')}\",\n    ]\n    for diagnostic in receipt.get(\"diagnostics\") or []:\n        lines.append(f\"- {diagnostic.get('code', '?')}: {diagnostic.get('message', '')}\")\n    return \"\\n\".join(lines)\n\n\n_HELP: dict[str, dict[str, Any]] = {\n    \"translate\": {\n        \"signature\": \"tm.translate(source | path, module=None) -\u003e TranslationResult\",\n        \"summary\": \"Parse pure Python source into canonical TIR or reject it with structured diagnostics.\",\n        \"example\": \"tm.emit(tm.translate('def double(x):\\\\n    return x * 2\\\\n').to_json())\",\n    },\n    \"verify\": {\n        \"signature\": \"tm.verify(law=tm.Law(...), proof=..., source=...) -\u003e VerifyResult\",\n        \"summary\": \"State and check a law. Emits a deterministic receipt for every attempt.\",\n        \"example\": \"tm.emit(tm.verify(tm.Law('id', 'True', 'x == x'), proof='by rfl').to_json())\",\n    },\n    \"check_axioms\": {\n        \"signature\": \"tm.check_axioms(lean_src) -\u003e AxiomReport\",\n        \"summary\": \"Audit Lean source for forbidden axioms and escape hatches.\",\n        \"example\": \"tm.emit(tm.check_axioms('theorem t : True := by trivial').to_json())\",\n    },\n    \"ground\": {\n        \"signature\": \"tm.ground(builtin, n=1000, seed=0) -\u003e GroundingReport\",\n        \"summary\": \"Differential check of a modeled builtin against CPython with deterministic inputs.\",\n    },\n    \"cache\": {\n        \"signature\": \"tm.cache.stats() | tm.cache.invalidate() | tm.cache.key(...)\",\n        \"summary\": \"Inspect or clear the content-addressed verification cache.\",\n    },\n    \"report\": {\n        \"signature\": \"tm.report(receipt_json) -\u003e str\",\n        \"summary\": \"Render a receipt as a short deterministic summary.\",\n    },\n    \"export\": {\n        \"signature\": \"tm.export(name) -\u003e str\",\n        \"summary\": \"Return an exported proof term for independent rechecking.\",\n    },\n    \"emit\": {\n        \"signature\": \"tm.emit(value)\",\n        \"summary\": \"Set the canonical JSON result of a code-mode script.\",\n    },\n}\n\n\ndef help(topic: str | None = None) -\u003e dict[str, Any]:\n    if topic is None:\n        return {\n            \"sdk\": sorted(_HELP),\n            \"protocol\": \"Scripts run in the MCP sandbox with `import testme.api as tm`; call tm.emit(value) to return canonical JSON.\",\n            \"entrypoint\": \"mcp tool `run` or `testme run -f script.py`\",\n        }\n    if topic not in _HELP:\n        return {\n            \"error\": {\n                \"code\": \"TM0001\",\n                \"message\": f\"unknown topic {topic!r}\",\n                \"topics\": sorted(_HELP),\n            }\n        }\n    return _HELP[topic]", "src_lines": 449, "src_cut": 0, "src_why": "", "syms": [{"n": "TestmeError", "k": "class", "l": 35, "s": "class TestmeError(Exception)", "d": ""}, {"n": "__init__", "k": "method", "l": 36, "s": "def __init__(self, code, message, hint)", "d": ""}, {"n": "to_json", "k": "method", "l": 42, "s": "def to_json(self)", "d": ""}, {"n": "Location", "k": "class", "l": 50, "s": "class Location", "d": ""}, {"n": "to_json", "k": "method", "l": 55, "s": "def to_json(self)", "d": ""}, {"n": "Diagnostic", "k": "class", "l": 60, "s": "class Diagnostic", "d": ""}, {"n": "to_json", "k": "method", "l": 66, "s": "def to_json(self)", "d": ""}, {"n": "Law", "k": "class", "l": 76, "s": "class Law", "d": ""}, {"n": "to_json", "k": "method", "l": 82, "s": "def to_json(self)", "d": ""}, {"n": "AxiomReport", "k": "class", "l": 92, "s": "class AxiomReport", "d": ""}, {"n": "to_json", "k": "method", "l": 98, "s": "def to_json(self)", "d": ""}, {"n": "GroundingReport", "k": "class", "l": 108, "s": "class GroundingReport", "d": ""}, {"n": "to_json", "k": "method", "l": 117, "s": "def to_json(self)", "d": ""}, {"n": "TranslationResult", "k": "class", "l": 130, "s": "class TranslationResult", "d": ""}, {"n": "to_json", "k": "method", "l": 137, "s": "def to_json(self)", "d": ""}, {"n": "VerifyResult", "k": "class", "l": 148, "s": "class VerifyResult", "d": ""}, {"n": "to_json", "k": "method", "l": 155, "s": "def to_json(self)", "d": ""}, {"n": "format", "k": "method", "l": 164, "s": "def format(self)", "d": ""}, {"n": "lean_toolchain", "k": "function", "l": 171, "s": "def lean_toolchain()", "d": ""}, {"n": "find", "k": "function", "l": 172, "s": "def find(name)", "d": ""}, {"n": "project_dir", "k": "function", "l": 179, "s": "def project_dir()", "d": ""}, {"n": "translate", "k": "function", "l": 206, "s": "def translate(source, module)", "d": ""}, {"n": "verify", "k": "function", "l": 223, "s": "def verify(law)", "d": ""}, {"n": "check_axioms", "k": "function", "l": 307, "s": "def check_axioms(lean_src, filename)", "d": ""}, {"n": "ground", "k": "function", "l": 313, "s": "def ground(builtin, n, seed)", "d": ""}, {"n": "_Cache", "k": "class", "l": 319, "s": "class _Cache", "d": ""}, {"n": "root", "k": "method", "l": 320, "s": "def root(self)", "d": ""}, {"n": "stats", "k": "method", "l": 323, "s": "def stats(self)", "d": ""}, {"n": "invalidate", "k": "method", "l": 330, "s": "def invalidate(self)", "d": ""}, {"n": "key", "k": "method", "l": 339, "s": "def key(self)", "d": ""}, {"n": "_set_emitter", "k": "function", "l": 362, "s": "def _set_emitter(emitter)", "d": ""}, {"n": "emit", "k": "function", "l": 367, "s": "def emit(value)", "d": ""}, {"n": "export", "k": "function", "l": 374, "s": "def export(name)", "d": ""}, {"n": "report", "k": "function", "l": 382, "s": "def report(receipt)", "d": ""}, {"n": "help", "k": "function", "l": 434, "s": "def help(topic)", "d": ""}]}, {"id": "file:src/testme/audit/__init__.py", "f": "src/testme/audit/__init__.py", "l": "__init__.py", "g": 0, "c": "hsl(354, 62%, 58%)", "ly": "testing", "lg": "py", "r": 0.021412, "rp": 7, "fd": 0, "d": "", "a": -0.55693, "p": [0.05068, 0.81481, -0.5775], "src": "from __future__ import annotations\n\nimport re\nfrom dataclasses import dataclass\nfrom typing import Iterable\n\nfrom testme.api import Diagnostic, Location\n\nALLOWED_AXIOMS = frozenset({\"propext\", \"Classical.choice\", \"Quot.sound\"})\n\nFORBIDDEN_PATTERNS: tuple[tuple[re.Pattern[str], str, str], ...] = (\n    (re.compile(r\"\\bsorry\\b\"), \"TM5001\", \"`sorry` is forbidden\"),\n    (re.compile(r\"\\bnative_decide\\b\"), \"TM5002\", \"`native_decide` is forbidden\"),\n    (re.compile(r\"^\\s*axiom\\b\", re.MULTILINE), \"TM5003\", \"new axioms are forbidden\"),\n    (re.compile(r\"@\\[implemented_by\\]\"), \"TM5004\", \"`implemented_by` is forbidden\"),\n    (re.compile(r\"@\\[extern\"), \"TM5005\", \"`extern` is forbidden\"),\n    (re.compile(r\"#eval\\b\"), \"TM5006\", \"`#eval` is forbidden\"),\n    (re.compile(r\"\\brun_cmd\\b\"), \"TM5007\", \"`run_cmd` is forbidden\"),\n    (re.compile(r\"^\\s*initialize\\b\", re.MULTILINE), \"TM5008\", \"`initialize` is forbidden\"),\n    (re.compile(r\"^\\s*import\\s+all\\b\", re.MULTILINE), \"TM5009\", \"`import all` is forbidden\"),\n)\n\n\n@dataclass(frozen=True)\nclass AxiomReport:\n    ok: bool\n    axioms: tuple[str, ...]\n    forbidden: tuple[str, ...]\n    findings: tuple[Diagnostic, ...]\n\n    def to_json(self) -\u003e dict:\n        return {\n            \"ok\": self.ok,\n            \"axioms\": list(self.axioms),\n            \"forbidden\": list(self.forbidden),\n            \"findings\": [finding.to_json() for finding in self.findings],\n        }\n\n\ndef audit_axioms(axioms: Iterable[str]) -\u003e AxiomReport:\n    declared = tuple(sorted(set(axioms)))\n    forbidden = tuple(name for name in declared if name not in ALLOWED_AXIOMS)\n    findings = tuple(\n        Diagnostic(\n            \"TM5100\",\n            f\"axiom {name!r} is not in the allowlist\",\n            hint=f\"allowed: {sorted(ALLOWED_AXIOMS)}\",\n        )\n        for name in forbidden\n    )\n    return AxiomReport(ok=not forbidden, axioms=declared, forbidden=forbidden, findings=findings)\n\n\ndef audit_lean_source(source: str, filename: str = \"\u003clean\u003e\") -\u003e AxiomReport:\n    findings: list[Diagnostic] = []\n    for pattern, code, message in FORBIDDEN_PATTERNS:\n        for match in pattern.finditer(source):\n            line = source.count(\"\\n\", 0, match.start()) + 1\n            column = match.start() - source.rfind(\"\\n\", 0, match.start())\n            findings.append(Diagnostic(code, message, Location(filename, line, column)))\n    findings.sort(key=lambda finding: (finding.location.line, finding.location.column, finding.code))\n    return AxiomReport(\n        ok=not findings,\n        axioms=(),\n        forbidden=(),\n        findings=tuple(findings),\n    )", "src_lines": 67, "src_cut": 0, "src_why": "", "syms": [{"n": "AxiomReport", "k": "class", "l": 25, "s": "class AxiomReport", "d": ""}, {"n": "to_json", "k": "method", "l": 31, "s": "def to_json(self)", "d": ""}, {"n": "audit_axioms", "k": "function", "l": 40, "s": "def audit_axioms(axioms)", "d": ""}, {"n": "audit_lean_source", "k": "function", "l": 54, "s": "def audit_lean_source(source, filename)", "d": ""}]}, {"id": "file:src/testme/cli.py", "f": "src/testme/cli.py", "l": "cli.py", "g": 1, "c": "hsl(112, 57%, 62%)", "ly": "testing", "lg": "py", "r": 0.057812, "rp": 4, "fd": 0, "d": "", "a": 0.15898, "p": [-0.95428, -0.2963, 0.03946], "src": "from __future__ import annotations\n\nimport argparse\nimport json\nfrom pathlib import Path\nfrom typing import Sequence\n\nfrom testme import __version__, api\nfrom testme import determinism as det\n\nEXIT_OK = 0\nEXIT_FAILED = 1\nEXIT_UNSUPPORTED = 2\nEXIT_TOOLCHAIN = 3\nEXIT_SANDBOX = 4\n\n_STATUS_EXIT = {\n    \"verified\": EXIT_OK,\n    \"failed\": EXIT_FAILED,\n    \"unsupported\": EXIT_UNSUPPORTED,\n    \"invalid\": EXIT_UNSUPPORTED,\n    \"toolchain_missing\": EXIT_TOOLCHAIN,\n}\n\n\ndef _cmd_version(args: argparse.Namespace) -\u003e int:\n    print(f\"testme {__version__}\")\n    return EXIT_OK\n\n\ndef _cmd_help(args: argparse.Namespace) -\u003e int:\n    print(det.canonical_json(api.help(args.topic)))\n    return EXIT_OK\n\n\ndef _cmd_translate(args: argparse.Namespace) -\u003e int:\n    result = api.translate(Path(args.path), module=args.module)\n    if args.json:\n        print(det.canonical_json(result.to_json()))\n    elif result.ok:\n        print(f\"{result.module}: {len(result.functions)} function(s) translated\")\n    else:\n        print(f\"{result.module}: rejected\")\n        for diagnostic in result.diagnostics:\n            where = \"\"\n            if diagnostic.location is not None:\n                location = diagnostic.location\n                where = f\" at {location.file}:{location.line}:{location.column}\"\n            print(f\"- {diagnostic.code}{where}: {diagnostic.message}\")\n    return EXIT_OK if result.ok else EXIT_UNSUPPORTED\n\n\ndef _cmd_verify(args: argparse.Namespace) -\u003e int:\n    proof = args.proof\n    if args.proof_file:\n        proof = Path(args.proof_file).read_text(encoding=\"utf-8\")\n    law = api.Law(name=args.name, requires=args.requires, ensures=args.ensures)\n    result = api.verify(law, proof=proof, source=args.source)\n    print(det.canonical_json(result.to_json()))\n    return _STATUS_EXIT.get(result.status, EXIT_FAILED)\n\n\ndef _cmd_run(args: argparse.Namespace) -\u003e int:\n    from testme.sandbox import run_code\n\n    code = Path(args.file).read_text(encoding=\"utf-8\")\n    result = run_code(code, timeout_s=args.timeout)\n    print(det.canonical_json(result.to_json()))\n    if result.ok:\n        return EXIT_OK\n    if result.status in {\"sandbox_violation\", \"timeout\"}:\n        return EXIT_SANDBOX\n    return EXIT_FAILED\n\n\ndef _cmd_audit(args: argparse.Namespace) -\u003e int:\n    from testme import audit\n\n    path = Path(args.path)\n    if path.suffix == \".json\":\n        data = json.loads(path.read_text(encoding=\"utf-8\"))\n        report = audit.audit_axioms(data.get(\"axioms\", []))\n    else:\n        report = audit.audit_lean_source(path.read_text(encoding=\"utf-8\"), filename=str(path))\n    print(det.canonical_json(report.to_json()))\n    return EXIT_OK if report.ok else EXIT_UNSUPPORTED\n\n\ndef _cmd_ground(args: argparse.Namespace) -\u003e int:\n    report = api.ground(args.builtin, n=args.n, seed=args.seed)\n    print(det.canonical_json(report.to_json()))\n    if report.ok:\n        return EXIT_OK\n    return EXIT_TOOLCHAIN if report.status == \"toolchain_missing\" else EXIT_UNSUPPORTED\n\n\ndef _cmd_cache(args: argparse.Namespace) -\u003e int:\n    if args.cache_command == \"stats\":\n        print(det.canonical_json(api.cache.stats()))\n    else:\n        print(det.canonical_json(api.cache.invalidate()))\n    return EXIT_OK\n\n\ndef _cmd_mcp(args: argparse.Namespace) -\u003e int:\n    if args.mcp_command == \"serve\":\n        from testme.mcp.server import main as serve\n\n        serve()\n        return EXIT_OK\n    return EXIT_UNSUPPORTED\n\n\ndef build_parser() -\u003e argparse.ArgumentParser:\n    parser = argparse.ArgumentParser(\n        prog=\"testme\",\n        description=\"Formal verification for pure Python with pytest and Lean 4.\",\n    )\n    parser.add_argument(\"--version\", action=\"version\", version=f\"testme {__version__}\")\n    subparsers = parser.add_subparsers(dest=\"command\", required=True)\n\n    version = subparsers.add_parser(\"version\", help=\"print the version\")\n    version.set_defaults(handler=_cmd_version)\n\n    helper = subparsers.add_parser(\"help\", help=\"print machine-readable SDK help\")\n    helper.add_argument(\"topic\", nargs=\"?\")\n    helper.set_defaults(handler=_cmd_help)\n\n    translate = subparsers.add_parser(\"translate\", help=\"translate a pure Python module to TIR\")\n    translate.add_argument(\"path\")\n    translate.add_argument(\"--module\")\n    translate.add_argument(\"--json\", action=\"store_true\")\n    translate.set_defaults(handler=_cmd_translate)\n\n    verify = subparsers.add_parser(\"verify\", help=\"state and check a law\")\n    verify.add_argument(\"--requires\", required=True)\n    verify.add_argument(\"--ensures\", required=True)\n    verify.add_argument(\"--name\", default=\"cli_law\")\n    verify.add_argument(\"--proof\")\n    verify.add_argument(\"--proof-file\")\n    verify.add_argument(\"--source\")\n    verify.set_defaults(handler=_cmd_verify)\n\n    run = subparsers.add_parser(\"run\", aliases=[\"exec\"], help=\"run a code-mode script in the sandbox\")\n    run.add_argument(\"-f\", \"--file\", required=True)\n    run.add_argument(\"--timeout\", type=int, default=10)\n    run.set_defaults(handler=_cmd_run)\n\n    audit = subparsers.add_parser(\"audit\", help=\"audit a Lean source file or a receipt JSON\")\n    audit.add_argument(\"path\")\n    audit.set_defaults(handler=_cmd_audit)\n\n    ground = subparsers.add_parser(\"ground\", help=\"run the differential grounding harness\")\n    ground.add_argument(\"builtin\")\n    ground.add_argument(\"-n\", type=int, default=1000)\n    ground.add_argument(\"--seed\", type=int, default=0)\n    ground.set_defaults(handler=_cmd_ground)\n\n    cache = subparsers.add_parser(\"cache\", help=\"inspect or clear the verification cache\")\n    cache_sub = cache.add_subparsers(dest=\"cache_command\", required=True)\n    cache_sub.add_parser(\"stats\")\n    cache_sub.add_parser(\"clear\")\n    cache.set_defaults(handler=_cmd_cache)\n\n    mcp = subparsers.add_parser(\"mcp\", help=\"MCP code-mode server\")\n    mcp_sub = mcp.add_subparsers(dest=\"mcp_command\", required=True)\n    mcp_sub.add_parser(\"serve\")\n    mcp.set_defaults(handler=_cmd_mcp)\n\n    return parser\n\n\ndef main(argv: Sequence[str] | None = None) -\u003e int:\n    args = build_parser().parse_args(argv)\n    return args.handler(args)\n\n\nif __name__ == \"__main__\":\n    raise SystemExit(main())", "src_lines": 179, "src_cut": 0, "src_why": "", "syms": [{"n": "_cmd_version", "k": "function", "l": 26, "s": "def _cmd_version(args)", "d": ""}, {"n": "_cmd_help", "k": "function", "l": 31, "s": "def _cmd_help(args)", "d": ""}, {"n": "_cmd_translate", "k": "function", "l": 36, "s": "def _cmd_translate(args)", "d": ""}, {"n": "_cmd_verify", "k": "function", "l": 53, "s": "def _cmd_verify(args)", "d": ""}, {"n": "_cmd_run", "k": "function", "l": 63, "s": "def _cmd_run(args)", "d": ""}, {"n": "_cmd_audit", "k": "function", "l": 76, "s": "def _cmd_audit(args)", "d": ""}, {"n": "_cmd_ground", "k": "function", "l": 89, "s": "def _cmd_ground(args)", "d": ""}, {"n": "_cmd_cache", "k": "function", "l": 97, "s": "def _cmd_cache(args)", "d": ""}, {"n": "_cmd_mcp", "k": "function", "l": 105, "s": "def _cmd_mcp(args)", "d": ""}, {"n": "build_parser", "k": "function", "l": 114, "s": "def build_parser()", "d": ""}, {"n": "main", "k": "function", "l": 173, "s": "def main(argv)", "d": ""}]}, {"id": "file:src/testme/determinism.py", "f": "src/testme/determinism.py", "l": "determinism.py", "g": 2, "c": "hsl(285, 57%, 60%)", "ly": "testing", "lg": "py", "r": 0.056424, "rp": 6, "fd": 0, "d": "", "a": 1.32549, "p": [-0.33781, 0.88889, 0.30946], "src": "from __future__ import annotations\n\nimport hashlib\nimport json\nimport platform\nimport unicodedata\nfrom pathlib import Path\nfrom typing import Any\n\nRECEIPT_SCHEMA = \"testme.receipt/v1\"\n\n\ndef nfc(text: str) -\u003e str:\n    return unicodedata.normalize(\"NFC\", text)\n\n\ndef _normalize(value: Any) -\u003e Any:\n    if isinstance(value, str):\n        return nfc(value)\n    if isinstance(value, dict):\n        return {nfc(str(key)): _normalize(item) for key, item in value.items()}\n    if isinstance(value, (list, tuple)):\n        return [_normalize(item) for item in value]\n    return value\n\n\ndef canonical_json(value: Any) -\u003e str:\n    return json.dumps(\n        _normalize(value),\n        sort_keys=True,\n        separators=(\",\", \":\"),\n        ensure_ascii=False,\n        allow_nan=False,\n    )\n\n\ndef canonical_bytes(value: Any) -\u003e bytes:\n    return canonical_json(value).encode(\"utf-8\")\n\n\ndef sha256_text(text: str) -\u003e str:\n    return hashlib.sha256(text.encode(\"utf-8\")).hexdigest()\n\n\ndef sha256_file(path: str | Path) -\u003e str:\n    digest = hashlib.sha256()\n    with Path(path).open(\"rb\") as handle:\n        for chunk in iter(lambda: handle.read(65536), b\"\"):\n            digest.update(chunk)\n    return digest.hexdigest()\n\n\ndef hash_map(items: dict[str, str]) -\u003e str:\n    return sha256_text(canonical_json(items))\n\n\ndef cache_key(\n    *,\n    sources: dict[str, str],\n    law: dict[str, Any],\n    proof: str | None,\n    lean_version: str,\n    python_version: str,\n) -\u003e str:\n    return sha256_text(\n        canonical_json(\n            {\n                \"schema\": \"testme.cache/v1\",\n                \"sources\": sources,\n                \"law\": law,\n                \"proof\": sha256_text(proof) if proof is not None else None,\n                \"lean\": lean_version,\n                \"python\": python_version,\n            }\n        )\n    )\n\n\ndef relative_path(path: str | Path, root: str | Path | None = None) -\u003e str:\n    resolved = Path(path).resolve()\n    base = Path(root).resolve() if root is not None else Path.cwd().resolve()\n    try:\n        return resolved.relative_to(base).as_posix()\n    except ValueError:\n        return resolved.name\n\n\ndef platform_fingerprint() -\u003e str:\n    return sha256_text(\n        canonical_json(\n            {\n                \"python\": platform.python_version(),\n                \"implementation\": platform.python_implementation(),\n            }\n        )\n    )", "src_lines": 96, "src_cut": 0, "src_why": "", "syms": [{"n": "nfc", "k": "function", "l": 13, "s": "def nfc(text)", "d": ""}, {"n": "_normalize", "k": "function", "l": 17, "s": "def _normalize(value)", "d": ""}, {"n": "canonical_json", "k": "function", "l": 27, "s": "def canonical_json(value)", "d": ""}, {"n": "canonical_bytes", "k": "function", "l": 37, "s": "def canonical_bytes(value)", "d": ""}, {"n": "sha256_text", "k": "function", "l": 41, "s": "def sha256_text(text)", "d": ""}, {"n": "sha256_file", "k": "function", "l": 45, "s": "def sha256_file(path)", "d": ""}, {"n": "hash_map", "k": "function", "l": 53, "s": "def hash_map(items)", "d": ""}, {"n": "cache_key", "k": "function", "l": 57, "s": "def cache_key()", "d": ""}, {"n": "relative_path", "k": "function", "l": 79, "s": "def relative_path(path, root)", "d": ""}, {"n": "platform_fingerprint", "k": "function", "l": 88, "s": "def platform_fingerprint()", "d": ""}]}, {"id": "file:src/testme/emit/__init__.py", "f": "src/testme/emit/__init__.py", "l": "__init__.py", "g": 0, "c": "hsl(354, 62%, 58%)", "ly": "testing", "lg": "py", "r": 0.021412, "rp": 7, "fd": 0, "d": "", "a": -1.23284, "p": [-0.41288, 0.44444, -0.79498], "src": "from __future__ import annotations\n\nfrom dataclasses import dataclass\nfrom typing import Any\n\nfrom testme.api import Diagnostic\n\n\n@dataclass(frozen=True)\nclass EmitResult:\n    ok: bool\n    lean: str | None\n    diagnostics: tuple[Diagnostic, ...]\n\n    def to_json(self) -\u003e dict[str, Any]:\n        return {\n            \"ok\": self.ok,\n            \"lean\": self.lean,\n            \"diagnostics\": [diagnostic.to_json() for diagnostic in self.diagnostics],\n        }\n\n\ndef emit_module(tir: dict[str, Any]) -\u003e EmitResult:\n    return EmitResult(\n        ok=False,\n        lean=None,\n        diagnostics=(\n            Diagnostic(\n                \"TM1003\",\n                \"Lean emission is not available in this build\",\n                hint=\"lands in M2 of PLAN.md once the Lean runtime is pinned\",\n            ),\n        ),\n    )", "src_lines": 34, "src_cut": 0, "src_why": "", "syms": [{"n": "EmitResult", "k": "class", "l": 10, "s": "class EmitResult", "d": ""}, {"n": "to_json", "k": "method", "l": 15, "s": "def to_json(self)", "d": ""}, {"n": "emit_module", "k": "function", "l": 23, "s": "def emit_module(tir)", "d": ""}]}, {"id": "file:src/testme/grounding/__init__.py", "f": "src/testme/grounding/__init__.py", "l": "__init__.py", "g": 0, "c": "hsl(354, 62%, 58%)", "ly": "testing", "lg": "py", "r": 0.021412, "rp": 7, "fd": 0, "d": "", "a": -0.33163, "p": [0.14745, -0.74074, -0.65541], "src": "from __future__ import annotations\n\nimport builtins\nimport random\nfrom dataclasses import dataclass\nfrom typing import Any, Callable, Iterable, Sequence\n\nfrom testme.api import Diagnostic\n\nLEAN_EVALUATORS: dict[str, Callable[[Any], Any]] = {}\n\n\n@dataclass(frozen=True)\nclass GroundingReport:\n    ok: bool\n    builtin: str\n    status: str\n    checked: int\n    seed: int\n    divergences: tuple[dict[str, Any], ...]\n    diagnostics: tuple[Diagnostic, ...]\n\n    def to_json(self) -\u003e dict[str, Any]:\n        return {\n            \"ok\": self.ok,\n            \"builtin\": self.builtin,\n            \"status\": self.status,\n            \"checked\": self.checked,\n            \"seed\": self.seed,\n            \"divergences\": list(self.divergences),\n            \"diagnostics\": [diagnostic.to_json() for diagnostic in self.diagnostics],\n        }\n\n\ndef capture(fn: Callable[[Any], Any], value: Any) -\u003e dict[str, Any]:\n    try:\n        return {\"ok\": True, \"value\": repr(fn(value))}\n    except Exception as exc:\n        return {\"ok\": False, \"error\": type(exc).__name__, \"message\": str(exc)}\n\n\ndef differential(\n    left: Callable[[Any], Any],\n    right: Callable[[Any], Any],\n    inputs: Iterable[Any],\n) -\u003e tuple[dict[str, Any], ...]:\n    divergences: list[dict[str, Any]] = []\n    for index, value in enumerate(inputs):\n        left_result = capture(left, value)\n        right_result = capture(right, value)\n        if left_result != right_result:\n            divergences.append(\n                {\"index\": index, \"input\": repr(value), \"left\": left_result, \"right\": right_result}\n            )\n    return tuple(divergences)\n\n\ndef _int_lists(rng: random.Random, n: int) -\u003e list[list[int]]:\n    cases: list[list[int]] = [[], [0], [-1], [1, 2, 3], list(range(50))]\n    while len(cases) \u003c n:\n        size = rng.choice([0, 1, 2, 3, 5, 10, 25])\n        cases.append([rng.randint(-(10**6), 10**6) for _ in range(size)])\n    return cases[:n]\n\n\nGENERATORS: dict[str, Callable[[random.Random, int], list[Any]]] = {\n    \"len\": _int_lists,\n    \"sum\": _int_lists,\n    \"min\": _int_lists,\n    \"max\": _int_lists,\n    \"sorted\": _int_lists,\n    \"reversed\": _int_lists,\n    \"any\": _int_lists,\n    \"all\": _int_lists,\n}\n\n\ndef ground_builtin(\n    builtin: str,\n    *,\n    n: int = 1000,\n    seed: int = 0,\n    lean_evaluator: Callable[[Any], Any] | None = None,\n) -\u003e GroundingReport:\n    generator = GENERATORS.get(builtin)\n    if generator is None:\n        return GroundingReport(\n            ok=False,\n            builtin=builtin,\n            status=\"unsupported\",\n            checked=0,\n            seed=seed,\n            divergences=(),\n            diagnostics=(Diagnostic(\"TM6001\", f\"no grounding generator for {builtin!r}\"),),\n        )\n    if lean_evaluator is None:\n        return GroundingReport(\n            ok=False,\n            builtin=builtin,\n            status=\"toolchain_missing\",\n            checked=0,\n            seed=seed,\n            divergences=(),\n            diagnostics=(\n                Diagnostic(\n                    \"TM3001\",\n                    \"no Lean evaluator registered for differential grounding\",\n                    hint=\"build the Lean runtime and register it in testme.grounding.LEAN_EVALUATORS\",\n                ),\n            ),\n        )\n    rng = random.Random(seed)\n    inputs = generator(rng, n)\n    divergences = differential(getattr(builtins, builtin), lean_evaluator, inputs)\n    return GroundingReport(\n        ok=not divergences,\n        builtin=builtin,\n        status=\"ok\" if not divergences else \"diverged\",\n        checked=len(inputs),\n        seed=seed,\n        divergences=divergences,\n        diagnostics=(),\n    )", "src_lines": 123, "src_cut": 0, "src_why": "", "syms": [{"n": "GroundingReport", "k": "class", "l": 14, "s": "class GroundingReport", "d": ""}, {"n": "to_json", "k": "method", "l": 23, "s": "def to_json(self)", "d": ""}, {"n": "capture", "k": "function", "l": 35, "s": "def capture(fn, value)", "d": ""}, {"n": "differential", "k": "function", "l": 42, "s": "def differential(left, right, inputs)", "d": ""}, {"n": "_int_lists", "k": "function", "l": 58, "s": "def _int_lists(rng, n)", "d": ""}, {"n": "ground_builtin", "k": "function", "l": 78, "s": "def ground_builtin(builtin)", "d": ""}]}, {"id": "file:src/testme/law.py", "f": "src/testme/law.py", "l": "law.py", "g": 3, "c": "hsl(204, 58%, 62%)", "ly": "testing", "lg": "py", "r": 0.057812, "rp": 4, "fd": 0, "d": "", "a": 2.26671, "p": [0.28823, -0.81481, 0.50299], "src": "from __future__ import annotations\n\nimport inspect\nimport os\nfrom dataclasses import dataclass\nfrom typing import Any, Callable, TypeVar\n\nfrom testme import api\nfrom testme import determinism as det\n\nF = TypeVar(\"F\", bound=Callable[..., Any])\n\nVERIFY_ENV = \"TESTME_VERIFY\"\n\n\n@dataclass(frozen=True)\nclass Law:\n    name: str\n    requires: str\n    ensures: str\n    proof: str | None = None\n    params: tuple[str, ...] = ()\n\n    def to_api(self) -\u003e api.Law:\n        return api.Law(\n            name=self.name,\n            requires=self.requires,\n            ensures=self.ensures,\n            proof=self.proof,\n        )\n\n\ndef law(*, requires: str, ensures: str, proof: str | None = None) -\u003e Callable[[F], F]:\n    def decorate(fn: F) -\u003e F:\n        params = tuple(inspect.signature(fn).parameters)\n        spec = Law(\n            name=fn.__name__,\n            requires=requires,\n            ensures=ensures,\n            proof=proof,\n            params=params,\n        )\n\n        def wrapper() -\u003e None:\n            if os.environ.get(VERIFY_ENV) == \"1\":\n                result = api.verify(spec.to_api(), proof=spec.proof)\n                if result.status == \"toolchain_missing\":\n                    import pytest\n\n                    pytest.skip(\"; \".join(diagnostic.message for diagnostic in result.diagnostics))\n                if not result.ok:\n                    raise AssertionError(det.canonical_json(result.to_json()))\n                return\n            import pytest\n\n            pytest.skip(\"law fuzzing is not available in this build; run with --testme\")\n\n        wrapper.__name__ = fn.__name__\n        wrapper.__qualname__ = fn.__qualname__\n        wrapper.__module__ = fn.__module__\n        wrapper.__doc__ = fn.__doc__\n        wrapper.__testme_law__ = spec  # type: ignore[attr-defined]\n\n        try:\n            import pytest\n\n            return pytest.mark.laws(wrapper)  # type: ignore[return-value]\n        except ImportError:\n            return wrapper  # type: ignore[return-value]\n\n    return decorate", "src_lines": 71, "src_cut": 0, "src_why": "", "syms": [{"n": "Law", "k": "class", "l": 17, "s": "class Law", "d": ""}, {"n": "to_api", "k": "method", "l": 24, "s": "def to_api(self)", "d": ""}, {"n": "law", "k": "function", "l": 33, "s": "def law()", "d": ""}, {"n": "decorate", "k": "function", "l": 34, "s": "def decorate(fn)", "d": ""}, {"n": "wrapper", "k": "function", "l": 44, "s": "def wrapper()", "d": ""}]}, {"id": "file:src/testme/mcp/__init__.py", "f": "src/testme/mcp/__init__.py", "l": "__init__.py", "g": 4, "c": "hsl(19, 66%, 60%)", "ly": "testing", "lg": "py", "r": 0.021412, "rp": 7, "fd": 0, "d": "", "a": 3.88383, "p": [0.74553, -0.22222, 0.62833], "src": "", "src_lines": 0, "src_cut": 0, "src_why": "empty", "syms": []}, {"id": "file:src/testme/mcp/__main__.py", "f": "src/testme/mcp/__main__.py", "l": "__main__.py", "g": 2, "c": "hsl(285, 57%, 60%)", "ly": "testing", "lg": "py", "r": 0.021412, "rp": 7, "fd": 0, "d": "", "a": 1.7761, "p": [-0.22198, 0.51852, 0.82575], "src": "from testme.mcp.server import main\n\nmain()", "src_lines": 3, "src_cut": 0, "src_why": "", "syms": []}, {"id": "file:src/testme/mcp/server.py", "f": "src/testme/mcp/server.py", "l": "server.py", "g": 2, "c": "hsl(285, 57%, 60%)", "ly": "testing", "lg": "py", "r": 0.082382, "rp": 3, "fd": 0, "d": "", "a": 1.5508, "p": [-0.88284, 0.2963, 0.36442], "src": "from __future__ import annotations\n\nfrom typing import Any\n\nfrom testme import __version__\nfrom testme.determinism import canonical_json\nfrom testme.sandbox import run_code\n\n\ndef build_server() -\u003e Any:\n    from mcp.server.mcpserver import MCPServer\n\n    server = MCPServer(\n        name=\"testme\",\n        version=__version__,\n        instructions=(\n            \"Code mode: write Python against the testme SDK \"\n            \"(import testme.api as tm) and call tm.emit(value).\"\n        ),\n    )\n\n    @server.tool(\n        description=(\n            \"Run Python code against the testme SDK in a sandbox. \"\n            \"Import testme.api as tm and call tm.emit(value) to return canonical JSON.\"\n        )\n    )\n    def run(code: str, timeout_s: int = 10) -\u003e str:\n        result = run_code(code, timeout_s=timeout_s)\n        return canonical_json(result.to_json())\n\n    return server\n\n\ndef main() -\u003e None:\n    build_server().run(transport=\"stdio\")\n\n\nif __name__ == \"__main__\":\n    main()", "src_lines": 40, "src_cut": 0, "src_why": "", "syms": [{"n": "build_server", "k": "function", "l": 10, "s": "def build_server()", "d": ""}, {"n": "run", "k": "function", "l": 28, "s": "def run(code, timeout_s)", "d": ""}, {"n": "main", "k": "function", "l": 35, "s": "def main()", "d": ""}]}, {"id": "file:src/testme/plugin.py", "f": "src/testme/plugin.py", "l": "plugin.py", "g": 4, "c": "hsl(19, 66%, 60%)", "ly": "testing", "lg": "py", "r": 0.021412, "rp": 7, "fd": 0, "d": "", "a": 3.20792, "p": [0.67965, 0.59259, -0.43234], "src": "from __future__ import annotations\n\nimport os\n\nimport pytest\n\nVERIFY_ENV = \"TESTME_VERIFY\"\n\n\ndef pytest_addoption(parser: pytest.Parser) -\u003e None:\n    group = parser.getgroup(\"testme\")\n    group.addoption(\n        \"--testme\",\n        action=\"store_true\",\n        default=False,\n        help=\"verify @law items with the Lean kernel\",\n    )\n    group.addoption(\n        \"--testme-report\",\n        metavar=\"PATH\",\n        default=None,\n        help=\"write a JSON receipt report for law verification\",\n    )\n\n\ndef pytest_configure(config: pytest.Config) -\u003e None:\n    config.addinivalue_line(\"markers\", \"laws: formal laws collected and verified by testme\")\n    if config.getoption(\"--testme\"):\n        os.environ[VERIFY_ENV] = \"1\"\n\n\ndef pytest_unconfigure(config: pytest.Config) -\u003e None:\n    if config.getoption(\"--testme\"):\n        os.environ.pop(VERIFY_ENV, None)\n\n\ndef pytest_collection_modifyitems(config: pytest.Config, items: list[pytest.Item]) -\u003e None:\n    if config.getoption(\"--testme\"):\n        return\n    skip = pytest.mark.skip(reason=\"law verification disabled; run with --testme\")\n    for item in items:\n        if \"laws\" in item.keywords:\n            item.add_marker(skip)", "src_lines": 43, "src_cut": 0, "src_why": "", "syms": [{"n": "pytest_addoption", "k": "function", "l": 10, "s": "def pytest_addoption(parser)", "d": ""}, {"n": "pytest_configure", "k": "function", "l": 26, "s": "def pytest_configure(config)", "d": ""}, {"n": "pytest_unconfigure", "k": "function", "l": 32, "s": "def pytest_unconfigure(config)", "d": ""}, {"n": "pytest_collection_modifyitems", "k": "function", "l": 37, "s": "def pytest_collection_modifyitems(config, items)", "d": ""}]}, {"id": "file:src/testme/sandbox.py", "f": "src/testme/sandbox.py", "l": "sandbox.py", "g": 1, "c": "hsl(112, 57%, 62%)", "ly": "testing", "lg": "py", "r": 0.099194, "rp": 2, "fd": 0, "d": "", "a": 0.38428, "p": [-0.61183, -0.66667, 0.4257], "src": "from __future__ import annotations\n\nimport ast\nimport json\nimport os\nimport resource\nimport subprocess\nimport sys\nimport tempfile\nfrom dataclasses import dataclass\nfrom pathlib import Path\nfrom typing import Any\n\nfrom testme import determinism as det\nfrom testme.api import Diagnostic, Location\n\nALLOWED_MODULES = frozenset({\"testme\", \"testme.api\"})\nALLOWED_STDLIB = frozenset(\n    {\n        \"collections\",\n        \"dataclasses\",\n        \"functools\",\n        \"itertools\",\n        \"json\",\n        \"math\",\n        \"operator\",\n        \"re\",\n        \"statistics\",\n        \"string\",\n    }\n)\nFORBIDDEN_CALLS = frozenset(\n    {\"__import__\", \"breakpoint\", \"compile\", \"eval\", \"exec\", \"exit\", \"input\", \"open\", \"quit\"}\n)\nFORBIDDEN_ATTRS = frozenset(\n    {\n        \"chmod\",\n        \"chown\",\n        \"execv\",\n        \"execve\",\n        \"fork\",\n        \"kill\",\n        \"makedirs\",\n        \"mkdir\",\n        \"popen\",\n        \"remove\",\n        \"rename\",\n        \"replace\",\n        \"rmdir\",\n        \"spawn\",\n        \"system\",\n        \"unlink\",\n    }\n)\n\nRESULT_MARKER = \"__TESTME_RESULT__\"\n\nRUNNER = r'''\nimport json\nimport sys\n\nimport testme.api as tm\n\npayload = json.loads(sys.stdin.read())\nemitted = []\ntm._set_emitter(emitted.append)\nenvelope = {\"ok\": True, \"emitted\": emitted, \"error\": None}\nnamespace = {\"__name__\": \"__testme__\", \"__builtins__\": __builtins__}\ntry:\n    exec(compile(payload[\"code\"], \"\u003ccode\u003e\", \"exec\"), namespace)\nexcept BaseException as exc:\n    envelope[\"ok\"] = False\n    envelope[\"error\"] = {\"type\": type(exc).__name__, \"message\": str(exc)}\nsys.stdout.flush()\nsys.stdout.write(\"\\n\" + \"__TESTME_RESULT__\" + json.dumps(envelope, sort_keys=True))\n'''\n\n\n@dataclass(frozen=True)\nclass RunResult:\n    ok: bool\n    status: str\n    emitted: tuple[Any, ...]\n    stdout: str\n    stderr: str\n    error: dict[str, Any] | None\n    exit_code: int\n\n    def to_json(self) -\u003e dict[str, Any]:\n        return {\n            \"ok\": self.ok,\n            \"status\": self.status,\n            \"emitted\": list(self.emitted),\n            \"stdout\": self.stdout,\n            \"stderr\": self.stderr,\n            \"error\": self.error,\n            \"exit_code\": self.exit_code,\n        }\n\n\ndef preflight(code: str) -\u003e list[Diagnostic]:\n    try:\n        tree = ast.parse(code, filename=\"\u003ccode\u003e\")\n    except SyntaxError as exc:\n        return [\n            Diagnostic(\n                \"TM4002\",\n                f\"syntax error: {exc.msg}\",\n                Location(\"\u003ccode\u003e\", exc.lineno or 1, exc.offset or 0),\n            )\n        ]\n\n    diagnostics: list[Diagnostic] = []\n\n    def add(node: ast.AST, code_name: str, message: str) -\u003e None:\n        diagnostics.append(\n            Diagnostic(\n                code_name,\n                message,\n                Location(\"\u003ccode\u003e\", getattr(node, \"lineno\", 1), getattr(node, \"col_offset\", 0)),\n            )\n        )\n\n    for node in ast.walk(tree):\n        if isinstance(node, ast.Import):\n            for alias in node.names:\n                if alias.name not in ALLOWED_MODULES and alias.name.split(\".\")[0] not in ALLOWED_STDLIB:\n                    add(node, \"TM4001\", f\"import of {alias.name!r} is not allowed in code mode\")\n        elif isinstance(node, ast.ImportFrom):\n            module = node.module or \"\"\n            if module not in ALLOWED_MODULES and module.split(\".\")[0] not in ALLOWED_STDLIB:\n                add(node, \"TM4001\", f\"import from {module!r} is not allowed in code mode\")\n        elif isinstance(node, ast.Call):\n            func = node.func\n            if isinstance(func, ast.Name) and func.id in FORBIDDEN_CALLS:\n                add(node, \"TM4001\", f\"call to {func.id!r} is not allowed in code mode\")\n            if isinstance(func, ast.Attribute) and func.attr in FORBIDDEN_ATTRS:\n                add(node, \"TM4001\", f\"call to {func.attr!r} is not allowed in code mode\")\n        elif isinstance(node, ast.Attribute) and node.attr.startswith(\"__\") and node.attr.endswith(\"__\"):\n            add(node, \"TM4001\", f\"dunder attribute access {node.attr!r} is not allowed in code mode\")\n        elif isinstance(node, (ast.Global, ast.Nonlocal)):\n            add(node, \"TM4001\", \"global/nonlocal statements are not allowed in code mode\")\n\n    return diagnostics\n\n\ndef _environment(home: str) -\u003e dict[str, str]:\n    package_root = Path(__file__).resolve().parents[1]\n    return {\n        \"PATH\": os.defpath,\n        \"HOME\": home,\n        \"TMPDIR\": home,\n        \"PYTHONPATH\": str(package_root),\n        \"PYTHONHASHSEED\": \"0\",\n        \"PYTHONIOENCODING\": \"utf-8\",\n        \"TZ\": \"UTC\",\n        \"LANG\": \"C.UTF-8\",\n        \"LC_ALL\": \"C.UTF-8\",\n    }\n\n\ndef _limits(memory_mb: int, cpu_s: int):\n    def apply() -\u003e None:\n        os.setsid()\n        limit = memory_mb * 1024 * 1024\n        resource.setrlimit(resource.RLIMIT_AS, (limit, limit))\n        resource.setrlimit(resource.RLIMIT_CPU, (cpu_s, cpu_s))\n        resource.setrlimit(resource.RLIMIT_FSIZE, (1024 * 1024, 1024 * 1024))\n        resource.setrlimit(resource.RLIMIT_CORE, (0, 0))\n        resource.setrlimit(resource.RLIMIT_NOFILE, (64, 64))\n\n    return apply\n\n\ndef _decode(data: bytes | str | None) -\u003e str:\n    if data is None:\n        return \"\"\n    if isinstance(data, bytes):\n        return data.decode(\"utf-8\", \"replace\")\n    return data\n\n\ndef run_code(\n    code: str,\n    *,\n    timeout_s: int = 10,\n    memory_mb: int = 512,\n    output_limit: int = 65536,\n) -\u003e RunResult:\n    diagnostics = preflight(code)\n    if diagnostics:\n        return RunResult(\n            ok=False,\n            status=\"sandbox_violation\",\n            emitted=(),\n            stdout=\"\",\n            stderr=\"\",\n            error={\n                \"type\": \"SandboxViolation\",\n                \"message\": diagnostics[0].message,\n                \"diagnostics\": [diagnostic.to_json() for diagnostic in diagnostics],\n            },\n            exit_code=4,\n        )\n\n    timeout_s = max(1, min(int(timeout_s), 60))\n    payload = det.canonical_bytes({\"code\": code})\n\n    with tempfile.TemporaryDirectory(prefix=\"testme-run-\") as tmp:\n        env = _environment(tmp)\n        try:\n            proc = subprocess.run(\n                [sys.executable, \"-B\", \"-c\", RUNNER],\n                input=payload,\n                capture_output=True,\n                timeout=timeout_s,\n                cwd=tmp,\n                env=env,\n                preexec_fn=_limits(memory_mb, timeout_s),\n                check=False,\n            )\n        except subprocess.TimeoutExpired as exc:\n            return RunResult(\n                ok=False,\n                status=\"timeout\",\n                emitted=(),\n                stdout=_decode(exc.stdout)[:output_limit],\n                stderr=_decode(exc.stderr)[:output_limit],\n                error={\"type\": \"Timeout\", \"message\": f\"code exceeded {timeout_s}s\"},\n                exit_code=4,\n            )\n\n    stdout = _decode(proc.stdout)[:output_limit]\n    stderr = _decode(proc.stderr)[:output_limit]\n    index = stdout.rfind(RESULT_MARKER)\n    if index \u003c 0:\n        return RunResult(\n            ok=False,\n            status=\"error\",\n            emitted=(),\n            stdout=stdout,\n            stderr=stderr,\n            error={\n                \"type\": \"RunnerError\",\n                \"message\": \"sandbox runner produced no result\",\n                \"exit_code\": proc.returncode,\n            },\n            exit_code=proc.returncode if proc.returncode != 0 else 1,\n        )\n\n    envelope = json.loads(stdout[index + len(RESULT_MARKER) :])\n    ok = bool(envelope.get(\"ok\")) and proc.returncode == 0\n    error = envelope.get(\"error\")\n    if not ok and error is None:\n        error = {\"type\": \"RunnerError\", \"message\": f\"runner exited with {proc.returncode}\"}\n    return RunResult(\n        ok=ok,\n        status=\"ok\" if ok else \"error\",\n        emitted=tuple(envelope.get(\"emitted\") or ()),\n        stdout=stdout[:index],\n        stderr=stderr,\n        error=error,\n        exit_code=0 if ok else 1,\n    )", "src_lines": 264, "src_cut": 0, "src_why": "", "syms": [{"n": "RunResult", "k": "class", "l": 80, "s": "class RunResult", "d": ""}, {"n": "to_json", "k": "method", "l": 89, "s": "def to_json(self)", "d": ""}, {"n": "preflight", "k": "function", "l": 101, "s": "def preflight(code)", "d": ""}, {"n": "add", "k": "function", "l": 115, "s": "def add(node, code_name, message)", "d": ""}, {"n": "_environment", "k": "function", "l": 147, "s": "def _environment(home)", "d": ""}, {"n": "_limits", "k": "function", "l": 162, "s": "def _limits(memory_mb, cpu_s)", "d": ""}, {"n": "apply", "k": "function", "l": 163, "s": "def apply()", "d": ""}, {"n": "_decode", "k": "function", "l": 175, "s": "def _decode(data)", "d": ""}, {"n": "run_code", "k": "function", "l": 183, "s": "def run_code(code)", "d": ""}]}, {"id": "file:src/testme/tir/__init__.py", "f": "src/testme/tir/__init__.py", "l": "__init__.py", "g": 0, "c": "hsl(354, 62%, 58%)", "ly": "testing", "lg": "py", "r": 0.021412, "rp": 7, "fd": 0, "d": "", "a": -1.45814, "p": [-0.86283, 0.07407, -0.50003], "src": "from __future__ import annotations\n\nimport ast\nfrom typing import Any\n\nfrom testme.api import Diagnostic, Location, TranslationResult\n\nIGNORED_IMPORT_ROOTS = frozenset({\"testme\"})\n\nPURE_BUILTINS = frozenset(\n    {\n        \"abs\",\n        \"all\",\n        \"any\",\n        \"bool\",\n        \"dict\",\n        \"divmod\",\n        \"enumerate\",\n        \"filter\",\n        \"frozenset\",\n        \"int\",\n        \"isinstance\",\n        \"len\",\n        \"list\",\n        \"map\",\n        \"max\",\n        \"min\",\n        \"pow\",\n        \"range\",\n        \"reversed\",\n        \"round\",\n        \"set\",\n        \"sorted\",\n        \"str\",\n        \"sum\",\n        \"tuple\",\n        \"zip\",\n    }\n)\n\nPURE_METHODS = frozenset(\n    {\n        \"count\",\n        \"endswith\",\n        \"find\",\n        \"get\",\n        \"index\",\n        \"items\",\n        \"join\",\n        \"keys\",\n        \"lower\",\n        \"replace\",\n        \"split\",\n        \"startswith\",\n        \"strip\",\n        \"upper\",\n        \"values\",\n    }\n)\n\nFORBIDDEN_CALLS = frozenset(\n    {\n        \"__import__\",\n        \"breakpoint\",\n        \"compile\",\n        \"delattr\",\n        \"eval\",\n        \"exec\",\n        \"exit\",\n        \"getattr\",\n        \"globals\",\n        \"hash\",\n        \"id\",\n        \"input\",\n        \"iter\",\n        \"locals\",\n        \"next\",\n        \"open\",\n        \"print\",\n        \"quit\",\n        \"setattr\",\n        \"vars\",\n    }\n)\n\nFORBIDDEN_NODES: tuple[tuple[type[ast.AST], str, str], ...] = (\n    (ast.AsyncFunctionDef, \"TM1001\", \"async functions are not supported\"),\n    (ast.ClassDef, \"TM1001\", \"classes are not supported in v1\"),\n    (ast.Global, \"TM1002\", \"global mutation is not pure\"),\n    (ast.Nonlocal, \"TM1002\", \"nonlocal mutation is not pure\"),\n    (ast.Yield, \"TM1001\", \"generators are not supported\"),\n    (ast.YieldFrom, \"TM1001\", \"generators are not supported\"),\n    (ast.Await, \"TM1001\", \"await is not supported\"),\n    (ast.AsyncFor, \"TM1001\", \"async is not supported\"),\n    (ast.AsyncWith, \"TM1001\", \"async is not supported\"),\n    (ast.Lambda, \"TM1001\", \"lambdas are not supported in v1\"),\n    (ast.With, \"TM1001\", \"context managers are not supported in v1\"),\n    (ast.Try, \"TM1005\", \"try/except is not supported yet\"),\n    (ast.Raise, \"TM1005\", \"explicit raise is not supported yet\"),\n    (ast.While, \"TM1001\", \"while loops are not supported yet\"),\n    (ast.Match, \"TM1001\", \"match statements are not supported\"),\n    (ast.Delete, \"TM1002\", \"deletion mutates state\"),\n    (ast.Break, \"TM1001\", \"break is not supported\"),\n    (ast.Continue, \"TM1001\", \"continue is not supported\"),\n    (ast.ListComp, \"TM1001\", \"comprehensions are not supported yet\"),\n    (ast.SetComp, \"TM1001\", \"comprehensions are not supported yet\"),\n    (ast.DictComp, \"TM1001\", \"comprehensions are not supported yet\"),\n    (ast.GeneratorExp, \"TM1001\", \"generator expressions are not supported\"),\n    (ast.JoinedStr, \"TM1001\", \"f-strings are not supported\"),\n    (ast.NamedExpr, \"TM1001\", \"assignment expressions are not supported\"),\n    (ast.Starred, \"TM1001\", \"starred arguments are not supported\"),\n    (ast.Import, \"TM1006\", \"imports inside functions are not supported\"),\n    (ast.ImportFrom, \"TM1006\", \"imports inside functions are not supported\"),\n)\n\n_BIN_OPS = {\n    ast.Add: \"add\",\n    ast.Sub: \"sub\",\n    ast.Mult: \"mul\",\n    ast.FloorDiv: \"floordiv\",\n    ast.Mod: \"mod\",\n    ast.Pow: \"pow\",\n    ast.LShift: \"lshift\",\n    ast.RShift: \"rshift\",\n    ast.BitOr: \"bitor\",\n    ast.BitXor: \"bitxor\",\n    ast.BitAnd: \"bitand\",\n}\n\n_UNARY_OPS = {ast.UAdd: \"uadd\", ast.USub: \"usub\", ast.Not: \"not\", ast.Invert: \"invert\"}\n\n_BOOL_OPS = {ast.And: \"and\", ast.Or: \"or\"}\n\n_COMPARE_OPS = {\n    ast.Eq: \"eq\",\n    ast.NotEq: \"noteq\",\n    ast.Lt: \"lt\",\n    ast.LtE: \"lte\",\n    ast.Gt: \"gt\",\n    ast.GtE: \"gte\",\n    ast.In: \"in\",\n    ast.NotIn: \"notin\",\n    ast.Is: \"is\",\n    ast.IsNot: \"isnot\",\n}\n\n\ndef _location(filename: str, node: ast.AST) -\u003e Location:\n    return Location(\n        file=filename,\n        line=getattr(node, \"lineno\", 1),\n        column=getattr(node, \"col_offset\", 0),\n    )\n\n\ndef _diagnostic(filename: str, node: ast.AST, code: str, message: str, hint: str | None = None) -\u003e Diagnostic:\n    return Diagnostic(code=code, message=message, location=_location(filename, node), hint=hint)\n\n\ndef _dedupe(diagnostics: list[Diagnostic]) -\u003e tuple[Diagnostic, ...]:\n    seen: set[tuple[str, Location | None]] = set()\n    unique: list[Diagnostic] = []\n    for diagnostic in diagnostics:\n        key = (diagnostic.code, diagnostic.location)\n        if key not in seen:\n            seen.add(key)\n            unique.append(diagnostic)\n    return tuple(unique)\n\n\ndef _is_law_decorator(node: ast.expr) -\u003e bool:\n    if isinstance(node, ast.Name):\n        return node.id == \"law\"\n    if isinstance(node, ast.Call):\n        return _is_law_decorator(node.func)\n    return False\n\n\ndef _check_function(node: ast.FunctionDef, defined: set[str], filename: str) -\u003e list[Diagnostic]:\n    diagnostics: list[Diagnostic] = []\n\n    for decorator in node.decorator_list:\n        if not _is_law_decorator(decorator):\n            diagnostics.append(\n                _diagnostic(filename, decorator, \"TM1007\", \"only the `law` decorator is supported\")\n            )\n\n    args = node.args\n    if args.vararg is not None or args.kwarg is not None:\n        diagnostics.append(\n            _diagnostic(filename, node, \"TM1001\", \"*args and **kwargs are not supported\")\n        )\n    if args.defaults or any(default is not None for default in args.kw_defaults):\n        diagnostics.append(\n            _diagnostic(filename, node, \"TM1001\", \"default argument values are not supported in v1\")\n        )\n\n    local_names = {\n        arg.arg for arg in [*args.posonlyargs, *args.args, *args.kwonlyargs]\n    }\n    decorator_ids = {id(decorator) for decorator in node.decorator_list}\n\n    for child in ast.walk(node):\n        if isinstance(child, (ast.FunctionDef, ast.Lambda)) and child is not node:\n            diagnostics.append(\n                _diagnostic(filename, child, \"TM1001\", \"nested functions are not supported\")\n            )\n        for forbidden_type, code, message in FORBIDDEN_NODES:\n            if isinstance(child, forbidden_type):\n                diagnostics.append(_diagnostic(filename, child, code, message))\n        if isinstance(child, ast.Call) and id(child) not in decorator_ids:\n            diagnostics.extend(_check_call(child, defined, local_names, filename))\n        if isinstance(child, ast.Attribute) and child.attr.startswith(\"_\"):\n            diagnostics.append(\n                _diagnostic(filename, child, \"TM1002\", \"private or dunder attribute access is not allowed\")\n            )\n        if isinstance(child, (ast.Assign, ast.AugAssign, ast.AnnAssign)):\n            targets = child.targets if isinstance(child, ast.Assign) else [child.target]\n            for target in targets:\n                if not isinstance(target, ast.Name):\n                    diagnostics.append(\n                        _diagnostic(\n                            filename,\n                            target,\n                            \"TM1002\",\n                            \"only simple name assignment is supported (no subscript or attribute mutation)\",\n                            hint=\"bind the updated value to a new name instead\",\n                        )\n                    )\n                else:\n                    local_names.add(target.id)\n\n    return diagnostics\n\n\ndef _check_call(node: ast.Call, defined: set[str], local_names: set[str], filename: str) -\u003e list[Diagnostic]:\n    diagnostics: list[Diagnostic] = []\n    func = node.func\n    if isinstance(func, ast.Name):\n        name = func.id\n        if name in FORBIDDEN_CALLS:\n            diagnostics.append(\n                _diagnostic(filename, node, \"TM1002\", f\"call to impure builtin {name!r} is not allowed\")\n            )\n        elif name not in PURE_BUILTINS and name not in defined and name not in local_names:\n            diagnostics.append(\n                _diagnostic(\n                    filename,\n                    node,\n                    \"TM1005\",\n                    f\"unknown callable {name!r}\",\n                    hint=\"define it in the same module or use a pure builtin\",\n                )\n            )\n    elif isinstance(func, ast.Attribute):\n        if func.attr not in PURE_METHODS:\n            diagnostics.append(\n                _diagnostic(\n                    filename,\n                    node,\n                    \"TM1002\",\n                    f\"method call {func.attr!r} is not in the pure allowlist\",\n                )\n            )\n    else:\n        diagnostics.append(\n            _diagnostic(filename, node, \"TM1001\", \"only named or method calls are supported\")\n        )\n    for keyword in node.keywords:\n        if keyword.arg is None:\n            diagnostics.append(\n                _diagnostic(filename, node, \"TM1001\", \"**kwargs expansion is not supported\")\n            )\n    return diagnostics\n\n\ndef _expr(node: ast.expr) -\u003e dict[str, Any]:\n    if isinstance(node, ast.Constant):\n        return {\"k\": \"const\", \"pytype\": type(node.value).__name__, \"value\": node.value}\n    if isinstance(node, ast.Name):\n        return {\"k\": \"var\", \"name\": node.id}\n    if isinstance(node, ast.BinOp):\n        return {\n            \"k\": \"binop\",\n            \"op\": _BIN_OPS[type(node.op)],\n            \"left\": _expr(node.left),\n            \"right\": _expr(node.right),\n        }\n    if isinstance(node, ast.UnaryOp):\n        return {\"k\": \"unop\", \"op\": _UNARY_OPS[type(node.op)], \"operand\": _expr(node.operand)}\n    if isinstance(node, ast.BoolOp):\n        return {\n            \"k\": \"boolop\",\n            \"op\": _BOOL_OPS[type(node.op)],\n            \"values\": [_expr(value) for value in node.values],\n        }\n    if isinstance(node, ast.Compare):\n        return {\n            \"k\": \"compare\",\n            \"left\": _expr(node.left),\n            \"ops\": [_COMPARE_OPS[type(op)] for op in node.ops],\n            \"comparators\": [_expr(value) for value in node.comparators],\n        }\n    if isinstance(node, ast.IfExp):\n        return {\n            \"k\": \"ifexp\",\n            \"test\": _expr(node.test),\n            \"body\": _expr(node.body),\n            \"orelse\": _expr(node.orelse),\n        }\n    if isinstance(node, ast.Call):\n        func = node.func\n        if isinstance(func, ast.Name):\n            target: dict[str, Any] = (\n                {\"k\": \"builtin\", \"name\": func.id}\n                if func.id in PURE_BUILTINS\n                else {\"k\": \"var\", \"name\": func.id}\n            )\n        else:\n            target = {\"k\": \"attr\", \"value\": _expr(func.value), \"name\": func.attr}\n        return {\n            \"k\": \"call\",\n            \"fn\": target,\n            \"args\": [_expr(arg) for arg in node.args],\n            \"kwargs\": {keyword.arg: _expr(keyword.value) for keyword in node.keywords},\n        }\n    if isinstance(node, ast.List):\n        return {\"k\": \"list\", \"items\": [_expr(item) for item in node.elts]}\n    if isinstance(node, ast.Tuple):\n        return {\"k\": \"tuple\", \"items\": [_expr(item) for item in node.elts]}\n    if isinstance(node, ast.Set):\n        return {\"k\": \"set\", \"items\": [_expr(item) for item in node.elts]}\n    if isinstance(node, ast.Dict):\n        return {\n            \"k\": \"dict\",\n            \"items\": [\n                {\"key\": _expr(key), \"value\": _expr(value)}\n                for key, value in zip(node.keys, node.values, strict=True)\n            ],\n        }\n    if isinstance(node, ast.Subscript):\n        return {\"k\": \"subscript\", \"value\": _expr(node.value), \"index\": _expr(node.slice)}\n    if isinstance(node, ast.Slice):\n        return {\n            \"k\": \"slice\",\n            \"lower\": _expr(node.lower) if node.lower is not None else None,\n            \"upper\": _expr(node.upper) if node.upper is not None else None,\n            \"step\": _expr(node.step) if node.step is not None else None,\n        }\n    if isinstance(node, ast.Attribute):\n        return {\"k\": \"attr\", \"value\": _expr(node.value), \"name\": node.attr}\n    raise TypeError(f\"unsupported expression: {type(node).__name__}\")\n\n\ndef _statement(node: ast.stmt) -\u003e dict[str, Any] | None:\n    if isinstance(node, ast.Return):\n        return {\n            \"k\": \"return\",\n            \"value\": _expr(node.value) if node.value is not None else {\"k\": \"const\", \"pytype\": \"NoneType\", \"value\": None},\n        }\n    if isinstance(node, ast.Assign):\n        target = node.targets[0]\n        return {\"k\": \"let\", \"name\": target.id, \"value\": _expr(node.value)}\n    if isinstance(node, ast.AugAssign):\n        return {\n            \"k\": \"augassign\",\n            \"name\": node.target.id,\n            \"op\": _BIN_OPS[type(node.op)],\n            \"value\": _expr(node.value),\n        }\n    if isinstance(node, ast.AnnAssign):\n        return {\"k\": \"let\", \"name\": node.target.id, \"value\": _expr(node.value), \"annotation\": ast.unparse(node.annotation)}\n    if isinstance(node, ast.If):\n        return {\n            \"k\": \"if\",\n            \"test\": _expr(node.test),\n            \"body\": [item for statement in node.body if (item := _statement(statement)) is not None],\n            \"orelse\": [item for statement in node.orelse if (item := _statement(statement)) is not None],\n        }\n    if isinstance(node, ast.For):\n        return {\n            \"k\": \"for\",\n            \"target\": node.target.id,\n            \"iter\": _expr(node.iter),\n            \"body\": [item for statement in node.body if (item := _statement(statement)) is not None],\n        }\n    if isinstance(node, ast.Assert):\n        return {\n            \"k\": \"assert\",\n            \"test\": _expr(node.test),\n            \"message\": _expr(node.msg) if node.msg is not None else None,\n        }\n    if isinstance(node, ast.Pass):\n        return None\n    if isinstance(node, ast.Expr) and isinstance(node.value, ast.Constant):\n        if node.value.value is Ellipsis or isinstance(node.value.value, str):\n            return None\n    raise TypeError(f\"unsupported statement: {type(node).__name__}\")\n\n\ndef _function(node: ast.FunctionDef) -\u003e dict[str, Any]:\n    params = [\n        arg.arg for arg in [*node.args.posonlyargs, *node.args.args, *node.args.kwonlyargs]\n    ]\n    body = [item for statement in node.body if (item := _statement(statement)) is not None]\n    return {\n        \"k\": \"def\",\n        \"name\": node.name,\n        \"params\": params,\n        \"decorators\": [ast.unparse(decorator) for decorator in node.decorator_list],\n        \"body\": body,\n    }\n\n\ndef translate_source(source: str, module: str = \"\u003cstring\u003e\", filename: str | None = None) -\u003e TranslationResult:\n    name = filename or module\n    try:\n        tree = ast.parse(source, filename=name)\n    except SyntaxError as exc:\n        diagnostic = Diagnostic(\n            \"TM1000\",\n            f\"syntax error: {exc.msg}\",\n            Location(name, exc.lineno or 1, exc.offset or 0),\n        )\n        return TranslationResult(ok=False, module=module, functions=(), tir=None, diagnostics=(diagnostic,))\n\n    diagnostics: list[Diagnostic] = []\n    functions: list[ast.FunctionDef] = []\n\n    for node in tree.body:\n        if isinstance(node, (ast.Import, ast.ImportFrom)):\n            root = (\n                node.names[0].name.split(\".\")[0]\n                if isinstance(node, ast.Import)\n                else (node.module or \"\").split(\".\")[0]\n            )\n            if root not in IGNORED_IMPORT_ROOTS:\n                diagnostics.append(\n                    _diagnostic(\n                        name,\n                        node,\n                        \"TM1006\",\n                        \"only testme imports are allowed at module level\",\n                    )\n                )\n        elif isinstance(node, ast.FunctionDef):\n            functions.append(node)\n        elif isinstance(node, ast.Expr) and isinstance(node.value, ast.Constant):\n            continue\n        else:\n            diagnostics.append(\n                _diagnostic(\n                    name,\n                    node,\n                    \"TM1001\",\n                    f\"unsupported top-level construct: {type(node).__name__}\",\n                )\n            )\n\n    defined = {function.name for function in functions}\n    for function in functions:\n        diagnostics.extend(_check_function(function, defined, name))\n\n    if diagnostics:\n        return TranslationResult(\n            ok=False,\n            module=module,\n            functions=tuple(function.name for function in functions),\n            tir=None,\n            diagnostics=_dedupe(diagnostics),\n        )\n\n    tir = {\n        \"schema\": \"testme.tir/v1\",\n        \"module\": module,\n        \"functions\": [_function(function) for function in functions],\n    }\n    return TranslationResult(\n        ok=True,\n        module=module,\n        functions=tuple(function.name for function in functions),\n        tir=tir,\n        diagnostics=(),\n    )", "src_lines": 484, "src_cut": 0, "src_why": "", "syms": [{"n": "_location", "k": "function", "l": 148, "s": "def _location(filename, node)", "d": ""}, {"n": "_diagnostic", "k": "function", "l": 156, "s": "def _diagnostic(filename, node, code, message, hint)", "d": ""}, {"n": "_dedupe", "k": "function", "l": 160, "s": "def _dedupe(diagnostics)", "d": ""}, {"n": "_is_law_decorator", "k": "function", "l": 171, "s": "def _is_law_decorator(node)", "d": ""}, {"n": "_check_function", "k": "function", "l": 179, "s": "def _check_function(node, defined, filename)", "d": ""}, {"n": "_check_call", "k": "function", "l": 236, "s": "def _check_call(node, defined, local_names, filename)", "d": ""}, {"n": "_expr", "k": "function", "l": 277, "s": "def _expr(node)", "d": ""}, {"n": "_statement", "k": "function", "l": 355, "s": "def _statement(node)", "d": ""}, {"n": "_function", "k": "function", "l": 401, "s": "def _function(node)", "d": ""}, {"n": "translate_source", "k": "function", "l": 415, "s": "def translate_source(source, module, filename)", "d": ""}]}, {"id": "file:tests/test_api.py", "f": "tests/test_api.py", "l": "test_api.py", "g": 4, "c": "hsl(19, 66%, 60%)", "ly": "testing", "lg": "py", "r": 0.021412, "rp": 7, "fd": 0, "d": "", "a": 4.10913, "p": [0.41325, 0.22222, -0.88309], "src": "from testme import api\nfrom testme import determinism as det\n\n\ndef test_translate_pure_function():\n    result = api.translate(\"def double(x):\\n    return x * 2\\n\")\n    assert result.ok\n    assert result.functions == (\"double\",)\n    assert result.tir is not None\n    assert result.tir[\"schema\"] == \"testme.tir/v1\"\n    assert result.tir[\"functions\"][0][\"body\"][0][\"k\"] == \"return\"\n\n\ndef test_translate_from_path(tmp_path):\n    path = tmp_path / \"m.py\"\n    path.write_text(\"def identity(x):\\n    return x\\n\", encoding=\"utf-8\")\n    result = api.translate(path)\n    assert result.ok\n    assert result.module == \"m\"\n\n\ndef test_reject_impure_builtin():\n    result = api.translate(\"def f(x):\\n    print(x)\\n\")\n    assert not result.ok\n    assert any(d.code == \"TM1002\" for d in result.diagnostics)\n    assert result.tir is None\n\n\ndef test_reject_foreign_import():\n    result = api.translate(\"import os\\ndef f():\\n    return 1\\n\")\n    assert not result.ok\n    assert any(d.code == \"TM1006\" for d in result.diagnostics)\n\n\ndef test_reject_mutation():\n    result = api.translate(\"def f(xs):\\n    xs[0] = 1\\n    return xs\\n\")\n    assert not result.ok\n    assert any(d.code == \"TM1002\" for d in result.diagnostics)\n\n\ndef test_reject_class():\n    result = api.translate(\"class C:\\n    pass\\n\")\n    assert not result.ok\n\n\ndef test_reject_syntax_error():\n    result = api.translate(\"def f(:\\n\")\n    assert not result.ok\n    assert result.diagnostics[0].code == \"TM1000\"\n\n\ndef test_reject_unknown_callable():\n    result = api.translate(\"def f(x):\\n    return mystery(x)\\n\")\n    assert not result.ok\n    assert any(d.code == \"TM1005\" for d in result.diagnostics)\n\n\ndef test_verify_is_structured_and_deterministic():\n    law = api.Law(name=\"id\", requires=\"True\", ensures=\"x == x\", proof=\"by rfl\")\n    first = api.verify(law)\n    second = api.verify(law)\n    assert first.status in {\"toolchain_missing\", \"unsupported\", \"verified\"}\n    assert first.receipt[\"schema\"] == det.RECEIPT_SCHEMA\n    assert first.receipt[\"status\"] == first.status\n    assert first.receipt[\"result_sha256\"]\n    assert det.canonical_json(first.receipt) == det.canonical_json(second.receipt)\n\n\ndef test_receipt_shape_matches_schema_contract():\n    receipt = api.verify(api.Law(name=\"id\", requires=\"True\", ensures=\"x == x\", proof=\"by rfl\")).receipt\n    required = {\n        \"schema\",\n        \"status\",\n        \"law\",\n        \"sources\",\n        \"cache_key\",\n        \"toolchain\",\n        \"axioms\",\n        \"diagnostics\",\n        \"result_sha256\",\n    }\n    assert required \u003c= set(receipt)\n\n\ndef test_verify_reports_missing_proof():\n    result = api.verify(api.Law(name=\"id\", requires=\"True\", ensures=\"x == x\"))\n    assert any(d.code == \"TM3002\" for d in result.diagnostics)\n\n\ndef test_check_axioms():\n    assert api.check_axioms(\"theorem t : True := by trivial\").ok\n    assert not api.check_axioms(\"theorem t : True := by sorry\").ok\n\n\ndef test_cache_stats(tmp_path, monkeypatch):\n    monkeypatch.setenv(\"TESTME_CACHE_DIR\", str(tmp_path / \"cache\"))\n    assert api.cache.stats() == {\"entries\": 0, \"bytes\": 0}\n    (tmp_path / \"cache\").mkdir()\n    (tmp_path / \"cache\" / \"x\").write_text(\"y\", encoding=\"utf-8\")\n    assert api.cache.stats()[\"entries\"] == 1\n    assert api.cache.invalidate()[\"removed\"][\"entries\"] == 1\n\n\ndef test_help_topics():\n    assert \"translate\" in api.help()[\"sdk\"]\n    assert api.help(\"translate\")[\"signature\"].startswith(\"tm.translate\")\n    assert api.help(\"nope\")[\"error\"][\"code\"] == \"TM0001\"", "src_lines": 107, "src_cut": 0, "src_why": "", "syms": [{"n": "test_translate_pure_function", "k": "function", "l": 5, "s": "def test_translate_pure_function()", "d": ""}, {"n": "test_translate_from_path", "k": "function", "l": 14, "s": "def test_translate_from_path(tmp_path)", "d": ""}, {"n": "test_reject_impure_builtin", "k": "function", "l": 22, "s": "def test_reject_impure_builtin()", "d": ""}, {"n": "test_reject_foreign_import", "k": "function", "l": 29, "s": "def test_reject_foreign_import()", "d": ""}, {"n": "test_reject_mutation", "k": "function", "l": 35, "s": "def test_reject_mutation()", "d": ""}, {"n": "test_reject_class", "k": "function", "l": 41, "s": "def test_reject_class()", "d": ""}, {"n": "test_reject_syntax_error", "k": "function", "l": 46, "s": "def test_reject_syntax_error()", "d": ""}, {"n": "test_reject_unknown_callable", "k": "function", "l": 52, "s": "def test_reject_unknown_callable()", "d": ""}, {"n": "test_verify_is_structured_and_deterministic", "k": "function", "l": 58, "s": "def test_verify_is_structured_and_deterministic()", "d": ""}, {"n": "test_receipt_shape_matches_schema_contract", "k": "function", "l": 69, "s": "def test_receipt_shape_matches_schema_contract()", "d": ""}, {"n": "test_verify_reports_missing_proof", "k": "function", "l": 85, "s": "def test_verify_reports_missing_proof()", "d": ""}, {"n": "test_check_axioms", "k": "function", "l": 90, "s": "def test_check_axioms()", "d": ""}, {"n": "test_cache_stats", "k": "function", "l": 95, "s": "def test_cache_stats(tmp_path, monkeypatch)", "d": ""}, {"n": "test_help_topics", "k": "function", "l": 104, "s": "def test_help_topics()", "d": ""}]}, {"id": "file:tests/test_audit.py", "f": "tests/test_audit.py", "l": "test_audit.py", "g": 4, "c": "hsl(19, 66%, 60%)", "ly": "testing", "lg": "py", "r": 0.021412, "rp": 7, "fd": 0, "d": "", "a": 2.98262, "p": [0.97668, 0.0, -0.21472], "src": "from testme import audit\n\n\ndef test_allowed_axioms():\n    report = audit.audit_axioms([\"propext\", \"Classical.choice\", \"Quot.sound\"])\n    assert report.ok\n    assert report.forbidden == ()\n\n\ndef test_forbidden_axiom():\n    report = audit.audit_axioms([\"propext\", \"myAxiom\"])\n    assert not report.ok\n    assert report.forbidden == (\"myAxiom\",)\n    assert report.findings[0].code == \"TM5100\"\n\n\ndef test_lean_source_patterns():\n    report = audit.audit_lean_source(\"theorem t : True := by\\n  sorry\\n\", filename=\"t.lean\")\n    assert not report.ok\n    assert report.findings[0].code == \"TM5001\"\n    assert report.findings[0].location.file == \"t.lean\"\n    assert report.findings[0].location.line == 2\n\n\ndef test_lean_source_clean():\n    assert audit.audit_lean_source(\"theorem t : True := by trivial\\n\").ok", "src_lines": 26, "src_cut": 0, "src_why": "", "syms": [{"n": "test_allowed_axioms", "k": "function", "l": 4, "s": "def test_allowed_axioms()", "d": ""}, {"n": "test_forbidden_axiom", "k": "function", "l": 10, "s": "def test_forbidden_axiom()", "d": ""}, {"n": "test_lean_source_patterns", "k": "function", "l": 17, "s": "def test_lean_source_patterns()", "d": ""}, {"n": "test_lean_source_clean", "k": "function", "l": 25, "s": "def test_lean_source_clean()", "d": ""}]}, {"id": "file:tests/test_cli.py", "f": "tests/test_cli.py", "l": "test_cli.py", "g": 1, "c": "hsl(112, 57%, 62%)", "ly": "testing", "lg": "py", "r": 0.021412, "rp": 7, "fd": 0, "d": "", "a": -0.06633, "p": [-0.57355, -0.07407, 0.81582], "src": "import json\n\nfrom testme.cli import main\n\n\ndef test_version(capsys):\n    assert main([\"version\"]) == 0\n    assert capsys.readouterr().out.strip().startswith(\"testme \")\n\n\ndef test_help_topic(capsys):\n    assert main([\"help\", \"translate\"]) == 0\n    payload = json.loads(capsys.readouterr().out)\n    assert payload[\"signature\"].startswith(\"tm.translate\")\n\n\ndef test_translate_ok(tmp_path, capsys):\n    path = tmp_path / \"m.py\"\n    path.write_text(\"def double(x):\\n    return x * 2\\n\", encoding=\"utf-8\")\n    assert main([\"translate\", str(path), \"--json\"]) == 0\n    payload = json.loads(capsys.readouterr().out)\n    assert payload[\"ok\"] is True\n    assert payload[\"functions\"] == [\"double\"]\n\n\ndef test_translate_rejected(tmp_path, capsys):\n    path = tmp_path / \"m.py\"\n    path.write_text(\"import os\\n\", encoding=\"utf-8\")\n    assert main([\"translate\", str(path)]) == 2\n    assert \"rejected\" in capsys.readouterr().out\n\n\ndef test_verify_prints_receipt(capsys):\n    code = main([\"verify\", \"--requires\", \"True\", \"--ensures\", \"x == x\", \"--proof\", \"by rfl\"])\n    payload = json.loads(capsys.readouterr().out)\n    assert payload[\"receipt\"][\"schema\"] == \"testme.receipt/v1\"\n    assert code in {2, 3}\n\n\ndef test_audit_lean(tmp_path, capsys):\n    path = tmp_path / \"t.lean\"\n    path.write_text(\"theorem t : True := by sorry\\n\", encoding=\"utf-8\")\n    assert main([\"audit\", str(path)]) == 2\n    payload = json.loads(capsys.readouterr().out)\n    assert payload[\"ok\"] is False\n\n\ndef test_ground_unknown(capsys):\n    assert main([\"ground\", \"nosuchbuiltin\"]) == 2\n    payload = json.loads(capsys.readouterr().out)\n    assert payload[\"status\"] == \"unsupported\"\n\n\ndef test_cache_stats(tmp_path, monkeypatch, capsys):\n    monkeypatch.setenv(\"TESTME_CACHE_DIR\", str(tmp_path / \"cache\"))\n    assert main([\"cache\", \"stats\"]) == 0\n    assert json.loads(capsys.readouterr().out) == {\"entries\": 0, \"bytes\": 0}", "src_lines": 57, "src_cut": 0, "src_why": "", "syms": [{"n": "test_version", "k": "function", "l": 6, "s": "def test_version(capsys)", "d": ""}, {"n": "test_help_topic", "k": "function", "l": 11, "s": "def test_help_topic(capsys)", "d": ""}, {"n": "test_translate_ok", "k": "function", "l": 17, "s": "def test_translate_ok(tmp_path, capsys)", "d": ""}, {"n": "test_translate_rejected", "k": "function", "l": 26, "s": "def test_translate_rejected(tmp_path, capsys)", "d": ""}, {"n": "test_verify_prints_receipt", "k": "function", "l": 33, "s": "def test_verify_prints_receipt(capsys)", "d": ""}, {"n": "test_audit_lean", "k": "function", "l": 40, "s": "def test_audit_lean(tmp_path, capsys)", "d": ""}, {"n": "test_ground_unknown", "k": "function", "l": 48, "s": "def test_ground_unknown(capsys)", "d": ""}, {"n": "test_cache_stats", "k": "function", "l": 54, "s": "def test_cache_stats(tmp_path, monkeypatch, capsys)", "d": ""}]}, {"id": "file:tests/test_determinism.py", "f": "tests/test_determinism.py", "l": "test_determinism.py", "g": 4, "c": "hsl(19, 66%, 60%)", "ly": "testing", "lg": "py", "r": 0.021412, "rp": 7, "fd": 0, "d": "", "a": 4.33443, "p": [0.65842, -0.37037, -0.65522], "src": "from testme import determinism as det\n\n\ndef test_canonical_json_sorts_keys_and_normalizes_unicode():\n    assert det.canonical_json({\"b\": 1, \"a\": \"e\\u0301\"}) == '{\"a\":\"é\",\"b\":1}'\n\n\ndef test_canonical_json_rejects_nan():\n    import pytest\n\n    with pytest.raises(ValueError):\n        det.canonical_json(float(\"nan\"))\n\n\ndef test_cache_key_is_stable():\n    kwargs = {\n        \"sources\": {\"m.py\": \"abc\"},\n        \"law\": {\"name\": \"l\"},\n        \"proof\": \"by rfl\",\n        \"lean_version\": \"4\",\n        \"python_version\": \"3.14\",\n    }\n    assert det.cache_key(**kwargs) == det.cache_key(**kwargs)\n\n\ndef test_cache_key_changes_with_proof():\n    base = {\n        \"sources\": {\"m.py\": \"abc\"},\n        \"law\": {\"name\": \"l\"},\n        \"lean_version\": \"4\",\n        \"python_version\": \"3.14\",\n    }\n    assert det.cache_key(proof=\"by rfl\", **base) != det.cache_key(proof=\"by simp\", **base)\n\n\ndef test_sha256_file(tmp_path):\n    path = tmp_path / \"a.txt\"\n    path.write_text(\"hello\", encoding=\"utf-8\")\n    assert det.sha256_file(path) == det.sha256_text(\"hello\")", "src_lines": 39, "src_cut": 0, "src_why": "", "syms": [{"n": "test_canonical_json_sorts_keys_and_normalizes_unicode", "k": "function", "l": 4, "s": "def test_canonical_json_sorts_keys_and_normalizes_unicode()", "d": ""}, {"n": "test_canonical_json_rejects_nan", "k": "function", "l": 8, "s": "def test_canonical_json_rejects_nan()", "d": ""}, {"n": "test_cache_key_is_stable", "k": "function", "l": 15, "s": "def test_cache_key_is_stable()", "d": ""}, {"n": "test_cache_key_changes_with_proof", "k": "function", "l": 26, "s": "def test_cache_key_changes_with_proof()", "d": ""}, {"n": "test_sha256_file", "k": "function", "l": 36, "s": "def test_sha256_file(tmp_path)", "d": ""}]}, {"id": "file:tests/test_grounding.py", "f": "tests/test_grounding.py", "l": "test_grounding.py", "g": 4, "c": "hsl(19, 66%, 60%)", "ly": "testing", "lg": "py", "r": 0.021412, "rp": 7, "fd": 0, "d": "", "a": 2.75731, "p": [0.87252, 0.37037, 0.31864], "src": "from testme.grounding import differential, ground_builtin\n\n\ndef test_differential_detects_divergence():\n    divergences = differential(lambda xs: len(xs), lambda xs: len(set(xs)), [[1, 1], [1, 2]])\n    assert len(divergences) == 1\n    assert divergences[0][\"index\"] == 0\n    assert divergences[0][\"left\"][\"value\"] == \"2\"\n\n\ndef test_ground_without_lean_is_explicit():\n    report = ground_builtin(\"len\", n=10, seed=1, lean_evaluator=None)\n    assert not report.ok\n    assert report.status == \"toolchain_missing\"\n\n\ndef test_ground_with_reference_model():\n    report = ground_builtin(\"len\", n=25, seed=1, lean_evaluator=len)\n    assert report.ok\n    assert report.checked == 25\n\n\ndef test_ground_unknown_builtin():\n    report = ground_builtin(\"nosuchbuiltin\", n=5)\n    assert report.status == \"unsupported\"", "src_lines": 25, "src_cut": 0, "src_why": "", "syms": [{"n": "test_differential_detects_divergence", "k": "function", "l": 4, "s": "def test_differential_detects_divergence()", "d": ""}, {"n": "test_ground_without_lean_is_explicit", "k": "function", "l": 11, "s": "def test_ground_without_lean_is_explicit()", "d": ""}, {"n": "test_ground_with_reference_model", "k": "function", "l": 17, "s": "def test_ground_with_reference_model()", "d": ""}, {"n": "test_ground_unknown_builtin", "k": "function", "l": 23, "s": "def test_ground_unknown_builtin()", "d": ""}]}, {"id": "file:tests/test_lean_build.py", "f": "tests/test_lean_build.py", "l": "test_lean_build.py", "g": 4, "c": "hsl(19, 66%, 60%)", "ly": "testing", "lg": "py", "r": 0.021412, "rp": 7, "fd": 0, "d": "", "a": 4.55974, "p": [0.29598, 0.14815, 0.94364], "src": "import shutil\nimport subprocess\nfrom pathlib import Path\n\nimport pytest\n\nLEAN_DIR = Path(__file__).resolve().parents[1] / \"Lean\"\n\n\ndef _lake() -\u003e str | None:\n    found = shutil.which(\"lake\")\n    if found is not None:\n        return found\n    candidate = Path.home() / \".elan\" / \"bin\" / \"lake\"\n    return str(candidate) if candidate.is_file() else None\n\n\n@pytest.mark.skipif(_lake() is None, reason=\"Lean toolchain not installed\")\ndef test_lean_library_builds():\n    result = subprocess.run(\n        [_lake(), \"build\"],\n        cwd=LEAN_DIR,\n        capture_output=True,\n        text=True,\n        timeout=600,\n    )\n    assert result.returncode == 0, result.stderr or result.stdout", "src_lines": 27, "src_cut": 0, "src_why": "", "syms": [{"n": "_lake", "k": "function", "l": 10, "s": "def _lake()", "d": ""}, {"n": "test_lean_library_builds", "k": "function", "l": 19, "s": "def test_lean_library_builds()", "d": ""}]}, {"id": "file:tests/test_mcp.py", "f": "tests/test_mcp.py", "l": "test_mcp.py", "g": 2, "c": "hsl(285, 57%, 60%)", "ly": "testing", "lg": "py", "r": 0.021412, "rp": 7, "fd": 0, "d": "", "a": 1.10019, "p": [-0.73396, 0.66667, -0.12983], "src": "import asyncio\nimport json\n\nfrom testme.mcp.server import build_server\n\n\ndef test_single_run_tool():\n    server = build_server()\n    tools = asyncio.run(server.list_tools())\n    assert [tool.name for tool in tools] == [\"run\"]\n\n\ndef test_run_tool_executes_code_mode():\n    server = build_server()\n    result = asyncio.run(\n        server.call_tool(\n            \"run\",\n            {\"code\": \"import testme.api as tm\\ntm.emit(tm.help()['sdk'])\\n\"},\n        )\n    )\n    payload = json.loads(result.content[0].text)\n    assert payload[\"ok\"] is True\n    assert \"translate\" in payload[\"emitted\"][0]\n\n\ndef test_run_tool_reports_sandbox_violation():\n    server = build_server()\n    result = asyncio.run(server.call_tool(\"run\", {\"code\": \"import os\\n\"}))\n    payload = json.loads(result.content[0].text)\n    assert payload[\"ok\"] is False\n    assert payload[\"status\"] == \"sandbox_violation\"", "src_lines": 31, "src_cut": 0, "src_why": "", "syms": [{"n": "test_single_run_tool", "k": "function", "l": 7, "s": "def test_single_run_tool()", "d": ""}, {"n": "test_run_tool_executes_code_mode", "k": "function", "l": 13, "s": "def test_run_tool_executes_code_mode()", "d": ""}, {"n": "test_run_tool_reports_sandbox_violation", "k": "function", "l": 26, "s": "def test_run_tool_reports_sandbox_violation()", "d": ""}]}, {"id": "file:tests/test_plugin.py", "f": "tests/test_plugin.py", "l": "test_plugin.py", "g": 3, "c": "hsl(204, 58%, 62%)", "ly": "testing", "lg": "py", "r": 0.021412, "rp": 7, "fd": 0, "d": "", "a": 2.49201, "p": [0.79831, -0.59259, 0.10741], "src": "import pytest\n\nfrom testme.law import law\n\n\n@law(requires=\"True\", ensures=\"x == x\")\ndef sample_law(x):\n    return x\n\n\ndef test_metadata():\n    spec = sample_law.__testme_law__\n    assert spec.name == \"sample_law\"\n    assert spec.params == (\"x\",)\n    assert spec.requires == \"True\"\n    assert spec.ensures == \"x == x\"\n\n\ndef test_skips_without_verify(monkeypatch):\n    monkeypatch.delenv(\"TESTME_VERIFY\", raising=False)\n    with pytest.raises(pytest.skip.Exception):\n        sample_law()\n\n\ndef test_verify_mode_without_toolchain_skips(monkeypatch):\n    monkeypatch.setenv(\"TESTME_VERIFY\", \"1\")\n    with pytest.raises((pytest.skip.Exception, AssertionError)):\n        sample_law()", "src_lines": 28, "src_cut": 0, "src_why": "", "syms": [{"n": "sample_law", "k": "function", "l": 7, "s": "def sample_law(x)", "d": ""}, {"n": "test_metadata", "k": "function", "l": 11, "s": "def test_metadata()", "d": ""}, {"n": "test_skips_without_verify", "k": "function", "l": 19, "s": "def test_skips_without_verify(monkeypatch)", "d": ""}, {"n": "test_verify_mode_without_toolchain_skips", "k": "function", "l": 25, "s": "def test_verify_mode_without_toolchain_skips(monkeypatch)", "d": ""}]}, {"id": "file:tests/test_sandbox.py", "f": "tests/test_sandbox.py", "l": "test_sandbox.py", "g": 1, "c": "hsl(112, 57%, 62%)", "ly": "testing", "lg": "py", "r": 0.021412, "rp": 7, "fd": 0, "d": "", "a": 0.83489, "p": [-0.43645, -0.88889, -0.13924], "src": "from testme.sandbox import run_code\n\n\ndef test_run_emits_canonical_value():\n    result = run_code(\"import testme.api as tm\\ntm.emit({'b': 1, 'a': [1, 2]})\\n\")\n    assert result.ok, result.error\n    assert result.emitted == ({\"a\": [1, 2], \"b\": 1},)\n\n\ndef test_blocks_open():\n    result = run_code(\"open('/etc/passwd')\\n\")\n    assert not result.ok\n    assert result.status == \"sandbox_violation\"\n    assert result.exit_code == 4\n\n\ndef test_blocks_foreign_import():\n    result = run_code(\"import socket\\n\")\n    assert result.status == \"sandbox_violation\"\n\n\ndef test_blocks_dunder_access():\n    result = run_code(\"x = (1).__class__\\n\")\n    assert result.status == \"sandbox_violation\"\n\n\ndef test_user_exception_is_reported():\n    result = run_code(\"raise ValueError('boom')\\n\")\n    assert not result.ok\n    assert result.error is not None\n    assert result.error[\"type\"] == \"ValueError\"\n\n\ndef test_syntax_error_is_structured():\n    result = run_code(\"def f(:\\n\")\n    assert result.status == \"sandbox_violation\"\n    assert result.error[\"diagnostics\"][0][\"code\"] == \"TM4002\"\n\n\ndef test_timeout_is_bounded():\n    result = run_code(\"while True:\\n    pass\\n\", timeout_s=1)\n    assert not result.ok\n    assert result.status in {\"timeout\", \"error\"}", "src_lines": 43, "src_cut": 0, "src_why": "", "syms": [{"n": "test_run_emits_canonical_value", "k": "function", "l": 4, "s": "def test_run_emits_canonical_value()", "d": ""}, {"n": "test_blocks_open", "k": "function", "l": 10, "s": "def test_blocks_open()", "d": ""}, {"n": "test_blocks_foreign_import", "k": "function", "l": 17, "s": "def test_blocks_foreign_import()", "d": ""}, {"n": "test_blocks_dunder_access", "k": "function", "l": 22, "s": "def test_blocks_dunder_access()", "d": ""}, {"n": "test_user_exception_is_reported", "k": "function", "l": 27, "s": "def test_user_exception_is_reported()", "d": ""}, {"n": "test_syntax_error_is_structured", "k": "function", "l": 34, "s": "def test_syntax_error_is_structured()", "d": ""}, {"n": "test_timeout_is_bounded", "k": "function", "l": 40, "s": "def test_timeout_is_bounded()", "d": ""}]}], "groups": [{"k": "community:0", "l": "src/testme/grounding", "c": "hsl(354, 62%, 58%)", "n": 6, "a0": -1.5708, "a1": -0.21898, "h2": [0.34408, -0.42908], "h3": [-0.21327, -0.00901, -0.50689], "u": [-0.38777, -0.01639, -0.92161]}, {"k": "community:1", "l": "src/testme: cli", "c": "hsl(112, 57%, 62%)", "n": 5, "a0": -0.17898, "a1": 0.94754, "h2": [0.50989, 0.20619], "h3": [-0.35315, -0.31981, 0.27478], "u": [-0.6421, -0.58148, 0.4996]}, {"k": "community:2", "l": "src/testme/mcp", "c": "hsl(285, 57%, 60%)", "n": 4, "a0": 0.98754, "a1": 1.88875, "h2": [0.07274, 0.54517], "h3": [-0.34228, 0.37275, 0.21541], "u": [-0.62233, 0.67773, 0.39165]}, {"k": "community:3", "l": "src/testme: law", "c": "hsl(204, 58%, 62%)", "n": 3, "a0": 1.92875, "a1": 2.60466, "h2": [-0.3526, 0.42211], "h3": [0.26494, -0.47171, 0.09897], "u": [0.4817, -0.85766, 0.17994]}, {"k": "unassigned", "l": "unassigned", "c": "#4f8ef7", "n": 9, "a0": 2.64466, "a1": 4.67239, "h2": [-0.47814, -0.27182], "h3": [0.49936, 0.22943, 0.02237], "u": [0.90793, 0.41715, 0.04068]}], "edges": [[1, 5], [3, 11], [4, 7], [6, 5], [7, 14], [7, 16], [9, 5], [10, 5], [13, 14], [14, 8], [14, 16], [16, 5], [17, 5], [20, 7], [24, 14], [25, 11], [26, 16]]}</script>
+<script>
+readmenatorPayload("bundle-data",{}).then(function(__rmPayload){
+"use strict";
+const DATA=__rmPayload;
+const CFG={"mode": "2d", "beta": 0.85, "samples": 20, "edgeAlpha": 0.3, "dimAlpha": 0.035, "labelAllMax": 140, "labelTopN": 24, "labelMax": 26, "nodeMin": 2.0, "nodeMax": 7.0, "hitPx": 9.0, "rotateSpeed": 0.12, "perspective": 3.0, "depthFade": 0.7, "particles": 3, "revealMs": 1400, "glow": true, "glowSpread": 3.8, "glowAlpha": 0.55, "glowCurves": 300, "haloAlpha": 0.22, "stars": 500, "starColor": "#e2e8f0", "ambientParticles": 160, "flowTopN": 8, "listMax": 40, "searchResults": 8, "tipDocChars": 200, "dragPx": 4.0, "flyMs": 700, "srcEnabled": true, "srcLive": false, "srcChunk": 300, "srcContext": 3, "explorerHref": "graph-force.html", "unassignedKey": "unassigned", "groupColors": {"layer": {"testing": "#fb923c", "utility": "#94a3b8", "presentation": "#22d3ee"}, "language": {"py": "hsl(46, 64%, 67%)"}}};
+const NODES=DATA.nodes||[],GROUPS=DATA.groups||[],EDGES=DATA.edges||[];
+const $=id=>document.getElementById(id);
+const reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const canvas=$("c"),ctx=canvas.getContext("2d"),stage=$("stage");
+const S={view:CFG.mode==="3d"?"3d":"2d",beta:CFG.beta,color:"community",dir:"both",cross:false,rotate:!reduce,focus:-1,group:-1,key:null,hover:-1,hoverGroup:-1,yaw:0.7,pitch:-0.32,zoom:1,panX:0,panY:0,reveal:reduce?1:0,revealStart:0,w:0,h:0,dpr:1};
+const OUT=NODES.map(()=>[]),INN=NODES.map(()=>[]);
+EDGES.forEach((e,k)=>{OUT[e[0]].push(k);INN[e[1]].push(k);});
+const byId={};NODES.forEach((n,i)=>{byId[n.id]=i;});
+const groupByKey={};GROUPS.forEach((g,i)=>{groupByKey[g.k]=i;});
+const maxRank=Math.max(1e-9,...NODES.map(n=>n.r||0));
+const byRank=NODES.map((n,i)=>i).sort((a,b)=>(NODES[b].r-NODES[a].r)||(NODES[a].f<NODES[b].f?-1:1));
+const topSet=new Set(byRank.slice(0,CFG.labelTopN));
+let C2=[],C3=[],INK=null,proj=null,labelMargin=40;
+const INSIDE=EDGES.filter(e=>NODES[e[0]].g===NODES[e[1]].g).length;
+
+function mk(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!=null)el.textContent=String(text);return el;}
+function clip(text,max){text=String(text||"");return text.length>max?text.slice(0,Math.max(1,max-1))+"…":text;}
+function base(path){const s=String(path||"");const i=s.lastIndexOf("/");return i>=0?s.slice(i+1):s;}
+function ink(){if(!INK){const cs=getComputedStyle(document.documentElement);const v=k=>cs.getPropertyValue(k).trim();INK={accent:v("--accent"),accent2:v("--accent2"),ink:v("--ink"),muted:v("--muted"),faint:v("--faint"),labelBg:v("--label-bg"),labelInk:v("--label-ink"),sphere:v("--sphere"),stage:v("--stage"),light:document.documentElement.getAttribute("data-theme")==="light"};}return INK;}
+function colorOf(i){const n=NODES[i];if(S.color==="layer")return (CFG.groupColors.layer||{})[n.ly]||n.c;if(S.color==="language")return (CFG.groupColors.language||{})[n.lg]||n.c;return n.c;}
+function keyOf(i){const n=NODES[i];return S.color==="layer"?n.ly:S.color==="language"?n.lg:String(n.g);}
+
+function bspline(ctrl,samples,dims){
+  const out=[];
+  if(ctrl.length<3){const a=ctrl[0],b=ctrl[ctrl.length-1];for(let k=0;k<=samples;k++)for(let d=0;d<dims;d++)out.push(a[d]+(b[d]-a[d])*k/samples);return out;}
+  const pts=[ctrl[0],ctrl[0]].concat(ctrl,[ctrl[ctrl.length-1],ctrl[ctrl.length-1]]);
+  const segs=pts.length-3,per=Math.max(2,Math.floor(samples/Math.max(1,segs)));
+  for(let s=0;s<segs;s++){
+    const p0=pts[s],p1=pts[s+1],p2=pts[s+2],p3=pts[s+3];
+    const last=s===segs-1?1:0;
+    for(let k=0;k<per+last;k++){
+      const t=k/per,t2=t*t,t3=t2*t;
+      const b0=(1-t)*(1-t)*(1-t)/6,b1=(3*t3-6*t2+4)/6,b2=(-3*t3+3*t2+3*t+1)/6,b3=t3/6;
+      for(let d=0;d<dims;d++)out.push(b0*p0[d]+b1*p1[d]+b2*p2[d]+b3*p3[d]);
+    }
+  }
+  return out;
+}
+function curve(la,lb,ga,gb,hub,root,dims){
+  let ctrl;
+  if(ga===gb){const h=hub(ga);const inner=[];for(let d=0;d<dims;d++)inner.push((h[d]+la[d]+lb[d])/3);ctrl=[la,inner,lb];}
+  else ctrl=[la,hub(ga),root,hub(gb),lb];
+  const m=ctrl.length-1,beta=Math.max(0,Math.min(1,S.beta));
+  const st=ctrl.map((p,j)=>{const q=[];for(let d=0;d<dims;d++)q.push(beta*p[d]+(1-beta)*(la[d]+j/m*(lb[d]-la[d])));return q;});
+  return new Float32Array(bspline(st,CFG.samples,dims));
+}
+function buildCurves(){
+  C2=EDGES.map(e=>{const a=NODES[e[0]],b=NODES[e[1]];return curve([Math.cos(a.a),Math.sin(a.a)],[Math.cos(b.a),Math.sin(b.a)],a.g,b.g,g=>GROUPS[g].h2,[0,0],2);});
+  C3=EDGES.map(e=>{const a=NODES[e[0]],b=NODES[e[1]];return curve(a.p,b.p,a.g,b.g,g=>GROUPS[g].h3,[0,0,0],3);});
+}
+
+function resize(){
+  const r=stage.getBoundingClientRect();S.dpr=window.devicePixelRatio||1;S.w=Math.max(1,r.width);S.h=Math.max(1,r.height);
+  canvas.width=Math.round(S.w*S.dpr);canvas.height=Math.round(S.h*S.dpr);
+  ctx.font="11px ui-monospace,Menlo,Consolas,monospace";
+  const showAll=NODES.length<=CFG.labelAllMax;
+  let widest=0;if(showAll)NODES.forEach(n=>{widest=Math.max(widest,ctx.measureText(clip(n.l,CFG.labelMax)).width);});
+  labelMargin=showAll?Math.min(widest+34,Math.min(S.w,S.h)*0.26):46;
+  draw();
+}
+function radius(){const fit=S.view==="2d"?1:Math.max(0.2,(CFG.perspective-1)/CFG.perspective);return Math.max(40,(Math.min(S.w,S.h)/2-(S.view==="2d"?labelMargin:28))*fit)*S.zoom;}
+function center(){return [S.w/2+S.panX,S.h/2+S.panY];}
+function makeProjector(){
+  const [cx,cy]=center(),R=radius();
+  if(S.view==="2d")return (x,y)=>[cx+x*R,cy+y*R,0,1];
+  const cyw=Math.cos(S.yaw),syw=Math.sin(S.yaw),cp=Math.cos(S.pitch),sp=Math.sin(S.pitch),f=CFG.perspective;
+  return (x,y,z)=>{const x1=x*cyw+z*syw,z1=-x*syw+z*cyw,y2=y*cp-z1*sp,z2=y*sp+z1*cp,s=f/(f+z2);return [cx+x1*R*s,cy+y2*R*s,z2,s];};
+}
+function depthAlpha(z){return S.view==="3d"?1-CFG.depthFade*(z+1)/2:1;}
+
+function focusState(){
+  const f=S.focus>=0?S.focus:S.hover;
+  if(f>=0)return {node:f};
+  const g=S.group>=0?S.group:S.hoverGroup;
+  if(g>=0)return {group:g};
+  if(S.key!=null)return {key:S.key};
+  return null;
+}
+function edgeState(k,fs){
+  const e=EDGES[k],a=NODES[e[0]],b=NODES[e[1]];
+  if(S.cross&&a.g===b.g)return 0;
+  if(!fs)return 2;
+  if(fs.node!=null){if(e[0]===fs.node&&S.dir!=="in")return 3;if(e[1]===fs.node&&S.dir!=="out")return 4;return 1;}
+  if(fs.group!=null){const sa=a.g===fs.group,sb=b.g===fs.group;if(sa&&sb)return S.dir==="both"?5:1;if(sa&&S.dir!=="in")return 3;if(sb&&S.dir!=="out")return 4;return 1;}
+  const ka=keyOf(e[0])===fs.key,kb=keyOf(e[1])===fs.key;
+  if((ka&&S.dir!=="in")||(kb&&S.dir!=="out"))return 5;
+  return 1;
+}
+function nodeLit(i,fs){
+  if(!fs)return true;
+  if(fs.node!=null){if(i===fs.node)return true;return OUT[fs.node].some(k=>EDGES[k][1]===i)||INN[fs.node].some(k=>EDGES[k][0]===i);}
+  if(fs.group!=null)return NODES[i].g===fs.group;
+  return keyOf(i)===fs.key;
+}
+
+function strokeCurve(pts,dims,prefix){
+  const n=pts.length/dims,stop=Math.max(2,Math.ceil(n*prefix));
+  let p=proj(pts[0],pts[1],dims===3?pts[2]:0);ctx.moveTo(p[0],p[1]);let zs=p[2];
+  for(let j=1;j<stop;j++){p=proj(pts[j*dims],pts[j*dims+1],dims===3?pts[j*dims+2]:0);ctx.lineTo(p[0],p[1]);zs+=p[2];}
+  return zs/stop;
+}
+function pointOn(pts,dims,t){
+  const n=pts.length/dims,f=t*(n-1),j=Math.min(n-2,Math.floor(f)),u=f-j;
+  const g=d=>pts[j*dims+d]+(pts[(j+1)*dims+d]-pts[j*dims+d])*u;
+  return proj(g(0),g(1),dims===3?g(2):0);
+}
+function draw(now){
+  if(!S.w)return;
+  const K=ink(),fs=focusState(),dims=S.view==="3d"?3:2,curves=dims===3?C3:C2;
+  proj=makeProjector();
+  ctx.setTransform(S.dpr,0,0,S.dpr,0,0);
+  ctx.clearRect(0,0,S.w,S.h);
+  const [cx,cy]=center(),R=radius();
+  const fx=CFG.glow&&!K.light;
+  if(fx&&dims===3)drawStars(now);
+  if(fx){
+    const halo=ctx.createRadialGradient(cx,cy,R*0.82,cx,cy,R*1.3);
+    halo.addColorStop(0,"rgba(0,0,0,0)");halo.addColorStop(0.42,K.accent);halo.addColorStop(0.62,K.accent2);halo.addColorStop(1,"rgba(0,0,0,0)");
+    ctx.save();ctx.globalCompositeOperation="lighter";ctx.globalAlpha=CFG.haloAlpha*(0.85+(reduce?0:0.15*Math.sin((now||0)/1400)));ctx.fillStyle=halo;ctx.beginPath();ctx.arc(cx,cy,R*1.3,0,Math.PI*2);ctx.fill();ctx.restore();
+  }
+  if(dims===3){
+    ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);ctx.fillStyle=K.sphere;ctx.globalAlpha=0.35;ctx.fill();ctx.globalAlpha=1;
+    ctx.strokeStyle=K.sphere;ctx.lineWidth=1;
+    for(let lat=-60;lat<=60;lat+=30){ctx.beginPath();for(let s=0;s<=48;s++){const t=s/48*Math.PI*2,c=Math.cos(lat*Math.PI/180),p=proj(c*Math.cos(t),Math.sin(lat*Math.PI/180),c*Math.sin(t));if(s)ctx.lineTo(p[0],p[1]);else ctx.moveTo(p[0],p[1]);}ctx.stroke();}
+  }
+  const prefix=S.reveal,order=[];
+  for(let k=0;k<EDGES.length;k++){const st=edgeState(k,fs);if(st)order.push([k,st]);}
+  const blend=!K.light;
+  ctx.lineCap="round";
+  const dimA=CFG.dimAlpha,baseA=CFG.edgeAlpha;
+  if(blend)ctx.globalCompositeOperation="lighter";
+  for(const [k,st] of order){
+    if(st>2)continue;
+    ctx.beginPath();const z=strokeCurve(curves[k],dims,prefix);
+    const a=(st===1?dimA:baseA*(fs?1:Math.min(1,0.55+60/Math.max(60,EDGES.length))))*depthAlpha(z);
+    ctx.strokeStyle=colorOf(EDGES[k][0]);ctx.globalAlpha=Math.max(0.01,a);ctx.lineWidth=1;ctx.stroke();
+  }
+  const lit=order.filter(o=>o[1]>2);
+  if(fx)for(const [k,st] of lit.slice(0,CFG.glowCurves)){
+    ctx.beginPath();const z=strokeCurve(curves[k],dims,prefix);
+    ctx.strokeStyle=st===3?K.accent:st===4?K.accent2:colorOf(EDGES[k][0]);
+    ctx.globalAlpha=0.16*depthAlpha(z);ctx.lineWidth=7;ctx.stroke();
+  }
+  for(const [k,st] of lit){
+    ctx.beginPath();const z=strokeCurve(curves[k],dims,prefix);
+    ctx.strokeStyle=st===3?K.accent:st===4?K.accent2:colorOf(EDGES[k][0]);
+    ctx.globalAlpha=Math.min(1,0.85*depthAlpha(z)+0.15);ctx.lineWidth=st===5?1.3:1.8;ctx.stroke();
+  }
+  if(fs&&!reduce&&CFG.particles>0&&S.reveal>=1){
+    const t0=(now||0)/1000;ctx.fillStyle=K.light?K.ink:"#ffffff";
+    lit.slice(0,400).forEach(([k],idx)=>{for(let p=0;p<CFG.particles;p++){const t=((t0*0.35)+p/CFG.particles+((k*0.6180339)%1))%1;const q=pointOn(curves[k],dims,t);ctx.globalAlpha=0.85*depthAlpha(q[2]);ctx.beginPath();ctx.arc(q[0],q[1],1.8,0,Math.PI*2);ctx.fill();}});
+  }
+  if(!fs&&!reduce&&CFG.ambientParticles>0&&S.reveal>=1){
+    const t0=(now||0)/1000;
+    AMBIENT.forEach((k,idx)=>{
+      if(!edgeState(k,fs))return;
+      const t=((t0*0.22)+((k*0.6180339)%1))%1,q=pointOn(curves[k],dims,t),a=Math.sin(Math.PI*t)*depthAlpha(q[2]);
+      ctx.fillStyle=colorOf(EDGES[k][0]);ctx.globalAlpha=0.9*a;ctx.beginPath();ctx.arc(q[0],q[1],1.9,0,Math.PI*2);ctx.fill();
+      if(fx){ctx.globalAlpha=0.5*a;ctx.drawImage(glowSprite(colorOf(EDGES[k][0])),q[0]-9,q[1]-9,18,18);}
+    });
+  }
+  ctx.globalCompositeOperation="source-over";ctx.globalAlpha=1;
+  drawGroups(K,fs,cx,cy,R);
+  drawNodes(K,fs);
+  drawLabels(K,fs,cx,cy,R);
+  drawHud(order.length);
+}
+function drawGroups(K,fs,cx,cy,R){
+  if(S.view==="2d"){
+    GROUPS.forEach((g,i)=>{
+      const lit=!fs||(fs.group===i)||(fs.node!=null&&NODES[fs.node].g===i)||fs.key!=null;
+      ctx.beginPath();ctx.arc(cx,cy,R+7,g.a0,g.a1);ctx.strokeStyle=g.c;ctx.globalAlpha=lit?0.95:0.3;ctx.lineWidth=(S.hoverGroup===i||S.group===i)?7:4;ctx.stroke();
+    });
+    ctx.globalAlpha=1;
+    if(NODES.length>CFG.labelAllMax){
+      ctx.font="600 11px ui-monospace,Menlo,Consolas,monospace";
+      GROUPS.forEach((g,i)=>{if(g.n<2&&S.group!==i)return;const mid=(g.a0+g.a1)/2,x=cx+(R+20)*Math.cos(mid),y=cy+(R+20)*Math.sin(mid);ctx.textAlign=Math.cos(mid)>=0?"left":"right";ctx.textBaseline="middle";ctx.fillStyle=g.c;ctx.globalAlpha=(!fs||fs.group===i)?0.95:0.4;ctx.fillText(clip(g.l,22)+" ("+g.n+")",x,y);});
+      ctx.globalAlpha=1;
+    }
+    return;
+  }
+  ctx.font="600 11px ui-monospace,Menlo,Consolas,monospace";ctx.textAlign="center";ctx.textBaseline="middle";
+  PLACED=[];
+  GROUPS.forEach((g,i)=>{
+    const p=proj(g.u[0]*1.08,g.u[1]*1.08,g.u[2]*1.08);if(p[2]>0.25)return;
+    if(g.n<2&&S.group!==i)return;
+    const lit=!fs||fs.group===i;
+    const text=clip(g.l,22),w=ctx.measureText(text).width+12;
+    const box=[p[0]-w/2,p[1]-9,p[0]+w/2,p[1]+9];
+    if(PLACED.some(b=>!(box[2]<b[0]||b[2]<box[0]||box[3]<b[1]||b[3]<box[1])))return;
+    PLACED.push(box);
+    ctx.globalAlpha=(lit?0.95:0.35)*depthAlpha(p[2]);
+    ctx.fillStyle=K.labelBg;ctx.fillRect(p[0]-w/2,p[1]-9,w,18);
+    ctx.strokeStyle=g.c;ctx.lineWidth=1;ctx.strokeRect(p[0]-w/2,p[1]-9,w,18);
+    ctx.fillStyle=g.c;ctx.fillText(text,p[0],p[1]);
+  });
+  ctx.globalAlpha=1;
+}
+const GLOW_SPRITES={};
+function glowSprite(col){
+  let c=GLOW_SPRITES[col];if(c)return c;
+  c=document.createElement("canvas");c.width=c.height=64;const x=c.getContext("2d"),g=x.createRadialGradient(32,32,0,32,32,32);
+  g.addColorStop(0,col);g.addColorStop(0.25,col);g.addColorStop(1,"rgba(0,0,0,0)");
+  x.globalAlpha=0.9;x.fillStyle=g;x.fillRect(0,0,64,64);GLOW_SPRITES[col]=c;return c;
+}
+let STARS=null;
+function drawStars(now){
+  if(!STARS){let seed=7;const rnd=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;},N=CFG.stars;STARS=[];
+    for(let i=0;i<N;i++){const z=1-2*(i+0.5)/N,r=Math.sqrt(1-z*z),a=rnd()*2*Math.PI;STARS.push([r*Math.cos(a),r*Math.sin(a),z,0.2+0.8*rnd()*rnd(),rnd()*2*Math.PI,0.4+rnd()]);}}
+  const t=reduce?0:(now||0)/1000,cyw=Math.cos(S.yaw),syw=Math.sin(S.yaw),cp=Math.cos(S.pitch),sp=Math.sin(S.pitch),reach=0.75*Math.hypot(S.w,S.h);
+  ctx.save();ctx.fillStyle=CFG.starColor;
+  for(const s of STARS){
+    const x1=s[0]*cyw+s[2]*syw,z1=-s[0]*syw+s[2]*cyw,y2=s[1]*cp-z1*sp;if(s[1]*sp+z1*cp<=0)continue;
+    const x=S.w/2+x1*reach,y=S.h/2+y2*reach;if(x<0||x>S.w||y<0||y>S.h)continue;
+    ctx.globalAlpha=s[3]*(0.65+0.35*Math.sin(t*s[5]+s[4]));const d=s[3]>0.6?1.7:1;ctx.fillRect(x,y,d,d);
+  }
+  ctx.restore();
+}
+const AMBIENT=EDGES.map((e,k)=>k).filter(k=>NODES[EDGES[k][0]].g!==NODES[EDGES[k][1]].g).sort((a,b)=>(NODES[EDGES[b][1]].r+NODES[EDGES[b][0]].r)-(NODES[EDGES[a][1]].r+NODES[EDGES[a][0]].r)||a-b).slice(0,CFG.ambientParticles);
+function nodeRadius(i){return (CFG.nodeMin+(CFG.nodeMax-CFG.nodeMin)*Math.sqrt((NODES[i].r||0)/maxRank))*(S.view==="3d"?1:Math.min(1.6,Math.sqrt(S.zoom)));}
+function screenNodes(){
+  return NODES.map((n,i)=>{const p=S.view==="3d"?proj(n.p[0],n.p[1],n.p[2]):proj(Math.cos(n.a),Math.sin(n.a),0);return {i,x:p[0],y:p[1],z:p[2],s:p[3],r:nodeRadius(i)*(S.view==="3d"?p[3]:1)};});
+}
+let SCREEN=[],PLACED=[];
+function drawNodes(K,fs){
+  SCREEN=screenNodes();
+  const order=SCREEN.slice().sort((a,b)=>b.z-a.z);
+  for(const q of order){
+    const lit=nodeLit(q.i,fs);
+    if(lit&&CFG.glow&&!K.light){const gr=q.r*CFG.glowSpread*(q.i===S.focus||q.i===S.hover?1.5:1);ctx.globalCompositeOperation="lighter";ctx.globalAlpha=CFG.glowAlpha*depthAlpha(q.z);ctx.drawImage(glowSprite(colorOf(q.i)),q.x-gr,q.y-gr,gr*2,gr*2);ctx.globalCompositeOperation="source-over";}
+    ctx.globalAlpha=(lit?1:0.22)*depthAlpha(q.z);
+    ctx.beginPath();ctx.arc(q.x,q.y,q.r,0,Math.PI*2);ctx.fillStyle=colorOf(q.i);ctx.fill();
+    if(lit&&q.r>=3){ctx.beginPath();ctx.arc(q.x,q.y,q.r*0.4,0,Math.PI*2);ctx.fillStyle="#ffffff";ctx.globalAlpha*=0.75;ctx.fill();}
+    if(q.i===S.focus||q.i===S.hover){ctx.lineWidth=2;ctx.strokeStyle=K.ink;ctx.stroke();}
+  }
+  ctx.globalAlpha=1;
+}
+function labelSet(fs){
+  const set=new Set();
+  if(NODES.length<=CFG.labelAllMax&&S.view==="2d"){NODES.forEach((n,i)=>set.add(i));return set;}
+  topSet.forEach(i=>set.add(i));
+  if(fs&&fs.node!=null){set.add(fs.node);OUT[fs.node].forEach(k=>set.add(EDGES[k][1]));INN[fs.node].forEach(k=>set.add(EDGES[k][0]));}
+  if(S.hover>=0)set.add(S.hover);
+  return set;
+}
+function drawLabels(K,fs,cx,cy,R){
+  const set=labelSet(fs);
+  ctx.font="11px ui-monospace,Menlo,Consolas,monospace";ctx.textBaseline="middle";
+  if(S.view==="2d"){
+    set.forEach(i=>{
+      const n=NODES[i],a=n.a,flip=Math.cos(a)<0,lit=nodeLit(i,fs);
+      ctx.save();ctx.translate(cx+(R+16)*Math.cos(a),cy+(R+16)*Math.sin(a));ctx.rotate(flip?a+Math.PI:a);
+      ctx.textAlign=flip?"right":"left";ctx.globalAlpha=lit?(i===S.focus||i===S.hover?1:0.85):0.25;
+      ctx.fillStyle=(i===S.focus||i===S.hover)?K.ink:(lit&&fs?colorOf(i):K.labelInk);
+      ctx.fillText(clip(n.l,CFG.labelMax),0,0);ctx.restore();
+    });
+    ctx.globalAlpha=1;return;
+  }
+  const placed=PLACED.slice(),items=[];
+  set.forEach(i=>{const q=SCREEN[i];if(q.z>0.35&&i!==S.focus&&i!==S.hover)return;items.push(q);});
+  items.sort((a,b)=>((b.i===S.focus)-(a.i===S.focus))||(NODES[b.i].r-NODES[a.i].r));
+  for(const q of items){
+    const text=clip(NODES[q.i].l,CFG.labelMax),w=ctx.measureText(text).width+10,x=q.x+q.r+4,y=q.y;
+    const box=[x,y-8,x+w,y+8];
+    if(placed.some(b=>!(box[2]<b[0]||b[2]<box[0]||box[3]<b[1]||b[3]<box[1])))continue;
+    placed.push(box);
+    const lit=nodeLit(q.i,fs);
+    ctx.globalAlpha=(lit?0.95:0.35)*depthAlpha(q.z);
+    ctx.fillStyle=K.labelBg;ctx.fillRect(box[0],box[1],w,16);
+    ctx.fillStyle=(q.i===S.focus||q.i===S.hover)?K.ink:K.labelInk;ctx.textAlign="left";ctx.fillText(text,x+5,y);
+  }
+  ctx.globalAlpha=1;
+}
+function drawHud(visible){
+  const hud=$("hud");hud.textContent="";
+  const inside=INSIDE;
+  const add=(label,value)=>{const s=mk("span");s.append(mk("b",null,value)," "+label);hud.append(s);};
+  add("files",NODES.length);add("imports",EDGES.length);add("communities",GROUPS.filter(g=>g.k!==CFG.unassignedKey).length);
+  add("inside",inside);add("crossing",EDGES.length-inside);
+  if(visible!==EDGES.length)add("shown",visible);
+  hud.append(mk("span",null,S.view==="3d"?"drag rotates, wheel zooms":"drag pans, wheel zooms, click a file or arc"));
+}
+
+function hitNode(x,y){
+  let best=-1,bd=Infinity;
+  for(const q of SCREEN){const d=Math.hypot(q.x-x,q.y-y)-q.r;const lim=Math.max(CFG.hitPx,q.r);if(d<lim){const score=d+(S.view==="3d"?q.z*20:0);if(score<bd){bd=score;best=q.i;}}}
+  if(best<0&&S.view==="2d"){
+    const [cx,cy]=center(),R=radius(),r=Math.hypot(x-cx,y-cy);
+    if(r>R&&r<R+labelMargin){let ang=Math.atan2(y-cy,x-cx);let bestA=Infinity;NODES.forEach((n,i)=>{let d=Math.abs(Math.atan2(Math.sin(ang-n.a),Math.cos(ang-n.a)));if(d<bestA){bestA=d;best=i;}});const step=Math.PI*2/Math.max(1,NODES.length);if(bestA>Math.max(step,0.02)||r<R+12)best=-1;}
+  }
+  return best;
+}
+function hitGroup(x,y){
+  if(S.view==="2d"){
+    const [cx,cy]=center(),R=radius(),r=Math.hypot(x-cx,y-cy);
+    if(r<R+2||r>R+13)return -1;
+    let ang=Math.atan2(y-cy,x-cx);if(ang<-Math.PI/2)ang+=Math.PI*2;
+    return GROUPS.findIndex(g=>ang>=g.a0&&ang<=g.a1);
+  }
+  let best=-1,bd=24;
+  GROUPS.forEach((g,i)=>{const p=proj(g.u[0]*1.08,g.u[1]*1.08,g.u[2]*1.08);if(p[2]>0.25)return;const d=Math.hypot(p[0]-x,p[1]-y);if(d<bd){bd=d;best=i;}});
+  return best;
+}
+
+function tipFor(x,y,i,g){
+  const tip=$("tip");tip.textContent="";
+  if(i<0&&g<0){tip.style.display="none";return;}
+  if(i>=0){
+    const n=NODES[i];
+    tip.append(mk("b",null,n.l),mk("br"),mk("span","m",n.f),mk("br"));
+    tip.append(mk("span","m",GROUPS[n.g].l+"  |  "+n.ly+"  |  "+n.lg),mk("br"));
+    tip.append(mk("span","o",OUT[i].length+" imports"),"  ",mk("span","i",INN[i].length+" imported by"));
+    if(n.d){tip.append(mk("br"),mk("span",null,clip(n.d,CFG.tipDocChars)));}
+  }else{
+    const gr=GROUPS[g];tip.append(mk("b",null,gr.l),mk("br"),mk("span","m",gr.n+" files"));
+    const f=flowsOf(g);tip.append(mk("br"),mk("span","o",f.outTotal+" out"),"  ",mk("span","i",f.inTotal+" in"),"  ",mk("span","m",f.inside+" inside"));
+  }
+  tip.style.display="block";
+  const r=tip.getBoundingClientRect();
+  tip.style.left=Math.min(window.innerWidth-r.width-8,x+14)+"px";tip.style.top=Math.min(window.innerHeight-r.height-8,y+14)+"px";
+}
+function flowsOf(g){
+  const out={},inn={};let inside=0,outTotal=0,inTotal=0;
+  EDGES.forEach(e=>{const a=NODES[e[0]].g,b=NODES[e[1]].g;if(a===g&&b===g)inside++;else if(a===g){out[b]=(out[b]||0)+1;outTotal++;}else if(b===g){inn[a]=(inn[a]||0)+1;inTotal++;}});
+  const rank=o=>Object.keys(o).map(k=>[+k,o[k]]).sort((x,y)=>(y[1]-x[1])||(x[0]-y[0]));
+  return {out:rank(out),inn:rank(inn),inside,outTotal,inTotal};
+}
+
+function explorerLink(id,view3d){
+  if(!CFG.explorerHref)return null;
+  const a=mk("a",null,view3d?"Open in Force Graph 3D":"Open in Force Graph");
+  a.href=CFG.explorerHref+"#node="+encodeURIComponent(id)+(view3d?"&view=3d":"");
+  a.title="Jump to this file in the force-graph explorer";
+  return a;
+}
+const DEFINDEX={};NODES.forEach((n,i)=>{(n.syms||[]).forEach(s=>{if(!s.n)return;(DEFINDEX[s.n]=DEFINDEX[s.n]||[]).push({i,file:n.f,line:s.l,kind:s.k,sig:s.s||"",doc:s.d||""});});});
+const SRC_KW="break|case|catch|class|const|continue|def|delete|do|elif|else|enum|except|export|extends|finally|fn|for|from|function|if|impl|import|in|interface|let|match|mut|new|pass|pub|raise|record|return|self|static|struct|trait|try|type|typeof|var|void|while|with|yield|None|True|False|null|true|false|this|super|async|await|switch|default|namespace|using|public|private|protected|package";
+const SRC_RE=new RegExp("(/\\*[\\s\\S]*?\\*/|//[^\\n]*|#[^\\n]*)|(\"(?:[^\"\\\\\\n]|\\\\.)*\"|'(?:[^'\\\\\\n]|\\\\.)*'|`(?:[^`\\\\]|\\\\.)*`)|\\b(\\d+(?:\\.\\d+)?)\\b|\\b("+SRC_KW+")\\b|\\b([A-Za-z_][A-Za-z0-9_]*)(?=\\s*\\()|\\b([A-Za-z_][A-Za-z0-9_]*)","g");
+const SRC={open:false,file:-1,lines:[],job:0};
+function closeSource(){SRC.open=false;SRC.job++;$("src-viewer").classList.remove("open");$("src-scrim").classList.remove("open");$("src-viewer").setAttribute("aria-hidden","true");$("src-tip").style.display="none";}
+function openSource(i,opts){
+  opts=opts||{};
+  if(i<0||!NODES[i])return;
+  if(!CFG.srcEnabled)return;
+  const n=NODES[i],text=n.src||"";
+  SRC.open=true;SRC.file=i;SRC.job++;
+  const my=SRC.job;
+  $("src-viewer").classList.add("open");$("src-scrim").classList.add("open");$("src-viewer").setAttribute("aria-hidden","false");
+  $("src-title").textContent=n.f;$("src-lang").textContent=n.lg||"?";
+  const body=$("src-body");body.textContent="";
+  if(!text){
+    if(!CFG.srcEnabled){$("src-meta").textContent=n.f+" · source viewer disabled (privacy mode or SOURCEVIEW_ENABLED off)";return;}
+    const why=n.src_why||"";
+    if(why==="budget"){$("src-meta").textContent=n.f+" · cut by SOURCEVIEW budgets (raise [maps] sourceview_max_files / sourceview_max_total_chars in readmenator.toml, or in the Config modal, and rebuild)";return;}
+    if(why==="empty"){$("src-meta").textContent=n.f+" · file is empty";return;}
+    const stale=()=>{if(my===SRC.job&&SRC.open)$("src-meta").textContent=n.f+" · no embedded source (file added or changed after the last build; rebuild: readmenator . --rebuild, republish Pages with readmenator . pages)";};
+    if(CFG.srcLive&&location.protocol.indexOf("http")===0&&typeof fetch==="function"){
+      $("src-meta").textContent=n.f+" · loading live source…";
+      fetch("api/source?file="+encodeURIComponent(n.f)).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}).then(d=>{
+        if(my!==SRC.job||!SRC.open)return;
+        if(d&&d.text){n.src=d.text;n.src_lines=d.lines||d.text.split("\n").length;n.src_cut=d.truncated?1:0;n.src_why="";openSource(i,opts);return;}
+        stale();
+      }).catch(stale);
+      return;
+    }
+    stale();return;
+  }
+  SRC.lines=text.split("\n");
+  const total=SRC.lines.length,shown=n.src_lines||total;
+  $("src-meta").textContent=n.f+" · "+shown+" lines"+(n.src_cut?" · truncated":"")+" · loading…";
+  const chunk=Math.max(50,CFG.srcChunk||300);
+  let at=0;
+  const step=()=>{
+    if(my!==SRC.job||!SRC.open)return;
+    const frag=document.createDocumentFragment();
+    const end=Math.min(total,at+chunk);
+    for(let k=at;k<end;k++)frag.appendChild(srcLine(SRC.lines[k],k+1));
+    body.appendChild(frag);
+    at=end;
+    $("src-meta").textContent=n.f+" · "+shown+" lines"+(n.src_cut?" · truncated":"")+" · "+Math.min(at,total)+"/"+total;
+    if(at<total){requestAnimationFrame(step);return;}
+    $("src-meta").textContent=n.f+" · "+shown+" lines"+(n.src_cut?" · truncated":"")+" · "+Object.keys(DEFINDEX).length+" known symbols";
+    if(opts.line)revealLine(opts.line);
+  };
+  requestAnimationFrame(step);
+  if(!reduce)$("src-close").focus({preventScroll:true});
+}
+function srcLine(text,lineno){
+  const row=document.createElement("div");row.className="src-line";row.id="srcl-"+lineno;
+  const no=document.createElement("span");no.className="src-no";no.textContent=String(lineno);row.appendChild(no);
+  const code=document.createElement("span");code.className="src-code";
+  SRC_RE.lastIndex=0;let last=0,m;
+  const push=t=>{if(t)code.appendChild(document.createTextNode(t));};
+  while((m=SRC_RE.exec(text))){
+    if(m.index>last)push(text.slice(last,m.index));
+    const tok=m[0];
+    if(m[1]){const s=document.createElement("span");s.className="tok-cm";s.textContent=tok;code.appendChild(s);}
+    else if(m[2]){const s=document.createElement("span");s.className="tok-str";s.textContent=tok;code.appendChild(s);}
+    else if(m[3]){const s=document.createElement("span");s.className="tok-num";s.textContent=tok;code.appendChild(s);}
+    else if(m[4]){const s=document.createElement("span");s.className="tok-kw";s.textContent=tok;code.appendChild(s);}
+    else if(m[5]){const s=document.createElement("span");s.className="tok-fn";s.textContent=tok;code.appendChild(s);}
+    else{const name=m[6]||tok;if(DEFINDEX[name]){const s=document.createElement("span");s.className="tok-sym";s.textContent=name;s.dataset.sym=name;s.title=name+" · Ctrl+Click to jump";code.appendChild(s);}else push(tok);}
+    last=m.index+tok.length;
+    if(!tok.length)SRC_RE.lastIndex++;
+  }
+  if(last<text.length)push(text.slice(last));
+  if(!code.childNodes.length)code.appendChild(document.createTextNode(text||" "));
+  row.appendChild(code);return row;
+}
+function revealLine(lineno){const el=document.getElementById("srcl-"+lineno);if(!el)return;document.querySelectorAll(".src-line.hl").forEach(e=>e.classList.remove("hl"));el.classList.add("hl");el.scrollIntoView({block:"center"});}
+function srcHover(name,cx,cy){
+  const tip=$("src-tip"),defs=DEFINDEX[name]||[];
+  if(!defs.length){tip.style.display="none";return;}
+  tip.textContent="";
+  const first=defs[0];
+  const head=document.createElement("div");head.appendChild(mk("b",null,name));head.appendChild(mk("span","m","  "+first.kind+" · L"+first.line));tip.appendChild(head);
+  tip.appendChild(mk("div","m",first.file));
+  if(first.sig)tip.appendChild(mk("code",null,clip(first.sig,220)));
+  if(first.doc)tip.appendChild(mk("div",null,clip(first.doc,220)));
+  if(defs.length>1)tip.appendChild(mk("div","m","+"+(defs.length-1)+" more · Ctrl+Click follows the first"));
+  else tip.appendChild(mk("div","m","Ctrl+Click to jump to L"+first.line));
+  tip.style.display="block";
+  const w=tip.offsetWidth,h=tip.offsetHeight;
+  tip.style.left=Math.max(8,Math.min(window.innerWidth-w-8,cx+14))+"px";
+  tip.style.top=Math.max(8,Math.min(window.innerHeight-h-8,cy+14))+"px";
+}
+function srcFollow(name,fromI){
+  const defs=DEFINDEX[name]||[];
+  if(!defs.length)return;
+  const same=defs.find(d=>d.i===fromI);
+  if(same&&SRC.file===fromI){revealLine(same.line);return;}
+  const target=same||defs[0];
+  if(target.i!==SRC.file)openSource(target.i,{line:target.line});
+  else revealLine(target.line);
+  focusNode(target.i);
+}
+function nodeButton(i,extra){
+  const b=mk("button","nb");const dot=mk("i");dot.style.background=colorOf(i);
+  b.append(dot,mk("span",null,NODES[i].l),mk("em",null,extra!=null?extra:GROUPS[NODES[i].g].l));
+  b.title=NODES[i].f;b.addEventListener("click",()=>focusNode(i));return b;
+}
+function groupButton(g,count){
+  const b=mk("button","nb");const dot=mk("i");dot.style.background=GROUPS[g].c;
+  b.append(dot,mk("span",null,GROUPS[g].l),mk("em",null,String(count)));
+  b.addEventListener("click",()=>focusGroup(g));return b;
+}
+function listInto(panel,title,cls,items,render){
+  const sec=mk("div","sec");sec.append(mk("span",cls,title),mk("span",null,String(items.length)));panel.append(sec);
+  const list=mk("div","list");
+  items.slice(0,CFG.listMax).forEach(it=>list.append(render(it)));
+  if(items.length>CFG.listMax)list.append(mk("div","more","+"+(items.length-CFG.listMax)+" more"));
+  if(!items.length)list.append(mk("div","more","none"));
+  panel.append(list);
+}
+function renderPanel(){
+  const panel=$("panel");panel.textContent="";
+  if(S.focus>=0){
+    const i=S.focus,n=NODES[i];
+    const head=mk("div","p-head");const type=mk("div","type");const dot=mk("i");dot.style.background=colorOf(i);type.append(dot,"file");
+    head.append(type,mk("h2",null,n.l),mk("div","path",n.f));
+    const badges=mk("div","badges");const gb=mk("button","badge",GROUPS[n.g].l);gb.title="Focus this community";gb.addEventListener("click",()=>focusGroup(n.g));
+    badges.append(gb,mk("span","badge",n.ly),mk("span","badge",n.lg));if(n.fd)badges.append(mk("span","badge",n.fd+" findings"));
+    head.append(badges);panel.append(head);
+    const m=mk("div","metrics");[["#"+n.rp,"pagerank"],[OUT[i].length,"imports"],[INN[i].length,"used by"]].forEach(([v,l])=>{const c=mk("div","metric");c.append(mk("b",null,v),mk("span",null,l));m.append(c);});panel.append(m);
+    if(n.d)panel.append(mk("div","doc",n.d));
+    if(CFG.srcEnabled){const va=mk("div","actions");const vb=mk("button",null,"View");vb.className="btn-view";vb.title="Read this file with syntax colors ( S )";vb.addEventListener("click",()=>openSource(i,{}));va.append(vb);va.append(mk("span","badge",n.src_lines?n.src_lines+" lines":"no embedded text"));panel.append(va);}
+    if((n.syms||[]).length){const sec=mk("div","sec");sec.append(mk("span",null,"Symbols"),mk("span",null,String(n.syms.length)));panel.append(sec);const list=mk("div","list");n.syms.slice(0,CFG.listMax).forEach(s=>{const b=mk("button","nb");b.append(mk("span",null,s.k+" "+s.n),mk("em",null,"L"+s.l));b.title=(s.s||"")+(s.d?" · "+s.d:"");b.addEventListener("click",()=>openSource(i,{line:s.l}));list.append(b);});panel.append(list);}
+    const act=mk("div","actions");const l1=explorerLink(n.id,false),l2=explorerLink(n.id,true);if(l1)act.append(l1);if(l2)act.append(l2);if(act.childNodes.length)panel.append(act);
+    const outs=OUT[i].map(k=>EDGES[k][1]).sort((a,b)=>NODES[b].r-NODES[a].r);
+    const ins=INN[i].map(k=>EDGES[k][0]).sort((a,b)=>NODES[b].r-NODES[a].r);
+    listInto(panel,"Imports","o",outs,j=>nodeButton(j));
+    listInto(panel,"Imported by","i",ins,j=>nodeButton(j));
+    return;
+  }
+  if(S.group>=0){
+    const g=S.group,gr=GROUPS[g],f=flowsOf(g);
+    const head=mk("div","p-head");const type=mk("div","type");const dot=mk("i");dot.style.background=gr.c;type.append(dot,"community");
+    head.append(type,mk("h2",null,gr.l),mk("div","path",gr.n+" files"));panel.append(head);
+    const total=f.inside+f.outTotal+f.inTotal;
+    const m=mk("div","metrics");[[f.inside,"inside"],[f.outTotal,"out"],[f.inTotal,"in"]].forEach(([v,l])=>{const c=mk("div","metric");c.append(mk("b",null,v),mk("span",null,l));m.append(c);});panel.append(m);
+    panel.append(mk("div","doc","Cohesion "+(total?Math.round(100*f.inside/total):0)+"%: share of this community's wires that stay inside it. Cyan wires leave it, pink wires arrive."));
+    listInto(panel,"Imports from","o",f.out.slice(0,CFG.flowTopN),([h,c])=>groupButton(h,c));
+    listInto(panel,"Imported by","i",f.inn.slice(0,CFG.flowTopN),([h,c])=>groupButton(h,c));
+    const members=NODES.map((n,i)=>i).filter(i=>NODES[i].g===g).sort((a,b)=>NODES[b].r-NODES[a].r);
+    listInto(panel,"Files by pagerank",null,members,j=>nodeButton(j,"#"+NODES[j].rp));
+    return;
+  }
+  const intro=mk("div","intro");
+  intro.append(mk("h2",null,"Hierarchical edge bundling"));
+  intro.append(mk("p",null,"Every file sits on the rim, grouped into its community arc. Every resolved import is drawn as a curve routed through the community tree: wires that leave a community travel together, so thick bundles are the real seams between subsystems."));
+  intro.append(mk("p",null,"Hover a file to light its wires: cyan is what it imports, pink is what imports it. Click to pin it, click an arc or a legend row to focus a community. Beta 0 draws straight chords; 1 bundles fully. The sphere puts every community on its own cap of a globe."));
+  panel.append(intro);
+  const flows={};EDGES.forEach(e=>{const a=NODES[e[0]].g,b=NODES[e[1]].g;if(a!==b){const k=a+">"+b;flows[k]=(flows[k]||0)+1;}});
+  const top=Object.keys(flows).map(k=>[k,flows[k]]).sort((x,y)=>(y[1]-x[1])||(x[0]<y[0]?-1:1)).slice(0,CFG.flowTopN);
+  const sec=mk("div","sec");sec.append(mk("span",null,"Thickest seams"),mk("span",null,String(top.length)));panel.append(sec);
+  const list=mk("div","list");const peak=top.length?top[0][1]:1;
+  top.forEach(([k,c])=>{const [a,b]=k.split(">").map(Number);const btn=mk("button","nb");const dot=mk("i");dot.style.background=GROUPS[a].c;btn.append(dot,mk("span",null,clip(GROUPS[a].l,16)+" → "+clip(GROUPS[b].l,16)),mk("em",null,String(c)));btn.addEventListener("click",()=>focusGroup(a));list.append(btn);const bar=mk("div","bar");const fill=mk("i");fill.style.width=(100*c/peak)+"%";fill.style.background=GROUPS[a].c;bar.append(fill);list.append(bar);});
+  if(!top.length)list.append(mk("div","more","no imports cross communities"));
+  panel.append(list);
+}
+function renderLegend(){
+  const body=$("lgbody");body.textContent="";
+  const titles={community:"Communities",layer:"Layers",language:"Languages"};$("lgtitle").textContent=titles[S.color];
+  if(S.color==="community"){GROUPS.forEach((g,i)=>{const b=mk("button","key");const dot=mk("i");dot.style.background=g.c;dot.style.color=g.c;b.append(dot,mk("span",null,g.l),mk("em",null,String(g.n)));b.setAttribute("aria-pressed",String(S.group===i));b.addEventListener("click",()=>focusGroup(S.group===i?-1:i));body.append(b);});return;}
+  const counts={};NODES.forEach((n,i)=>{const k=keyOf(i);counts[k]=(counts[k]||0)+1;});
+  const palette=CFG.groupColors[S.color]||{};
+  Object.keys(counts).sort((a,b)=>(counts[b]-counts[a])||(a<b?-1:1)).forEach(k=>{const b=mk("button","key");const dot=mk("i");dot.style.background=palette[k]||ink().muted;dot.style.color=palette[k]||ink().muted;b.append(dot,mk("span",null,k),mk("em",null,String(counts[k])));b.setAttribute("aria-pressed",String(S.key===k));b.addEventListener("click",()=>{S.key=S.key===k?null:k;S.focus=-1;S.group=-1;sync();});body.append(b);});
+}
+
+function focusNode(i){S.focus=i;S.group=-1;S.key=null;if(S.view==="3d"&&i>=0)aimAt(NODES[i].p);sync();}
+function focusGroup(g){S.group=g;S.focus=-1;S.key=null;if(S.view==="3d"&&g>=0)aimAt(GROUPS[g].u);sync();}
+let aim=null;
+function facing(p){return {yaw:Math.PI-Math.atan2(p[0],p[2]),pitch:Math.max(-1.2,Math.min(1.2,-Math.asin(Math.max(-1,Math.min(1,p[1])))))};}
+function aimAt(p){const f=facing(p);S.rotate=false;if(reduce){S.yaw=f.yaw;S.pitch=f.pitch;return;}aim={yaw:f.yaw,pitch:f.pitch,t0:performance.now(),y0:S.yaw,p0:S.pitch};}
+function setView(v){S.view=v==="3d"?"3d":"2d";S.panX=S.panY=0;S.zoom=1;resize();sync();}
+function setColor(c){if(!["community","layer","language"].includes(c))return;S.color=c;S.key=null;sync();}
+function setDir(d){if(!["both","out","in"].includes(d))return;S.dir=d;sync();}
+function setBeta(b){S.beta=Math.max(0,Math.min(1,+b||0));$("beta").value=String(S.beta);$("betav").textContent=S.beta.toFixed(2);buildCurves();sync();}
+function sync(){
+  document.querySelectorAll("[data-view]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.view===S.view)));
+  document.querySelectorAll("[data-color]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.color===S.color)));
+  document.querySelectorAll("[data-dir]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.dir===S.dir)));
+  $("cross").setAttribute("aria-pressed",String(S.cross));$("rotate").setAttribute("aria-pressed",String(S.rotate));$("rotate").hidden=S.view!=="3d";
+  $("betav").textContent=S.beta.toFixed(2);
+  renderPanel();renderLegend();writeHash();draw(performance.now());
+}
+function writeHash(){
+  const p=new URLSearchParams();
+  if(S.view==="3d")p.set("view","3d");
+  if(S.focus>=0)p.set("node",NODES[S.focus].id);
+  if(S.group>=0)p.set("group",GROUPS[S.group].k);
+  if(Math.abs(S.beta-CFG.beta)>1e-9)p.set("beta",S.beta.toFixed(2));
+  if(S.color!=="community")p.set("color",S.color);
+  if(S.dir!=="both")p.set("dir",S.dir);
+  if(S.cross)p.set("cross","1");
+  try{history.replaceState(null,"","#"+p.toString());}catch(e){}
+}
+function readHash(){
+  let p;try{p=new URLSearchParams((location.hash||"").slice(1));}catch(e){return;}
+  if(p.get("view")==="3d"||p.get("view")==="2d")S.view=p.get("view");
+  const b=parseFloat(p.get("beta"));if(!isNaN(b))S.beta=Math.max(0,Math.min(1,b));
+  const c=p.get("color");if(["community","layer","language"].includes(c))S.color=c;
+  const d=p.get("dir");if(["both","out","in"].includes(d))S.dir=d;
+  S.cross=p.get("cross")==="1";
+  const n=p.get("node");if(n!=null&&byId[n]!=null)S.focus=byId[n];
+  const g=p.get("group");if(g!=null&&groupByKey[g]!=null&&S.focus<0)S.group=groupByKey[g];
+}
+
+let drag=null,last=performance.now();
+stage.addEventListener("pointerdown",ev=>{if(ev.target!==canvas)return;drag={x:ev.clientX,y:ev.clientY,moved:false,yaw:S.yaw,pitch:S.pitch,px:S.panX,py:S.panY};stage.setPointerCapture(ev.pointerId);});
+stage.addEventListener("pointermove",ev=>{
+  const r=stage.getBoundingClientRect(),x=ev.clientX-r.left,y=ev.clientY-r.top;
+  if(drag){
+    const dx=ev.clientX-drag.x,dy=ev.clientY-drag.y;
+    if(!drag.moved&&Math.hypot(dx,dy)>CFG.dragPx){drag.moved=true;stage.classList.add("dragging");aim=null;}
+    if(drag.moved){if(S.view==="3d"){S.yaw=drag.yaw+dx*0.008;S.pitch=Math.max(-1.4,Math.min(1.4,drag.pitch+dy*0.008));}else{S.panX=drag.px+dx;S.panY=drag.py+dy;}$("tip").style.display="none";draw(performance.now());return;}
+  }
+  const i=hitNode(x,y),g=i<0?hitGroup(x,y):-1;
+  if(i!==S.hover||g!==S.hoverGroup){S.hover=i;S.hoverGroup=g;draw(performance.now());}
+  stage.classList.toggle("pointing",i>=0||g>=0);
+  tipFor(ev.clientX,ev.clientY,i,g);
+});
+stage.addEventListener("pointerup",ev=>{
+  const was=drag;drag=null;stage.classList.remove("dragging");
+  if(was&&!was.moved){const r=stage.getBoundingClientRect(),x=ev.clientX-r.left,y=ev.clientY-r.top;const i=hitNode(x,y);if(i>=0){focusNode(i);return;}const g=hitGroup(x,y);if(g>=0){focusGroup(g);return;}if(S.focus>=0||S.group>=0||S.key!=null){S.focus=-1;S.group=-1;S.key=null;sync();}}
+});
+stage.addEventListener("pointerleave",()=>{S.hover=-1;S.hoverGroup=-1;$("tip").style.display="none";draw(performance.now());});
+stage.addEventListener("wheel",ev=>{ev.preventDefault();S.zoom=Math.max(0.4,Math.min(6,S.zoom*Math.exp(-ev.deltaY*0.0015)));draw(performance.now());},{passive:false});
+stage.addEventListener("dblclick",()=>{S.zoom=1;S.panX=S.panY=0;S.yaw=0.7;S.pitch=-0.32;S.focus=-1;S.group=-1;S.key=null;sync();});
+document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>setView(b.dataset.view)));
+document.querySelectorAll("[data-color]").forEach(b=>b.addEventListener("click",()=>setColor(b.dataset.color)));
+document.querySelectorAll("[data-dir]").forEach(b=>b.addEventListener("click",()=>setDir(b.dataset.dir)));
+$("beta").addEventListener("input",ev=>setBeta(ev.target.value));
+$("cross").addEventListener("click",()=>{S.cross=!S.cross;sync();});
+$("rotate").addEventListener("click",()=>{S.rotate=!S.rotate;aim=null;sync();});
+$("reset").addEventListener("click",()=>{S.zoom=1;S.panX=S.panY=0;S.yaw=0.7;S.pitch=-0.32;S.focus=-1;S.group=-1;S.key=null;S.cross=false;S.dir="both";setBeta(CFG.beta);});
+$("png").addEventListener("click",()=>{try{const a=document.createElement("a");a.download="graph-bundle-"+S.view+".png";a.href=canvas.toDataURL("image/png");a.click();}catch(e){}});
+$("theme").addEventListener("click",()=>{const root=document.documentElement,next=root.getAttribute("data-theme")==="light"?"dark":"light";root.setAttribute("data-theme",next);INK=null;try{localStorage.setItem("readmenator-theme",next);}catch(e){}renderLegend();draw(performance.now());});
+$("lgtoggle").addEventListener("click",()=>{const l=$("legend");l.classList.toggle("collapsed");$("lgtoggle").textContent=l.classList.contains("collapsed")?"+":"-";});
+const q=$("q"),results=$("results");
+function search(text){
+  results.textContent="";const t=text.trim().toLowerCase();if(!t){results.classList.remove("open");return [];}
+  const hits=NODES.map((n,i)=>i).filter(i=>NODES[i].f.toLowerCase().includes(t)).sort((a,b)=>((NODES[b].l.toLowerCase().startsWith(t))-(NODES[a].l.toLowerCase().startsWith(t)))||(NODES[b].r-NODES[a].r)).slice(0,CFG.searchResults);
+  hits.forEach(i=>{const b=mk("button","result");const dot=mk("i");dot.style.background=colorOf(i);b.append(dot,mk("span",null,NODES[i].l),mk("em",null,NODES[i].f));b.addEventListener("click",()=>{focusNode(i);results.classList.remove("open");q.blur();});results.append(b);});
+  results.classList.toggle("open",hits.length>0);return hits;
+}
+q.addEventListener("input",()=>search(q.value));
+q.addEventListener("keydown",ev=>{if(ev.key==="Enter"){const h=search(q.value);if(h.length){focusNode(h[0]);results.classList.remove("open");q.blur();}}else if(ev.key==="Escape"){q.value="";search("");q.blur();}});
+document.addEventListener("keydown",ev=>{
+  if(ev.target===q){if(ev.key!=="Escape")return;}
+  if(ev.ctrlKey||ev.metaKey||ev.altKey)return;
+  const k=ev.key;
+  if(k==="/"){ev.preventDefault();q.focus();}
+  else if(k==="Escape"){if(SRC.open)closeSource();else{S.focus=-1;S.group=-1;S.key=null;sync();}}
+  else if(k==="s"||k==="S"){if(S.focus>=0&&!SRC.open)openSource(S.focus,{});}
+  else if(k==="2")setView("2d");else if(k==="3")setView("3d");
+  else if(k==="r"&&S.view==="3d"){S.rotate=!S.rotate;aim=null;sync();}
+  else if(k==="c"){const modes=["community","layer","language"];setColor(modes[(modes.indexOf(S.color)+1)%modes.length]);}
+  else if(k==="x"){S.cross=!S.cross;sync();}
+  else if(k==="["||k==="]")setBeta(S.beta+(k==="]"?0.05:-0.05));
+});
+function frame(now){
+  const dt=Math.min(0.1,(now-last)/1000);last=now;let busy=false;
+  if(S.reveal<1){if(!S.revealStart)S.revealStart=now;S.reveal=Math.min(1,(now-S.revealStart)/Math.max(1,CFG.revealMs));busy=true;}
+  if(S.view==="3d"&&aim){const u=Math.min(1,(now-aim.t0)/Math.max(1,CFG.flyMs)),e=u<0.5?2*u*u:1-Math.pow(-2*u+2,2)/2;let dy=Math.atan2(Math.sin(aim.yaw-aim.y0),Math.cos(aim.yaw-aim.y0));S.yaw=aim.y0+dy*e;S.pitch=aim.p0+(aim.pitch-aim.p0)*e;if(u>=1)aim=null;busy=true;}
+  else if(S.view==="3d"&&S.rotate&&!drag){S.yaw+=dt*CFG.rotateSpeed*Math.PI*2/6;busy=true;}
+  if(!reduce&&CFG.particles>0&&focusState())busy=true;
+  if(!reduce&&(CFG.ambientParticles>0||CFG.glow))busy=true;
+  if(busy)draw(now);
+  requestAnimationFrame(frame);
+}
+try{const saved=localStorage.getItem("readmenator-theme");if(saved==="light"||saved==="dark")document.documentElement.setAttribute("data-theme",saved);}catch(e){}
+readHash();
+if(S.view==="3d"){const p=S.focus>=0?NODES[S.focus].p:S.group>=0?GROUPS[S.group].u:null;if(p){const f=facing(p);S.yaw=f.yaw;S.pitch=f.pitch;S.rotate=false;}}
+$("beta").value=String(S.beta);
+buildCurves();
+if(typeof ResizeObserver!=="undefined")new ResizeObserver(()=>resize()).observe(stage);
+window.addEventListener("resize",resize);
+resize();sync();
+setTimeout(()=>{if(S.reveal<1){S.reveal=1;draw(performance.now());}},CFG.revealMs+250);
+$("src-close").addEventListener("click",closeSource);
+$("src-scrim").addEventListener("click",closeSource);
+$("src-body").addEventListener("mousemove",ev=>{const t=ev.target.closest?ev.target.closest(".tok-sym"):null;if(t&&t.dataset.sym)srcHover(t.dataset.sym,ev.clientX,ev.clientY);else $("src-tip").style.display="none";});
+$("src-body").addEventListener("mouseleave",()=>{$("src-tip").style.display="none";});
+$("src-body").addEventListener("click",ev=>{const t=ev.target.closest?ev.target.closest(".tok-sym"):null;if(!t)return;if(ev.ctrlKey||ev.metaKey){ev.preventDefault();srcFollow(t.dataset.sym,SRC.file);}else srcHover(t.dataset.sym,ev.clientX,ev.clientY);});
+window.__RM_VIEWER__={theme:CFG.theme||"dark",preset:"classic",motion_enabled:true,mode:CFG.mode||"2d",label_top_n:CFG.labelTopN||24,label_zoom:1.6,charge:-300,link_distance:120,link_strength:0.3,hulls_enabled:true,particles:CFG.particles||0,bundle_beta:CFG.beta||0.85,html_style:"dark"};
+try{var __rmStored=localStorage.getItem("readmenator.viewer.v1");if(__rmStored){var __rmP=JSON.parse(__rmStored);if(__rmP.bundle_beta!=null)setBeta(Number(__rmP.bundle_beta));if(__rmP.theme)document.documentElement.setAttribute("data-theme",__rmP.theme);}}catch(__rmE){}
+window.ReadmenatorViewerApply=function(patch){
+  patch=patch||{};const handled=[];
+  if(patch.bundle_beta!=null){setBeta(Number(patch.bundle_beta));handled.push("bundle_beta");}
+  if(patch.particles!=null){CFG.particles=Math.max(0,Math.round(Number(patch.particles)));handled.push("particles");}
+  if(patch.label_top_n!=null){
+    try{
+      topSet.clear();
+      byRank.slice(0,Math.max(0,Math.round(Number(patch.label_top_n)))).forEach(i=>topSet.add(i));
+    }catch(e){}
+    handled.push("label_top_n");
+  }
+  if(patch.theme||patch.html_style||patch.accent||patch.accent2){
+    INK=null;
+    try{renderLegend();draw(performance.now());}catch(e){}
+    ["theme","html_style","accent","accent2"].forEach(k=>{if(k in patch&&handled.indexOf(k)<0)handled.push(k);});
+  }
+  return handled;
+};
+window.ReadmenatorBundles=Object.freeze({state:S,focusNode,focusGroup,setView,setBeta,setColor,setDir,openSource,closeSource});
+requestAnimationFrame(frame);
+},readmenatorPayloadError);
+</script>
+<script>window.__RM_VIEWER__={"accent": "#22d3ee", "accent2": "#f472b6", "agent_extra": "", "agent_heading": "", "agent_intro": "", "author": "", "bundle_beta": 0.85, "charge": -300, "description": "", "folder_notice": "", "github_url": "", "home_url": "", "html_style": "dark", "hulls_enabled": true, "label_top_n": 30, "label_zoom": 1.6, "link_distance": 120, "link_strength": 0.3, "logo_url": "", "mode": "2d", "motion_enabled": true, "name": "", "pages_url": "", "particles": 4, "preset": "classic", "readme_agents_line": "", "readme_developers_line": "", "readme_heading": "", "readme_intro": "", "readme_regen_command": "", "sourceview_max_files": 2500, "sourceview_max_total_chars": 20000000, "theme": "dark"};
+
+(function(){
+"use strict";
+var LS_KEY="readmenator.viewer.v1";
+var SCHEMA=[{"key": "theme", "label": "Theme", "type": "select", "section": "viewer", "options": ["dark", "light"], "help": "Page color scheme. Applies instantly."}, {"key": "preset", "label": "Map preset", "type": "select", "section": "viewer", "options": ["classic", "flow", "blueprint", "editorial"], "help": "Gallery map style. Needs rebuild for system maps."}, {"key": "motion_enabled", "label": "Motion", "type": "bool", "section": "viewer", "help": "Finite animations. Honors prefers-reduced-motion."}, {"key": "mode", "label": "Default view", "type": "select", "section": "viewer", "options": ["2d", "3d"], "help": "Explorer view used on first load."}, {"key": "label_top_n", "label": "Labels (top N)", "type": "int", "section": "viewer", "min": 0, "max": 200, "help": "How many top-ranked files always show names."}, {"key": "label_zoom", "label": "Label zoom", "type": "number", "section": "viewer", "min": 0.5, "max": 4.0, "step": 0.1, "help": "Zoom level from which all labels appear."}, {"key": "charge", "label": "Repulsion", "type": "int", "section": "viewer", "min": -1000, "max": 0, "help": "Force-graph node repulsion. Reheats physics live."}, {"key": "link_distance", "label": "Link distance", "type": "int", "section": "viewer", "min": 20, "max": 400, "help": "Target edge length. Reheats physics live."}, {"key": "link_strength", "label": "Link strength", "type": "number", "section": "viewer", "min": 0.0, "max": 1.0, "step": 0.05, "help": "Edge stiffness. Reheats physics live."}, {"key": "hulls_enabled", "label": "Group halos", "type": "bool", "section": "viewer", "help": "Community halo overlays around file groups."}, {"key": "particles", "label": "Flow particles", "type": "int", "section": "viewer", "min": 0, "max": 12, "help": "Particles on highlighted edges."}, {"key": "bundle_beta", "label": "Bundle strength", "type": "number", "section": "viewer", "min": 0.0, "max": 1.0, "step": 0.05, "help": "Edge bundling pull toward the hierarchy (bundles page)."}, {"key": "html_style", "label": "HTML style", "type": "select", "section": "viewer", "options": ["dark", "light"], "help": "Default style for freshly generated pages."}, {"key": "name", "label": "Project name", "type": "text", "section": "branding", "help": "Page titles and hero. Needs rebuild."}, {"key": "author", "label": "Author", "type": "text", "section": "branding", "help": "Credited in the hero and footer. Needs rebuild."}, {"key": "description", "label": "Description", "type": "text", "section": "branding", "help": "One-line project summary in the hero. Needs rebuild."}, {"key": "github_url", "label": "GitHub URL", "type": "text", "section": "branding", "help": "Absolute http(s) link. Footer icon. Needs rebuild."}, {"key": "pages_url", "label": "Pages URL", "type": "text", "section": "branding", "help": "Absolute http(s) link to the published site. Footer icon. Needs rebuild."}, {"key": "home_url", "label": "Home URL", "type": "text", "section": "branding", "help": "Where the maps home icon points. Footer icon. Needs rebuild."}, {"key": "logo_url", "label": "Logo URL", "type": "text", "section": "branding", "help": "Absolute http(s) brand image shown in the hero. Needs rebuild."}, {"key": "accent", "label": "Accent color", "type": "color", "section": "branding", "help": "Primary highlight color (#rrggbb). Applies instantly."}, {"key": "accent2", "label": "Accent 2", "type": "color", "section": "branding", "help": "Secondary highlight color (#rrggbb). Applies instantly."}, {"key": "sourceview_max_files", "label": "View sources (files)", "type": "int", "section": "maps", "min": 0, "max": 100000, "help": "Files embedding source for the View button. Needs rebuild."}, {"key": "sourceview_max_total_chars", "label": "View sources (chars)", "type": "int", "section": "maps", "min": 0, "max": 1000000000, "help": "Total char budget across embedded sources. Needs rebuild."}, {"key": "readme_heading", "label": "README heading", "type": "text", "section": "messages", "help": "README injection heading. Empty = built-in. Needs rebuild."}, {"key": "readme_intro", "label": "README intro", "type": "textarea", "section": "messages", "help": "Opening paragraph of the README section. Needs rebuild."}, {"key": "readme_agents_line", "label": "README agents line", "type": "text", "section": "messages", "help": "Closing 'AI agents' guidance line. Needs rebuild."}, {"key": "readme_developers_line", "label": "README developers line", "type": "text", "section": "messages", "help": "Closing 'Developers' guidance line. Needs rebuild."}, {"key": "readme_regen_command", "label": "Regen command", "type": "text", "section": "messages", "help": "Rebuild command shown in injections. Needs rebuild."}, {"key": "agent_heading", "label": "Agent heading", "type": "text", "section": "messages", "help": "Agent files injection heading. Needs rebuild."}, {"key": "agent_intro", "label": "Agent intro", "type": "textarea", "section": "messages", "help": "Opening paragraph of agent injections. Needs rebuild."}, {"key": "agent_extra", "label": "Agent extra", "type": "textarea", "section": "messages", "help": "Extra project instructions appended to agent files. Needs rebuild."}, {"key": "folder_notice", "label": "Folder notice", "type": "textarea", "section": "messages", "help": "Notice paragraph in generated folder READMEs. Needs rebuild."}];
+function defaults(){var d={};try{d=window.__RM_VIEWER__||{};}catch(e){}return d;}
+function stored(){try{var raw=localStorage.getItem(LS_KEY);if(raw)return JSON.parse(raw);}catch(e){}return {};}
+function save(patch){try{var cur=stored();for(var k in patch)cur[k]=patch[k];localStorage.setItem(LS_KEY,JSON.stringify(cur));}catch(e){}}
+function clear(){try{localStorage.removeItem(LS_KEY);}catch(e){}}
+function current(){var d=defaults(),s=stored(),out={};for(var i=0;i<SCHEMA.length;i++){var k=SCHEMA[i].key;out[k]=(k in s)?s[k]:d[k];}return out;}
+function setTheme(t){try{document.documentElement.setAttribute("data-theme",t);localStorage.setItem("readmenator-theme",t);}catch(e){try{document.documentElement.setAttribute("data-theme",t);}catch(_){}}}
+function setAccent(which,val){
+  if(!/^#[0-9a-fA-F]{3}([0-9a-fA-F]{3}([0-9a-fA-F]{2})?)?$/.test(String(val||"")))return false;
+  try{document.documentElement.style.setProperty(which,val);}catch(e){return false;}
+  return true;
+}
+function num(v,f){var n=parseFloat(v);return isFinite(n)?n:f;}
+function applyLive(patch){
+  patch=patch||{};var live=[];
+  if("theme" in patch||"html_style" in patch){setTheme(patch.theme||patch.html_style||"dark");live.push("theme");}
+  if("accent" in patch&&setAccent("--accent",patch.accent))live.push("accent");
+  if("accent2" in patch&&setAccent("--accent2",patch.accent2))live.push("accent2");
+  try{
+    if(typeof window.ReadmenatorViewerApply==="function"){
+      var r=window.ReadmenatorViewerApply(patch);
+      if(r===true){if(live.indexOf("view")<0)live.push("view");}
+      else if(r&&r.length)for(var i=0;i<r.length;i++)if(live.indexOf(r[i])<0)live.push(r[i]);
+    }
+  }catch(e){if(window.console)console.warn("viewer apply failed",e);}
+  return live;
+}
+function fieldRow(spec,val){
+  var row=document.createElement("div");row.className="rm-cfg-row";
+  var lab=document.createElement("label");lab.textContent=spec.label;lab.setAttribute("for","rm-cfg-"+spec.key);row.appendChild(lab);
+  var input;
+  if(spec.type==="bool"){input=document.createElement("input");input.type="checkbox";input.checked=!!val;}
+  else if(spec.type==="select"){input=document.createElement("select");(spec.options||[]).forEach(function(o){var op=document.createElement("option");op.value=o;op.textContent=o;if(String(o)===String(val))op.selected=true;input.appendChild(op);});}
+  else if(spec.type==="color"){input=document.createElement("input");input.type="color";try{input.value=/^#[0-9a-fA-F]{6}$/.test(String(val||""))?val:"#22d3ee";}catch(e){input.value="#22d3ee";}}
+  else if(spec.type==="text"){input=document.createElement("input");input.type="text";input.value=(val==null?"":String(val));if(spec.key.indexOf("_url")>=0)input.placeholder="https:"+"//your-site.example/…";}
+  else if(spec.type==="textarea"){input=document.createElement("textarea");input.rows=3;input.value=(val==null?"":String(val));}
+  else{input=document.createElement("input");input.type="number";input.value=val;if(spec.min!=null)input.min=spec.min;if(spec.max!=null)input.max=spec.max;if(spec.step)input.step=spec.step;}
+  input.id="rm-cfg-"+spec.key;input.dataset.key=spec.key;row.appendChild(input);
+  if(spec.help){var h=document.createElement("p");h.className="rm-cfg-help";h.textContent=spec.help;row.appendChild(h);}
+  return row;
+}
+function renderForm(){
+  var form=document.getElementById("rm-cfg-form");
+  if(!form)return {};
+  while(form.firstChild)form.removeChild(form.firstChild);
+  var cur=current(),lastSec="";
+  SCHEMA.forEach(function(spec){
+    var sec=spec.section||"viewer";
+    if(sec!==lastSec){lastSec=sec;var hd=document.createElement("h3");hd.className="rm-cfg-sec";hd.textContent=sec.charAt(0).toUpperCase()+sec.slice(1);form.appendChild(hd);}
+    form.appendChild(fieldRow(spec,cur[spec.key]));
+  });
+  window.__rmCfgBase__=cur;
+  return cur;
+}
+function openModal(){
+  var scrim=document.getElementById("rm-cfg-scrim"),modal=document.getElementById("rm-cfg-modal");
+  if(!scrim||!modal)return;
+  renderForm();
+  scrim.classList.add("open");modal.classList.add("open");modal.setAttribute("aria-hidden","false");
+  var first=document.getElementById("rm-cfg-form").querySelector("select,input,textarea");if(first)first.focus();
+}
+function closeModal(){var scrim=document.getElementById("rm-cfg-scrim"),modal=document.getElementById("rm-cfg-modal");if(scrim)scrim.classList.remove("open");if(modal){modal.classList.remove("open");modal.setAttribute("aria-hidden","true");}}
+function readForm(){
+  var patch={},form=document.getElementById("rm-cfg-form");
+  var els=form.querySelectorAll("[data-key]");
+  for(var i=0;i<els.length;i++){var el=els[i],k=el.dataset.key,spec=null;
+    for(var j=0;j<SCHEMA.length;j++)if(SCHEMA[j].key===k)spec=SCHEMA[j];
+    if(!spec)continue;
+    if(spec.type==="bool")patch[k]=!!el.checked;
+    else if(spec.type==="int")patch[k]=Math.round(num(el.value,0));
+    else if(spec.type==="number")patch[k]=num(el.value,0);
+    else patch[k]=el.value;
+  }
+  return patch;
+}
+function toToml(patch){
+  var sections={},order=[];
+  SCHEMA.forEach(function(spec){
+    if(!(spec.key in patch))return;
+    var sec=spec.section||"viewer";
+    if(!(sec in sections)){sections[sec]=[];order.push(sec);}
+    var v=patch[spec.key],lit;
+    if(typeof v==="boolean")lit=v?"true":"false";
+    else if(typeof v==="number")lit=String(v);
+    else lit='"'+String(v).replace(/\\/g,"\\\\").replace(/"/g,'\\"').replace(/\n/g,"\\n").replace(/\r/g,"\\r").replace(/\t/g,"\\t")+'"';
+    sections[sec].push(spec.key+" = "+lit);
+  });
+  var lines=[];
+  order.forEach(function(sec){lines.push("["+sec+"]");lines.push(sections[sec].join("\n"));lines.push("");});
+  return lines.join("\n").replace(/\n$/,"");
+}
+function status(msg){var s=document.getElementById("rm-cfg-status");if(s)s.textContent=msg;}
+function boot(){
+  document.querySelectorAll("[data-rm-config]").forEach(function(btn){
+    if(btn.__rmBound)return;btn.__rmBound=true;
+    btn.addEventListener("click",openModal);
+  });
+  var scrim=document.getElementById("rm-cfg-scrim");
+  if(scrim)scrim.addEventListener("click",closeModal);
+  var close=document.getElementById("rm-cfg-close");
+  if(close)close.addEventListener("click",closeModal);
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")closeModal();});
+  var apply=document.getElementById("rm-cfg-apply");
+  if(apply)apply.addEventListener("click",function(){
+    var patch=readForm(),base=window.__rmCfgBase__||{},dirty={};
+    for(var k in patch)if(patch[k]!==base[k])dirty[k]=patch[k];
+    save(patch);
+    var live=applyLive(dirty);
+    var pending=Object.keys(dirty).filter(function(k){return live.indexOf(k)<0;});
+    var msg="";
+    if(live.length)msg+="Live: "+live.join(", ")+". ";
+    if(pending.length)msg+="Needs rebuild: "+pending.join(", ")+".";
+    status(msg||"No changes.");
+    window.__rmCfgBase__=patch;
+  });
+  var reset=document.getElementById("rm-cfg-reset");
+  if(reset)reset.addEventListener("click",function(){
+    if(!window.confirm("Clear local Config overrides and restore last-rebuild defaults?"))return;
+    clear();
+    renderForm();
+    applyLive(current());
+    status("Local overrides cleared. Last-rebuild defaults restored.");
+  });
+  var copy=document.getElementById("rm-cfg-copy");
+  if(copy)copy.addEventListener("click",function(){
+    var toml=toToml(readForm());
+    function done(){status("Copied TOML sections. Paste them into readmenator.toml and rebuild to persist.");}
+    try{
+      if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(toml).then(done,function(){status(toml);});
+      else status(toml);
+    }catch(e){status(toml);}
+  });
+  var init=stored();
+  if(init&&Object.keys(init).length)applyLive(init);
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
+})();
+</script>
+</body>
+</html>

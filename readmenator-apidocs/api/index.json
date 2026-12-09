@@ -1,0 +1,247 @@
+{
+ "schema_version": 1,
+ "format": "jsonl",
+ "meta": {
+  "modules": 17,
+  "entities": 164,
+  "languages": {
+   "py": 17
+  },
+  "kinds": {
+   "attribute": 58,
+   "class": 12,
+   "constant": 24,
+   "constructor": 1,
+   "exception": 1,
+   "function": 37,
+   "method": 14,
+   "module": 17
+  },
+  "truncated": false,
+  "skipped_files": 10,
+  "privacy_mode": false
+ },
+ "coverage": {
+  "overall": {
+   "documented": 0,
+   "total": 82,
+   "percent": 0.0
+  },
+  "by_kind": {
+   "class": {
+    "documented": 0,
+    "total": 12,
+    "percent": 0.0
+   },
+   "constructor": {
+    "documented": 0,
+    "total": 1,
+    "percent": 0.0
+   },
+   "exception": {
+    "documented": 0,
+    "total": 1,
+    "percent": 0.0
+   },
+   "function": {
+    "documented": 0,
+    "total": 37,
+    "percent": 0.0
+   },
+   "method": {
+    "documented": 0,
+    "total": 14,
+    "percent": 0.0
+   },
+   "module": {
+    "documented": 0,
+    "total": 17,
+    "percent": 0.0
+   }
+  },
+  "by_module": {
+   "examples/code_mode.py": {
+    "documented": 0,
+    "total": 1,
+    "percent": 0.0
+   },
+   "examples/suma.py": {
+    "documented": 0,
+    "total": 3,
+    "percent": 0.0
+   },
+   "src/testme/__init__.py": {
+    "documented": 0,
+    "total": 1,
+    "percent": 0.0
+   },
+   "src/testme/__main__.py": {
+    "documented": 0,
+    "total": 1,
+    "percent": 0.0
+   },
+   "src/testme/api.py": {
+    "documented": 0,
+    "total": 27,
+    "percent": 0.0
+   },
+   "src/testme/audit/__init__.py": {
+    "documented": 0,
+    "total": 5,
+    "percent": 0.0
+   },
+   "src/testme/cli.py": {
+    "documented": 0,
+    "total": 3,
+    "percent": 0.0
+   },
+   "src/testme/determinism.py": {
+    "documented": 0,
+    "total": 10,
+    "percent": 0.0
+   },
+   "src/testme/emit/__init__.py": {
+    "documented": 0,
+    "total": 4,
+    "percent": 0.0
+   },
+   "src/testme/grounding/__init__.py": {
+    "documented": 0,
+    "total": 6,
+    "percent": 0.0
+   },
+   "src/testme/law.py": {
+    "documented": 0,
+    "total": 4,
+    "percent": 0.0
+   },
+   "src/testme/mcp/__init__.py": {
+    "documented": 0,
+    "total": 1,
+    "percent": 0.0
+   },
+   "src/testme/mcp/__main__.py": {
+    "documented": 0,
+    "total": 1,
+    "percent": 0.0
+   },
+   "src/testme/mcp/server.py": {
+    "documented": 0,
+    "total": 3,
+    "percent": 0.0
+   },
+   "src/testme/plugin.py": {
+    "documented": 0,
+    "total": 5,
+    "percent": 0.0
+   },
+   "src/testme/sandbox.py": {
+    "documented": 0,
+    "total": 5,
+    "percent": 0.0
+   },
+   "src/testme/tir/__init__.py": {
+    "documented": 0,
+    "total": 2,
+    "percent": 0.0
+   }
+  }
+ },
+ "modules": [
+  {
+   "uid": "examples/code_mode.py",
+   "path": "modules/examples.code_mode.py.jsonl",
+   "entities": 1
+  },
+  {
+   "uid": "examples/suma.py",
+   "path": "modules/examples.suma.py.jsonl",
+   "entities": 3
+  },
+  {
+   "uid": "src/testme/__init__.py",
+   "path": "modules/src.testme.__init__.py.jsonl",
+   "entities": 1
+  },
+  {
+   "uid": "src/testme/__main__.py",
+   "path": "modules/src.testme.__main__.py.jsonl",
+   "entities": 1
+  },
+  {
+   "uid": "src/testme/api.py",
+   "path": "modules/src.testme.api.py.jsonl",
+   "entities": 59
+  },
+  {
+   "uid": "src/testme/audit/__init__.py",
+   "path": "modules/src.testme.audit.__init__.py.jsonl",
+   "entities": 11
+  },
+  {
+   "uid": "src/testme/cli.py",
+   "path": "modules/src.testme.cli.py.jsonl",
+   "entities": 8
+  },
+  {
+   "uid": "src/testme/determinism.py",
+   "path": "modules/src.testme.determinism.py.jsonl",
+   "entities": 11
+  },
+  {
+   "uid": "src/testme/emit/__init__.py",
+   "path": "modules/src.testme.emit.__init__.py.jsonl",
+   "entities": 7
+  },
+  {
+   "uid": "src/testme/grounding/__init__.py",
+   "path": "modules/src.testme.grounding.__init__.py.jsonl",
+   "entities": 15
+  },
+  {
+   "uid": "src/testme/law.py",
+   "path": "modules/src.testme.law.py.jsonl",
+   "entities": 11
+  },
+  {
+   "uid": "src/testme/mcp/__init__.py",
+   "path": "modules/src.testme.mcp.__init__.py.jsonl",
+   "entities": 1
+  },
+  {
+   "uid": "src/testme/mcp/__main__.py",
+   "path": "modules/src.testme.mcp.__main__.py.jsonl",
+   "entities": 1
+  },
+  {
+   "uid": "src/testme/mcp/server.py",
+   "path": "modules/src.testme.mcp.server.py.jsonl",
+   "entities": 3
+  },
+  {
+   "uid": "src/testme/plugin.py",
+   "path": "modules/src.testme.plugin.py.jsonl",
+   "entities": 6
+  },
+  {
+   "uid": "src/testme/sandbox.py",
+   "path": "modules/src.testme.sandbox.py.jsonl",
+   "entities": 18
+  },
+  {
+   "uid": "src/testme/tir/__init__.py",
+   "path": "modules/src.testme.tir.__init__.py.jsonl",
+   "entities": 7
+  }
+ ],
+ "warnings": {
+  "path": "warnings.jsonl",
+  "total": 82
+ },
+ "usage": [
+  "grep -h '\"name\":\"<Name>\"' readmenator-apidocs/api/modules/*.jsonl",
+  "grep -h '\"qualname\":\"<Owner.method>\"' readmenator-apidocs/api/modules/*.jsonl",
+  "cat readmenator-apidocs/api/modules/<module-slug>.jsonl",
+  "grep -h '\"code\":\"DOC001\"' readmenator-apidocs/api/warnings.jsonl"
+ ]
+}

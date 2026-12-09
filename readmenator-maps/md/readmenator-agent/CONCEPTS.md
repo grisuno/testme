@@ -1,0 +1,120 @@
+# Concepts
+
+Nouns map atomically to file sets (EXTRACTED); verbs aggregate structural edges (INFERRED).
+
+- `testme` | files=15 | mentions=16 | `src/testme/__init__.py`, `src/testme/__main__.py`, `src/testme/api.py`, `src/testme/audit/__init__.py`, `src/testme/cli.py`, `src/testme/determinism.py`, `src/testme/emit/__init__.py`, `src/testme/grounding/__init__.py`, `src/testme/law.py`, `src/testme/mcp/__init__.py`
+- `json` | files=7 | mentions=15 | `src/testme/api.py`, `src/testme/audit/__init__.py`, `src/testme/determinism.py`, `src/testme/emit/__init__.py`, `src/testme/grounding/__init__.py`, `src/testme/sandbox.py`, `tests/test_determinism.py`
+- `lean` | files=6 | mentions=9 | `src/testme/api.py`, `src/testme/audit/__init__.py`, `tests/test_audit.py`, `tests/test_cli.py`, `tests/test_grounding.py`, `tests/test_lean_build.py`
+- `cache` | files=6 | mentions=7 | `src/testme/api.py`, `src/testme/cli.py`, `src/testme/determinism.py`, `tests/test_api.py`, `tests/test_cli.py`, `tests/test_determinism.py`
+- `run` | files=5 | mentions=8 | `src/testme/cli.py`, `src/testme/mcp/server.py`, `src/testme/sandbox.py`, `tests/test_mcp.py`, `tests/test_sandbox.py`
+- `verify` | files=5 | mentions=8 | `src/testme/api.py`, `src/testme/cli.py`, `tests/test_api.py`, `tests/test_cli.py`, `tests/test_plugin.py`
+- `ground` | files=5 | mentions=7 | `src/testme/api.py`, `src/testme/cli.py`, `src/testme/grounding/__init__.py`, `tests/test_cli.py`, `tests/test_grounding.py`
+- `translate` | files=5 | mentions=7 | `src/testme/api.py`, `src/testme/cli.py`, `src/testme/tir/__init__.py`, `tests/test_api.py`, `tests/test_cli.py`
+- `mcp` | files=5 | mentions=6 | `src/testme/cli.py`, `src/testme/mcp/__init__.py`, `src/testme/mcp/__main__.py`, `src/testme/mcp/server.py`, `tests/test_mcp.py`
+- `audit` | files=4 | mentions=7 | `src/testme/audit/__init__.py`, `src/testme/cli.py`, `tests/test_audit.py`, `tests/test_cli.py`
+- `law` | files=4 | mentions=7 | `src/testme/api.py`, `src/testme/law.py`, `src/testme/tir/__init__.py`, `tests/test_plugin.py`
+- `axioms` | files=4 | mentions=4 | `src/testme/api.py`, `src/testme/audit/__init__.py`, `tests/test_api.py`, `tests/test_audit.py`
+- `help` | files=4 | mentions=4 | `src/testme/api.py`, `src/testme/cli.py`, `tests/test_api.py`, `tests/test_cli.py`
+- `api` | files=3 | mentions=5 | `src/testme/api.py`, `src/testme/law.py`, `tests/test_api.py`
+- `canonical` | files=3 | mentions=5 | `src/testme/determinism.py`, `tests/test_determinism.py`, `tests/test_sandbox.py`
+- `grounding` | files=3 | mentions=5 | `src/testme/api.py`, `src/testme/grounding/__init__.py`, `tests/test_grounding.py`
+- `report` | files=3 | mentions=5 | `src/testme/api.py`, `src/testme/audit/__init__.py`, `src/testme/grounding/__init__.py`
+- `sandbox` | files=3 | mentions=5 | `src/testme/sandbox.py`, `tests/test_mcp.py`, `tests/test_sandbox.py`
+- `build` | files=3 | mentions=4 | `src/testme/cli.py`, `src/testme/mcp/server.py`, `tests/test_lean_build.py`
+- `check` | files=3 | mentions=4 | `src/testme/api.py`, `src/testme/tir/__init__.py`, `tests/test_api.py`
+- `code` | files=3 | mentions=4 | `examples/code_mode.py`, `src/testme/sandbox.py`, `tests/test_mcp.py`
+- `key` | files=3 | mentions=4 | `src/testme/api.py`, `src/testme/determinism.py`, `tests/test_determinism.py`
+- `mode` | files=3 | mentions=4 | `examples/code_mode.py`, `tests/test_mcp.py`, `tests/test_plugin.py`
+- `result` | files=3 | mentions=4 | `src/testme/api.py`, `src/testme/emit/__init__.py`, `src/testme/sandbox.py`
+- `source` | files=3 | mentions=4 | `src/testme/audit/__init__.py`, `src/testme/tir/__init__.py`, `tests/test_audit.py`
+- `axiom` | files=3 | mentions=3 | `src/testme/api.py`, `src/testme/audit/__init__.py`, `tests/test_audit.py`
+- `builtin` | files=3 | mentions=3 | `src/testme/grounding/__init__.py`, `tests/test_api.py`, `tests/test_grounding.py`
+- `error` | files=3 | mentions=3 | `src/testme/api.py`, `tests/test_api.py`, `tests/test_sandbox.py`
+- `stats` | files=3 | mentions=3 | `src/testme/api.py`, `tests/test_api.py`, `tests/test_cli.py`
+- `unknown` | files=3 | mentions=3 | `tests/test_api.py`, `tests/test_cli.py`, `tests/test_grounding.py`
+- `cli` | files=2 | mentions=4 | `src/testme/cli.py`, `tests/test_cli.py`
+- `determinism` | files=2 | mentions=4 | `src/testme/determinism.py`, `tests/test_determinism.py`
+- `emit` | files=2 | mentions=4 | `src/testme/api.py`, `src/testme/emit/__init__.py`
+- `plugin` | files=2 | mentions=4 | `src/testme/plugin.py`, `tests/test_plugin.py`
+- `function` | files=2 | mentions=3 | `src/testme/tir/__init__.py`, `tests/test_api.py`
+- `sha256` | files=2 | mentions=3 | `src/testme/determinism.py`, `tests/test_determinism.py`
+- `without` | files=2 | mentions=3 | `tests/test_grounding.py`, `tests/test_plugin.py`
+- `diagnostic` | files=2 | mentions=2 | `src/testme/api.py`, `src/testme/tir/__init__.py`
+- `differential` | files=2 | mentions=2 | `src/testme/grounding/__init__.py`, `tests/test_grounding.py`
+- `examples` | files=2 | mentions=2 | `examples/code_mode.py`, `examples/suma.py`
+- `file` | files=2 | mentions=2 | `src/testme/determinism.py`, `tests/test_determinism.py`
+- `foreign` | files=2 | mentions=2 | `tests/test_api.py`, `tests/test_sandbox.py`
+- `import` | files=2 | mentions=2 | `tests/test_api.py`, `tests/test_sandbox.py`
+- `location` | files=2 | mentions=2 | `src/testme/api.py`, `src/testme/tir/__init__.py`
+- `path` | files=2 | mentions=2 | `src/testme/determinism.py`, `tests/test_api.py`
+- `proof` | files=2 | mentions=2 | `tests/test_api.py`, `tests/test_determinism.py`
+- `receipt` | files=2 | mentions=2 | `tests/test_api.py`, `tests/test_cli.py`
+- `reports` | files=2 | mentions=2 | `tests/test_api.py`, `tests/test_mcp.py`
+- `structured` | files=2 | mentions=2 | `tests/test_api.py`, `tests/test_sandbox.py`
+- `syntax` | files=2 | mentions=2 | `tests/test_api.py`, `tests/test_sandbox.py`
+
+## Verb Edges
+
+- `testme` --depends_on--> `json` (strength 1.00)
+- `run` --depends_on--> `testme` (strength 0.88)
+- `testme` --depends_on--> `cache` (strength 0.88)
+- `testme` --depends_on--> `result` (strength 0.88)
+- `mcp` --depends_on--> `testme` (strength 0.75)
+- `testme` --depends_on--> `api` (strength 0.75)
+- `testme` --depends_on--> `ground` (strength 0.75)
+- `testme` --depends_on--> `help` (strength 0.75)
+- `testme` --depends_on--> `key` (strength 0.75)
+- `testme` --depends_on--> `law` (strength 0.75)
+- `testme` --depends_on--> `translate` (strength 0.75)
+- `testme` --depends_on--> `verify` (strength 0.75)
+- `mcp` --depends_on--> `run` (strength 0.62)
+- `run` --depends_on--> `json` (strength 0.62)
+- `testme` --depends_on--> `axiom` (strength 0.62)
+- `testme` --depends_on--> `axioms` (strength 0.62)
+- `testme` --depends_on--> `check` (strength 0.62)
+- `testme` --depends_on--> `diagnostic` (strength 0.62)
+- `testme` --depends_on--> `emit` (strength 0.62)
+- `testme` --depends_on--> `error` (strength 0.62)
+- `testme` --depends_on--> `grounding` (strength 0.62)
+- `testme` --depends_on--> `lean` (strength 0.62)
+- `testme` --depends_on--> `location` (strength 0.62)
+- `testme` --depends_on--> `report` (strength 0.62)
+- `testme` --depends_on--> `run` (strength 0.62)
+- `testme` --depends_on--> `stats` (strength 0.62)
+- `audit` --depends_on--> `testme` (strength 0.50)
+- `build` --depends_on--> `testme` (strength 0.50)
+- `ground` --depends_on--> `testme` (strength 0.50)
+- `json` --depends_on--> `api` (strength 0.50)
+- `json` --depends_on--> `axiom` (strength 0.50)
+- `json` --depends_on--> `axioms` (strength 0.50)
+- `json` --depends_on--> `cache` (strength 0.50)
+- `json` --depends_on--> `check` (strength 0.50)
+- `json` --depends_on--> `diagnostic` (strength 0.50)
+- `json` --depends_on--> `emit` (strength 0.50)
+- `json` --depends_on--> `error` (strength 0.50)
+- `json` --depends_on--> `ground` (strength 0.50)
+- `json` --depends_on--> `grounding` (strength 0.50)
+- `json` --depends_on--> `help` (strength 0.50)
+- `json` --depends_on--> `key` (strength 0.50)
+- `json` --depends_on--> `law` (strength 0.50)
+- `json` --depends_on--> `lean` (strength 0.50)
+- `json` --depends_on--> `location` (strength 0.50)
+- `json` --depends_on--> `report` (strength 0.50)
+- `json` --depends_on--> `result` (strength 0.50)
+- `json` --depends_on--> `stats` (strength 0.50)
+- `json` --depends_on--> `testme` (strength 0.50)
+- `json` --depends_on--> `translate` (strength 0.50)
+- `json` --depends_on--> `verify` (strength 0.50)
+
+## Dialectic
+
+- Thesis: `api` centralizes 3 files; Antithesis: `axioms` pulls 4 files with 2 shared (Jaccard 0.40); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
+- Thesis: `api` centralizes 3 files; Antithesis: `check` pulls 3 files with 2 shared (Jaccard 0.50); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
+- Thesis: `api` centralizes 3 files; Antithesis: `error` pulls 3 files with 2 shared (Jaccard 0.50); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
+- Thesis: `api` centralizes 3 files; Antithesis: `help` pulls 4 files with 2 shared (Jaccard 0.40); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
+- Thesis: `api` centralizes 3 files; Antithesis: `law` pulls 4 files with 2 shared (Jaccard 0.40); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
+- Thesis: `api` centralizes 3 files; Antithesis: `stats` pulls 3 files with 2 shared (Jaccard 0.50); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
+- Thesis: `api` centralizes 3 files; Antithesis: `translate` pulls 5 files with 2 shared (Jaccard 0.33); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
+- Thesis: `api` centralizes 3 files; Antithesis: `verify` pulls 5 files with 2 shared (Jaccard 0.33); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
+- Thesis: `audit` centralizes 4 files; Antithesis: `axiom` pulls 3 files with 2 shared (Jaccard 0.40); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
+- Thesis: `audit` centralizes 4 files; Antithesis: `axioms` pulls 4 files with 2 shared (Jaccard 0.33); Synthesis: should they merge, split by layer, or keep `bridges` explicit?

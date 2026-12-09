@@ -1,0 +1,58 @@
+# testme
+
+> Static analysis knowledge base for testme: 4 communities, 27 files, 108 imports, 1 languages, 153 symbols.
+
+Generated offline by readmenator (zero LLM tokens). Start with the wiki index for the big picture, then the agent INDEX for file lookup.
+
+## Wiki
+
+- [readmenator-wiki/index.md](md/readmenator-wiki/index.md): The codebase centres on api.py, server.py, cli.py. Architecturally it is 3 layers, dominant testing (24 files) across 5 import-based communities. Recorded risk...
+- [readmenator-wiki/REPORT.md](md/readmenator-wiki/REPORT.md): Project: testme | 2026-12-09 | offline, deterministic
+- [readmenator-wiki/community_0_src_testme_grounding.md](md/readmenator-wiki/community_0_src_testme_grounding.md): Community 0 | 6 files | cohesion 0.83
+- [readmenator-wiki/community_1_src_testme_cli.md](md/readmenator-wiki/community_1_src_testme_cli.md): Community 1 | 5 files | cohesion 0.57
+- [readmenator-wiki/community_2_src_testme_mcp.md](md/readmenator-wiki/community_2_src_testme_mcp.md): Community 2 | 4 files | cohesion 0.60
+- [readmenator-wiki/community_3_src_testme_law.md](md/readmenator-wiki/community_3_src_testme_law.md): Community 3 | 3 files | cohesion 1.00
+- [readmenator-wiki/community_4_orphans.md](md/readmenator-wiki/community_4_orphans.md): Community 4 | 9 files | cohesion 0.00
+- [readmenator-wiki/concepts.md](md/readmenator-wiki/concepts.md): Second-brain semantic layer: nouns map atomically to file sets (EXTRACTED); verbs aggregate structural edges (INFERRED).
+- [readmenator-wiki/queries.md](md/readmenator-wiki/queries.md): Log each answered question here so the wiki compounds. Format: question, answer, cited files.
+
+## GraphRAG
+
+- [readmenator-graphrag/REPORTS.md](md/readmenator-graphrag/REPORTS.md): Entities: 258 | Relationships: 678 | Communities: 5 | Themes: 3 | Text units: 153
+
+## Agent Docs
+
+- [readmenator-agent/INDEX.md](md/readmenator-agent/INDEX.md)
+- [readmenator-agent/GOTCHAS.md](md/readmenator-agent/GOTCHAS.md): These files have the most connections. Changes here have high blast radius.
+- [readmenator-agent/API.md](md/readmenator-agent/API.md): suma (function) examples/suma.py:4 def suma(xs)
+- [readmenator-agent/ARCHITECTURE.md](md/readmenator-agent/ARCHITECTURE.md): examples/codemode.py -> src/testme/api.py
+- [readmenator-agent/CONCEPTS.md](md/readmenator-agent/CONCEPTS.md): Nouns map atomically to file sets (EXTRACTED); verbs aggregate structural edges (INFERRED).
+- [readmenator-agent/KB_examples.md](md/readmenator-agent/KB_examples.md): Depends on: src/testme/api.py
+- [readmenator-agent/KB_mcp.md](md/readmenator-agent/KB_mcp.md): Depends on: src/testme/mcp/server.py
+- [readmenator-agent/KB_misc.md](md/readmenator-agent/KB_misc.md): AxiomReport (class, line 25) class AxiomReport
+- [readmenator-agent/KB_testme.md](md/readmenator-agent/KB_testme.md): Depends on: src/testme/law.py
+- [readmenator-agent/KB_tests.md](md/readmenator-agent/KB_tests.md): testtranslatepurefunction (function, line 5) def testtranslatepurefunction()
+- [readmenator-agent/MEMORY.md](md/readmenator-agent/MEMORY.md): Generated from 27 files at commit 446e019acdd1. Read this first, then readmenator-wiki/index.md, then readmenator . ask "<question>" for anything specific.
+- [readmenator-agent/SECURITY.md](md/readmenator-agent/SECURITY.md)
+- [readmenator-agent/SYMBOLS.md](md/readmenator-agent/SYMBOLS.md)
+- [readmenator-agent/recipes/add-function.md](md/readmenator-agent/recipes/add-function.md): Find the target file by purpose: grep -in '<topic>' readmenator-agent/INDEX.md
+- [readmenator-agent/recipes/change-impact.md](md/readmenator-agent/recipes/change-impact.md): Riskiest file: src/testme/api.py (13 dependents)
+- [readmenator-agent/recipes/fix-cycle.md](md/readmenator-agent/recipes/fix-cycle.md): Read cycles: grep -A5 'Dependency Cycles' readmenator-agent/GOTCHAS.md
+- [readmenator-agent/recipes/fix-security.md](md/readmenator-agent/recipes/fix-security.md): Read findings: grep -n '<file>' readmenator-agent/SECURITY.md
+- [readmenator-agent/recipes/reduce-complexity.md](md/readmenator-agent/recipes/reduce-complexity.md): Target hotspot: src/testme/api.py
+
+## Project Docs
+
+- [KNOWLEDGE_BASE.md](md/KNOWLEDGE_BASE.md): Start here: Statistics Dashboard for scope, God Nodes for blast radius, Architecture Reference for per-file API. Agents: prefer readmenator-agent/INDEX.md +...
+- [README.md](md/README.md): Formal verification for pure Python functions with pytest and Lean 4: write requires/ensures laws, run pytest --testme, and Lean's kernel checks the universal...
+- [SECURITY.md](md/SECURITY.md): Use this section to tell people about which versions of your project are
+- [readmenator-diagrams/overview.md](md/readmenator-diagrams/overview.md): Static architecture map of 27 files (py) in 4 components: src/testme/grounding, src/testme: cli, src/testme/mcp, src/testme: law. Structure is extracted...
+- [readmenator-diagrams/src_testme_grounding.md](md/readmenator-diagrams/src_testme_grounding.md): src/testme/grounding groups 6 files (py) around TestmeError, init, tojson, Location, tojson.
+
+## Optional
+
+- [Runtime Architecture](architecture.html): Components, services, storage, and boundaries across layers. (interactive HTML)
+- [Data Flow](dataflow.html): Movement of data from sources through transforms to stores. (interactive HTML)
+- [Change Lifecycle](lifecycle.html): States, transitions, waits, and retry paths of change. (interactive HTML)
+- [Request Sequence](sequence.html): Ordered interaction between top participants over time. (interactive HTML)
+- [Delivery Workflow](workflow.html): Delivery path across lanes from entry to terminal outcomes. (interactive HTML)
