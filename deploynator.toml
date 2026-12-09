@@ -1,0 +1,3 @@
+[project]
+name = "testme"
+version_file = "pyproject.toml"

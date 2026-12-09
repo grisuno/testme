@@ -9,3 +9,11 @@ Formal verification for pure Python functions with pytest and Lean 4: write `req
 The full specification lives in [PLAN.md](PLAN.md).
 
 A project courtesy of **LazyOwn Redteam**.
+
+<!-- deploynator-footer -->
+
+---
+
+Deployed with [deploynator](https://github.com/grisuno/deploynator)
+
+<!-- /deploynator-footer -->
