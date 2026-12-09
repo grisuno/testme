@@ -1,15 +1,14 @@
 # CLAUDE.md — Project Working Contract
 
-> **Mission:** <_one-sentence statement of what this project is and why it exists. fill in per project._>
+> **Mission:** testme formally verifies pure Python functions: `requires`/`ensures` laws written as pytest tests become Lean 4 theorems checked by the kernel, with every execution path (pytest, CLI, MCP code mode, cron) flowing through one deterministic SDK.
 
 This file is the working contract for any agent — human or AI — that touches this
 repository. **These rules override default behavior.** If a rule conflicts with a
 convention read elsewhere, this file wins unless it explicitly defers.
 
-This is a **template**. Replace every angle-bracket placeholder (`<_..._>`) with
-the project's real values before the first commit. Delete any section that does
-not apply, but do not weaken the doctrine to make a section fit — if a section
-does not fit, the project probably needs a different shape.
+This contract is instantiated for **testme**. `PLAN.md` is the project
+specification and `AGENTS.md` is the short agent contract; if they conflict with
+this file, this file wins unless it explicitly defers.
 
 ---
 
@@ -70,8 +69,7 @@ computes and talks to the outside world, split it.
 
 ## 2. Style and Conventions
 
-- **Language and stack:** <_primary language, runtime/framework, and version.
-  pin versions that matter._> This is a template; the project fills this in.
+- **Language and stack:** Python 3.14 for the tool and pytest plugin; Lean 4.36.0 + Lake for the verification runtime; MCP 2.x for code mode. Versions are pinned in `pyproject.toml`, `Lean/lean-toolchain` and `Lean/lakefile.toml`.
   Within a project, the stack is fixed — do not introduce a second language or
   framework mid-stream without a spec that justifies it.
 - **Identifiers and strings in code: English.** Comments explain a non-obvious
@@ -158,12 +156,14 @@ the testable behavior.
 
 | Component | Technology | Note |
 | :-- | :-- | :-- |
-| <_component_> | <_language/framework/version_> | <_constraint or reason_> |
-| Tests | <_framework_> | TDD. <_install/run command_>. |
-| Static analysis | <_tool_> | CI gate. |
-| Dynamic analysis | <_sanitizer/leak checker_> | <_command_>. |
-| Fuzzing | <_fuzzer_> | <_command/targets_>. |
-| Packaging | <_system_> | <_command_>. |
+| Tool and pytest plugin | Python 3.14 | `requires-python >=3.13`; CI pins 3.14 |
+| Verification runtime | Lean 4.36.0 + Lake | pinned in `Lean/lean-toolchain` |
+| Agent interface | MCP 2.3 code mode | one tool: `run` |
+| Tests | pytest 9 | TDD. `make test`. |
+| Static analysis | TIR purity analysis + `testme audit` | CI gate |
+| Dynamic analysis | sandboxed code-mode runner | `RLIMIT_AS`, timeout, AST preflight |
+| Fuzzing | Hypothesis (M5) | fixed seeds; wired once laws are executable |
+| Packaging | setuptools via `pyproject.toml` | `make install`. |
 
 **The Makefile / build script is the single source of truth for commands.**
 Wrapper scripts are thin delegators. If a wrapper duplicates build logic it
@@ -187,11 +187,11 @@ resolved, move it to the resolved log with the evidence link.
 
 ## 5. Build, Hardening, and Verification
 
-- **Build command:** &lt;_single command from the Makefile/build script_&gt;.
-- **Test command:** &lt;_single command_&gt;.
-- **Static analysis command:** &lt;_single command_&gt;.
-- **Dynamic analysis command:** &lt;_single command_&gt;.
-- **Fuzz command:** &lt;_single command_&gt;.
+- **Build command:** `make install` (Python package) and `make lean` (Lean library).
+- **Test command:** `make test`.
+- **Static analysis command:** `make audit`.
+- **Dynamic analysis command:** `make sandbox`.
+- **Fuzz command:** pending M5 (Hypothesis-driven law fuzzing).
 
 Every PR / integration must pass build + test + static analysis clean before
 merge. Dynamic analysis and fuzzing are gates for paths that take external input.
@@ -204,17 +204,21 @@ new command, add it to the build file, not to a stray script.
 ## 6. Repository Structure
 
 ```
-<_project_root_>/
+testme/
 ├── CLAUDE.md                  # this file
-├── <_build file_>             # single source of truth for commands
-├── spec/                      # SDD specifications (Given-When-Then)
-│   └── <module>.md
-├── src/                       # implementations
-│   └── <module>.<ext>
-├── tests/                     # test suites
-│   └── test_<module>.<ext>
-├── docs/                      # additional documentation
-└── <_other project dirs_>
+├── AGENTS.md                  # short agent contract
+├── PLAN.md                    # specification and phases (acts as spec/)
+├── Makefile                   # single source of truth for commands
+├── pyproject.toml             # package, entry points, pytest config
+├── src/testme/                # SDK, TIR, emitter, CLI, MCP, sandbox, audit
+├── Lean/                      # Lean 4 runtime
+│   ├── lakefile.toml
+│   ├── lean-toolchain
+│   ├── Testme/Value.lean
+│   └── TestmeTest/
+├── tests/                     # pytest suites
+├── skills/testme/SKILL.md     # code-mode protocol for agents
+└── examples/                  # runnable examples
 ```
 
 &gt; Adapt to the project&#x27;s real layout. The invariant: spec, src, and tests live
@@ -233,26 +237,25 @@ new command, add it to the build file, not to a stray script.
 
 | Component | Status | Evidence |
 | :-- | :-- | :-- |
-| &lt;_component_&gt; | &lt;_closed / pending / blocker_&gt; | &lt;_what proves the status_&gt; |
+| M0 scaffolding | closed | 48 pytest tests passing; `lake build` succeeds on Lean 4.36.0 |
+| Kernel verification (`verify`) | pending | structured `unsupported` receipt until M3 |
+| Differential grounding | pending | harness tested; Lean evaluators land in M1 |
 
 **Active doctrine decisions** (not evident in the code; do not re-litigate):
 
-- **&lt;_doctrine name_&gt;:** &lt;_one-line statement and the reason it is
-  non-negotiable_.&gt; See `[[_project-tag_]]`.
+- **Fail-closed translation:** unsupported Python constructs are rejected with structured diagnostics, never ignored.
 
-- Add one bullet per settled decision that a new contributor would otherwise
-  re-open. If a decision is overturned, update the bullet — do not leave stale
-  doctrine.
+- **One core, four fronts:** pytest, CLI, MCP code mode and cron all call `testme.api`; no front reimplements logic.
+
+- **No fake proofs:** without a pinned toolchain the receipt says `toolchain_missing`, never `verified`.
 
 ### 7.2 Closed milestones
 
-- **&lt;_phase name_&gt;:** &lt;_what was delivered and what proves it. note if
-  validation with real hardware/environment is still pending._&gt;
+- **M0 scaffolding:** package, SDK, sandbox, single-tool MCP server, CLI, pytest plugin, TIR purity analysis, axiom audit, Lean `Value`/`Outcome` runtime skeleton. Evidence: 48 tests green and the Lean library builds.
 
 ### 7.3 Roadmap — to cross
 
-- **&lt;_next phase_&gt;:** &lt;_what unblocks it, what evidence is needed, what the
-  validation criteria are._&gt;
+- **M1:** model 10 int/bool builtins in Lean and validate them differentially against CPython (≥1000 inputs each, fixed seed).
 
 **Ongoing background:** fuzzing of input paths; static/dynamic analysis hygiene;
 documentation post-validation; continuous boyscout-mode debt extinction.

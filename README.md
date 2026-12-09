@@ -1,6 +1,11 @@
-# template
-template for the  future proyects ;)
+# testme
 
-![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54) ![Shell Script](https://img.shields.io/badge/shell_script-%23121011.svg?style=for-the-badge&logo=gnu-bash&logoColor=white) ![Flask](https://img.shields.io/badge/flask-%23000.svg?style=for-the-badge&logo=flask&logoColor=white) [![License: AGPL v3](https://img.shields.io/badge/License-AGPLv3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
+Formal verification for pure Python functions with pytest and Lean 4: write `requires`/`ensures` laws, run `pytest --testme`, and Lean's kernel checks the universal theorem.
 
-[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/Y8Y2Z73AV)
+- One core (`testme.api`) and four fronts: pytest plugin, CLI, MCP in code mode, and an agent skill.
+- Deterministic by design: canonical JSON, content-addressed cache, pinned toolchains, verifiable receipts.
+- Automatable by agent, cron or human through the same execution path.
+
+The full specification lives in [PLAN.md](PLAN.md).
+
+A project courtesy of **LazyOwn Redteam**.

@@ -1,0 +1,43 @@
+from __future__ import annotations
+
+import os
+
+import pytest
+
+VERIFY_ENV = "TESTME_VERIFY"
+
+
+def pytest_addoption(parser: pytest.Parser) -> None:
+    group = parser.getgroup("testme")
+    group.addoption(
+        "--testme",
+        action="store_true",
+        default=False,
+        help="verify @law items with the Lean kernel",
+    )
+    group.addoption(
+        "--testme-report",
+        metavar="PATH",
+        default=None,
+        help="write a JSON receipt report for law verification",
+    )
+
+
+def pytest_configure(config: pytest.Config) -> None:
+    config.addinivalue_line("markers", "laws: formal laws collected and verified by testme")
+    if config.getoption("--testme"):
+        os.environ[VERIFY_ENV] = "1"
+
+
+def pytest_unconfigure(config: pytest.Config) -> None:
+    if config.getoption("--testme"):
+        os.environ.pop(VERIFY_ENV, None)
+
+
+def pytest_collection_modifyitems(config: pytest.Config, items: list[pytest.Item]) -> None:
+    if config.getoption("--testme"):
+        return
+    skip = pytest.mark.skip(reason="law verification disabled; run with --testme")
+    for item in items:
+        if "laws" in item.keywords:
+            item.add_marker(skip)

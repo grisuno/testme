@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "testme.receipt/v1",
+  "title": "testme verification receipt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "status",
+    "law",
+    "sources",
+    "cache_key",
+    "toolchain",
+    "axioms",
+    "diagnostics",
+    "result_sha256"
+  ],
+  "properties": {
+    "schema": { "const": "testme.receipt/v1" },
+    "status": {
+      "enum": ["verified", "failed", "unsupported", "invalid", "toolchain_missing"]
+    },
+    "law": {
+      "type": "object",
+      "required": ["name", "requires", "ensures", "proof_sha256"],
+      "properties": {
+        "name": { "type": "string" },
+        "requires": { "type": "string" },
+        "ensures": { "type": "string" },
+        "proof_sha256": { "type": ["string", "null"] }
+      }
+    },
+    "sources": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    },
+    "cache_key": { "type": "string" },
+    "toolchain": {
+      "type": "object",
+      "required": ["lean", "lake", "python"],
+      "properties": {
+        "lean": { "type": "string" },
+        "lake": { "type": "boolean" },
+        "python": { "type": "string" }
+      }
+    },
+    "axioms": { "type": "array", "items": { "type": "string" } },
+    "diagnostics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["code", "message"],
+        "properties": {
+          "code": { "type": "string" },
+          "message": { "type": "string" },
+          "location": { "type": "object" },
+          "hint": { "type": "string" }
+        }
+      }
+    },
+    "result_sha256": { "type": "string" }
+  }
+}

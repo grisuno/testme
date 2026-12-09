@@ -1,0 +1,449 @@
+from __future__ import annotations
+
+import functools
+import os
+import platform
+import shutil
+import subprocess
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any, Callable, Iterable
+
+from testme import determinism as det
+
+__all__ = [
+    "AxiomReport",
+    "Diagnostic",
+    "GroundingReport",
+    "Law",
+    "Location",
+    "TestmeError",
+    "TranslationResult",
+    "VerifyResult",
+    "cache",
+    "check_axioms",
+    "emit",
+    "export",
+    "ground",
+    "help",
+    "report",
+    "translate",
+    "verify",
+]
+
+
+class TestmeError(Exception):
+    def __init__(self, code: str, message: str, hint: str | None = None) -> None:
+        super().__init__(message)
+        self.code = code
+        self.message = message
+        self.hint = hint
+
+    def to_json(self) -> dict[str, Any]:
+        data: dict[str, Any] = {"code": self.code, "message": self.message}
+        if self.hint is not None:
+            data["hint"] = self.hint
+        return data
+
+
+@dataclass(frozen=True)
+class Location:
+    file: str
+    line: int
+    column: int
+
+    def to_json(self) -> dict[str, Any]:
+        return {"file": self.file, "line": self.line, "column": self.column}
+
+
+@dataclass(frozen=True)
+class Diagnostic:
+    code: str
+    message: str
+    location: Location | None = None
+    hint: str | None = None
+
+    def to_json(self) -> dict[str, Any]:
+        data: dict[str, Any] = {"code": self.code, "message": self.message}
+        if self.location is not None:
+            data["location"] = self.location.to_json()
+        if self.hint is not None:
+            data["hint"] = self.hint
+        return data
+
+
+@dataclass(frozen=True)
+class Law:
+    name: str
+    requires: str
+    ensures: str
+    proof: str | None = None
+
+    def to_json(self) -> dict[str, Any]:
+        return {
+            "name": self.name,
+            "requires": self.requires,
+            "ensures": self.ensures,
+            "proof_sha256": det.sha256_text(self.proof) if self.proof is not None else None,
+        }
+
+
+@dataclass(frozen=True)
+class AxiomReport:
+    ok: bool
+    axioms: tuple[str, ...]
+    forbidden: tuple[str, ...]
+    findings: tuple[Diagnostic, ...]
+
+    def to_json(self) -> dict[str, Any]:
+        return {
+            "ok": self.ok,
+            "axioms": list(self.axioms),
+            "forbidden": list(self.forbidden),
+            "findings": [finding.to_json() for finding in self.findings],
+        }
+
+
+@dataclass(frozen=True)
+class GroundingReport:
+    ok: bool
+    builtin: str
+    status: str
+    checked: int
+    seed: int
+    divergences: tuple[dict[str, Any], ...]
+    diagnostics: tuple[Diagnostic, ...]
+
+    def to_json(self) -> dict[str, Any]:
+        return {
+            "ok": self.ok,
+            "builtin": self.builtin,
+            "status": self.status,
+            "checked": self.checked,
+            "seed": self.seed,
+            "divergences": list(self.divergences),
+            "diagnostics": [diagnostic.to_json() for diagnostic in self.diagnostics],
+        }
+
+
+@dataclass(frozen=True)
+class TranslationResult:
+    ok: bool
+    module: str
+    functions: tuple[str, ...]
+    tir: dict[str, Any] | None
+    diagnostics: tuple[Diagnostic, ...]
+
+    def to_json(self) -> dict[str, Any]:
+        return {
+            "ok": self.ok,
+            "module": self.module,
+            "functions": list(self.functions),
+            "tir": self.tir,
+            "diagnostics": [diagnostic.to_json() for diagnostic in self.diagnostics],
+        }
+
+
+@dataclass(frozen=True)
+class VerifyResult:
+    ok: bool
+    status: str
+    law: Law
+    diagnostics: tuple[Diagnostic, ...]
+    receipt: dict[str, Any]
+
+    def to_json(self) -> dict[str, Any]:
+        return {
+            "ok": self.ok,
+            "status": self.status,
+            "law": self.law.to_json(),
+            "diagnostics": [diagnostic.to_json() for diagnostic in self.diagnostics],
+            "receipt": self.receipt,
+        }
+
+    def format(self) -> str:
+        lines = [f"law: {self.law.name}", f"status: {self.status}", f"ok: {str(self.ok).lower()}"]
+        lines.extend(f"- {d.code}: {d.message}" for d in self.diagnostics)
+        return "\n".join(lines)
+
+
+@functools.lru_cache(maxsize=1)
+def lean_toolchain() -> dict[str, str | None]:
+    def find(name: str) -> str | None:
+        found = shutil.which(name)
+        if found is not None:
+            return found
+        candidate = Path.home() / ".elan" / "bin" / name
+        return str(candidate) if candidate.is_file() else None
+
+    def project_dir() -> Path | None:
+        for candidate in (Path.cwd(), Path.cwd() / "Lean"):
+            if (candidate / "lean-toolchain").is_file():
+                return candidate
+        return None
+
+    lean = find("lean")
+    lake = find("lake")
+    version: str | None = None
+    if lean is not None:
+        directory = project_dir()
+        try:
+            completed = subprocess.run(
+                [lean, "--version"],
+                capture_output=True,
+                text=True,
+                timeout=10,
+                check=False,
+                cwd=str(directory) if directory is not None else None,
+            )
+            output = (completed.stdout or completed.stderr).strip()
+            version = output if completed.returncode == 0 else None
+        except (OSError, subprocess.SubprocessError):
+            version = None
+    return {"lean": lean, "lake": lake, "version": version}
+
+
+def translate(source: str | Path, module: str | None = None) -> TranslationResult:
+    from testme.tir import translate_source
+
+    if isinstance(source, Path):
+        path = source
+        text = path.read_text(encoding="utf-8")
+        name = module or path.stem
+    elif "\n" not in source and source.endswith(".py") and Path(source).is_file():
+        path = Path(source)
+        text = path.read_text(encoding="utf-8")
+        name = module or path.stem
+    else:
+        text = source
+        name = module or "<string>"
+    return translate_source(text, module=name)
+
+
+def verify(law: Law, *, proof: str | None = None, source: str | Path | None = None) -> VerifyResult:
+    proof_text = proof if proof is not None else law.proof
+    diagnostics: list[Diagnostic] = []
+    if not law.requires.strip():
+        diagnostics.append(Diagnostic("TM2001", "law requires a non-empty `requires` clause"))
+    if not law.ensures.strip():
+        diagnostics.append(Diagnostic("TM2002", "law requires a non-empty `ensures` clause"))
+
+    sources: dict[str, str] = {}
+    if source is not None:
+        path = Path(source)
+        if not path.is_file():
+            diagnostics.append(Diagnostic("TM2003", f"source not found: {path}"))
+        else:
+            sources[det.relative_path(path)] = det.sha256_file(path)
+
+    toolchain = lean_toolchain()
+    if proof_text is None:
+        diagnostics.append(
+            Diagnostic("TM3002", "no proof supplied for law", hint="pass proof=... or set proof= in @law")
+        )
+    if toolchain["lean"] is None or toolchain["lake"] is None:
+        diagnostics.append(
+            Diagnostic(
+                "TM3001",
+                "Lean toolchain not found",
+                hint="install elan/Lean 4 and pin it in Lean/lakefile.toml",
+            )
+        )
+
+    if any(d.code == "TM3001" for d in diagnostics):
+        status = "toolchain_missing"
+    elif diagnostics:
+        status = "invalid"
+    else:
+        diagnostics.append(
+            Diagnostic(
+                "TM3003",
+                "kernel verification is not available in this build",
+                hint="lands in M3 of PLAN.md",
+            )
+        )
+        status = "unsupported"
+
+    lean_version = toolchain["version"] or "unavailable"
+    receipt: dict[str, Any] = {
+        "schema": det.RECEIPT_SCHEMA,
+        "status": status,
+        "law": law.to_json(),
+        "sources": sources,
+        "cache_key": det.cache_key(
+            sources=sources,
+            law=law.to_json(),
+            proof=proof_text,
+            lean_version=lean_version,
+            python_version=platform.python_version(),
+        ),
+        "toolchain": {
+            "lean": lean_version,
+            "lake": toolchain["lake"] is not None,
+            "python": platform.python_version(),
+        },
+        "axioms": [],
+        "diagnostics": [diagnostic.to_json() for diagnostic in diagnostics],
+    }
+    receipt["result_sha256"] = det.sha256_text(
+        det.canonical_json(
+            {
+                "status": receipt["status"],
+                "law": receipt["law"],
+                "sources": receipt["sources"],
+                "diagnostics": receipt["diagnostics"],
+            }
+        )
+    )
+    return VerifyResult(
+        ok=status == "verified",
+        status=status,
+        law=law,
+        diagnostics=tuple(diagnostics),
+        receipt=receipt,
+    )
+
+
+def check_axioms(lean_src: str, filename: str = "<lean>") -> AxiomReport:
+    from testme.audit import audit_lean_source
+
+    return audit_lean_source(lean_src, filename=filename)
+
+
+def ground(builtin: str, n: int = 1000, seed: int = 0) -> GroundingReport:
+    from testme.grounding import LEAN_EVALUATORS, ground_builtin
+
+    return ground_builtin(builtin, n=n, seed=seed, lean_evaluator=LEAN_EVALUATORS.get(builtin))
+
+
+class _Cache:
+    def root(self) -> Path:
+        return Path(os.environ.get("TESTME_CACHE_DIR", Path.home() / ".cache" / "testme"))
+
+    def stats(self) -> dict[str, Any]:
+        root = self.root()
+        if not root.exists():
+            return {"entries": 0, "bytes": 0}
+        files = [path for path in root.rglob("*") if path.is_file()]
+        return {"entries": len(files), "bytes": sum(path.stat().st_size for path in files)}
+
+    def invalidate(self) -> dict[str, Any]:
+        import shutil as _shutil
+
+        before = self.stats()
+        root = self.root()
+        if root.exists():
+            _shutil.rmtree(root)
+        return {"removed": before}
+
+    def key(
+        self,
+        *,
+        sources: dict[str, str],
+        law: dict[str, Any],
+        proof: str | None,
+        lean_version: str,
+        python_version: str,
+    ) -> str:
+        return det.cache_key(
+            sources=sources,
+            law=law,
+            proof=proof,
+            lean_version=lean_version,
+            python_version=python_version,
+        )
+
+
+cache = _Cache()
+
+_EMITTER: Callable[[Any], None] | None = None
+
+
+def _set_emitter(emitter: Callable[[Any], None] | None) -> None:
+    global _EMITTER
+    _EMITTER = emitter
+
+
+def emit(value: Any) -> None:
+    if _EMITTER is not None:
+        _EMITTER(value)
+    else:
+        print(det.canonical_json(value))
+
+
+def export(name: str) -> str:
+    raise TestmeError(
+        "TM3004",
+        f"no exported artifact named {name!r}",
+        hint="run a verification with TESTME_EXPORT set first",
+    )
+
+
+def report(receipt: dict[str, Any]) -> str:
+    law = receipt.get("law") or {}
+    lines = [
+        f"law: {law.get('name', '?')}",
+        f"status: {receipt.get('status', '?')}",
+        f"schema: {receipt.get('schema', '?')}",
+        f"cache_key: {receipt.get('cache_key', '?')}",
+    ]
+    for diagnostic in receipt.get("diagnostics") or []:
+        lines.append(f"- {diagnostic.get('code', '?')}: {diagnostic.get('message', '')}")
+    return "\n".join(lines)
+
+
+_HELP: dict[str, dict[str, Any]] = {
+    "translate": {
+        "signature": "tm.translate(source | path, module=None) -> TranslationResult",
+        "summary": "Parse pure Python source into canonical TIR or reject it with structured diagnostics.",
+        "example": "tm.emit(tm.translate('def double(x):\\n    return x * 2\\n').to_json())",
+    },
+    "verify": {
+        "signature": "tm.verify(law=tm.Law(...), proof=..., source=...) -> VerifyResult",
+        "summary": "State and check a law. Emits a deterministic receipt for every attempt.",
+        "example": "tm.emit(tm.verify(tm.Law('id', 'True', 'x == x'), proof='by rfl').to_json())",
+    },
+    "check_axioms": {
+        "signature": "tm.check_axioms(lean_src) -> AxiomReport",
+        "summary": "Audit Lean source for forbidden axioms and escape hatches.",
+        "example": "tm.emit(tm.check_axioms('theorem t : True := by trivial').to_json())",
+    },
+    "ground": {
+        "signature": "tm.ground(builtin, n=1000, seed=0) -> GroundingReport",
+        "summary": "Differential check of a modeled builtin against CPython with deterministic inputs.",
+    },
+    "cache": {
+        "signature": "tm.cache.stats() | tm.cache.invalidate() | tm.cache.key(...)",
+        "summary": "Inspect or clear the content-addressed verification cache.",
+    },
+    "report": {
+        "signature": "tm.report(receipt_json) -> str",
+        "summary": "Render a receipt as a short deterministic summary.",
+    },
+    "export": {
+        "signature": "tm.export(name) -> str",
+        "summary": "Return an exported proof term for independent rechecking.",
+    },
+    "emit": {
+        "signature": "tm.emit(value)",
+        "summary": "Set the canonical JSON result of a code-mode script.",
+    },
+}
+
+
+def help(topic: str | None = None) -> dict[str, Any]:
+    if topic is None:
+        return {
+            "sdk": sorted(_HELP),
+            "protocol": "Scripts run in the MCP sandbox with `import testme.api as tm`; call tm.emit(value) to return canonical JSON.",
+            "entrypoint": "mcp tool `run` or `testme run -f script.py`",
+        }
+    if topic not in _HELP:
+        return {
+            "error": {
+                "code": "TM0001",
+                "message": f"unknown topic {topic!r}",
+                "topics": sorted(_HELP),
+            }
+        }
+    return _HELP[topic]
