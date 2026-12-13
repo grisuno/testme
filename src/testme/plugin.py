@@ -34,6 +34,16 @@ def pytest_unconfigure(config: pytest.Config) -> None:
         os.environ.pop(VERIFY_ENV, None)
 
 
+def pytest_sessionfinish(session: pytest.Session, exitstatus: int) -> None:
+    if not session.config.getoption("--testme"):
+        return
+    if int(exitstatus) != 0:
+        return
+    from testme import api
+
+    api.mark_tested(session.config.rootpath)
+
+
 def pytest_collection_modifyitems(config: pytest.Config, items: list[pytest.Item]) -> None:
     if config.getoption("--testme"):
         return

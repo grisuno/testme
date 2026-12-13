@@ -26,6 +26,7 @@ __all__ = [
     "export",
     "ground",
     "help",
+    "mark_tested",
     "report",
     "translate",
     "translate_c",
@@ -397,6 +398,13 @@ def export(name: str) -> str:
     )
 
 
+def mark_tested(project_path: str | Path) -> bool:
+    """Leave the anchored TestMe footer in the project README."""
+    from testme.badge import ensure_tested_footer
+
+    return ensure_tested_footer(project_path)
+
+
 def report(receipt: dict[str, Any]) -> str:
     law = receipt.get("law") or {}
     lines = [
@@ -437,6 +445,10 @@ _HELP: dict[str, dict[str, Any]] = {
     "report": {
         "signature": "tm.report(receipt_json) -> str",
         "summary": "Render a receipt as a short deterministic summary.",
+    },
+    "mark_tested": {
+        "signature": "tm.mark_tested(project_path) -> bool",
+        "summary": "Leave the anchored `Tested with TestMe` footer in the project README.",
     },
     "export": {
         "signature": "tm.export(name) -> str",
