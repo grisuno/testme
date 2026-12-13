@@ -28,6 +28,7 @@ __all__ = [
     "help",
     "report",
     "translate",
+    "translate_c",
     "verify",
 ]
 
@@ -218,6 +219,23 @@ def translate(source: str | Path, module: str | None = None) -> TranslationResul
         text = source
         name = module or "<string>"
     return translate_source(text, module=name)
+
+
+def translate_c(source: str | Path, module: str | None = None) -> TranslationResult:
+    """Parse pure C source into the same TIR as Python, or reject it."""
+    from testme.cfront import translate_source as translate_c_source
+
+    if isinstance(source, Path):
+        text = source.read_text(encoding="utf-8")
+        name = module or source.stem
+    elif "\n" not in source and source.endswith((".c", ".h")) and Path(source).is_file():
+        path = Path(source)
+        text = path.read_text(encoding="utf-8")
+        name = module or path.stem
+    else:
+        text = source
+        name = module or "<string>"
+    return translate_c_source(text, module=name)
 
 
 def verify(law: Law, *, proof: str | None = None, source: str | Path | None = None) -> VerifyResult:

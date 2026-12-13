@@ -12,7 +12,7 @@ inductive Value where
   | list (xs : List Value)
   | dict (kvs : List Value)
   | fset (xs : List Value)
-deriving Repr, Inhabited
+deriving Repr, Inhabited, BEq
 
 inductive PyExc where
   | typeError (msg : String)
@@ -21,13 +21,13 @@ inductive PyExc where
   | keyError (msg : String)
   | zeroDivisionError (msg : String)
   | recursionError (msg : String)
-deriving Repr, Inhabited
+deriving Repr, Inhabited, BEq
 
 inductive Outcome where
   | ok (v : Value)
   | exc (e : PyExc)
   | exhausted
-deriving Repr, Inhabited
+deriving Repr, Inhabited, BEq
 
 def Outcome.bind (self : Outcome) (f : Value → Outcome) : Outcome :=
   match self with
