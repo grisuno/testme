@@ -3,6 +3,7 @@
 Formal verification for pure Python functions with pytest and Lean 4: write `requires`/`ensures` laws, run `pytest --testme`, and Lean's kernel checks the universal theorem.
 
 - One core (`testme.api`) and four fronts: pytest plugin, CLI, MCP in code mode, and an agent skill.
+- A C front end (`tm.translate_c`) lowers a closed subset of C into the same TIR as Python, so a C port and its Python original can be compared in Lean.
 - Deterministic by design: canonical JSON, content-addressed cache, pinned toolchains, verifiable receipts.
 - Automatable by agent, cron or human through the same execution path.
 
