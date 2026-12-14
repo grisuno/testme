@@ -3,16 +3,16 @@
 Nouns map atomically to file sets (EXTRACTED); verbs aggregate structural edges (INFERRED).
 
 - `testme` | files=21 | mentions=24 | `scripts/release_gate.py`, `src/testme/__init__.py`, `src/testme/__main__.py`, `src/testme/api.py`, `src/testme/audit/__init__.py`, `src/testme/badge.py`, `src/testme/cfront/__init__.py`, `src/testme/cli.py`, `src/testme/determinism.py`, `src/testme/emit/__init__.py`
-- `lean` | files=13 | mentions=30 | `src/testme/api.py`, `src/testme/audit/__init__.py`, `src/testme/emit/__init__.py`, `src/testme/grounding/__init__.py`, `src/testme/kernel.py`, `src/testme/tir/__init__.py`, `tests/test_audit.py`, `tests/test_cfront.py`, `tests/test_cfront_oracle.py`, `tests/test_cli.py`
+- `lean` | files=14 | mentions=31 | `scripts/release_gate.py`, `src/testme/api.py`, `src/testme/audit/__init__.py`, `src/testme/emit/__init__.py`, `src/testme/grounding/__init__.py`, `src/testme/kernel.py`, `src/testme/tir/__init__.py`, `tests/test_audit.py`, `tests/test_cfront.py`, `tests/test_cfront_oracle.py`
 - `law` | files=12 | mentions=31 | `src/testme/api.py`, `src/testme/emit/__init__.py`, `src/testme/law.py`, `src/testme/mine/__init__.py`, `src/testme/plugin.py`, `src/testme/propose/__init__.py`, `src/testme/tir/__init__.py`, `tests/test_examples.py`, `tests/test_kernel.py`, `tests/test_mine.py`
 - `json` | files=11 | mentions=24 | `src/testme/api.py`, `src/testme/audit/__init__.py`, `src/testme/determinism.py`, `src/testme/emit/__init__.py`, `src/testme/grounding/__init__.py`, `src/testme/kernel.py`, `src/testme/mine/__init__.py`, `src/testme/propose/__init__.py`, `src/testme/sandbox.py`, `tests/test_determinism.py`
+- `source` | files=9 | mentions=13 | `src/testme/api.py`, `src/testme/audit/__init__.py`, `src/testme/cfront/__init__.py`, `src/testme/grounding/__init__.py`, `src/testme/kernel.py`, `src/testme/propose/__init__.py`, `src/testme/tir/__init__.py`, `tests/test_api.py`, `tests/test_audit.py`
 - `only` | files=9 | mentions=11 | `src/testme/api.py`, `src/testme/audit/__init__.py`, `src/testme/cfront/__init__.py`, `src/testme/emit/__init__.py`, `src/testme/kernel.py`, `src/testme/propose/__init__.py`, `tests/test_audit.py`, `tests/test_cfront_oracle.py`, `tests/test_propose.py`
 - `rejected` | files=8 | mentions=17 | `src/testme/cfront/__init__.py`, `src/testme/emit/__init__.py`, `src/testme/tir/__init__.py`, `tests/test_cli.py`, `tests/test_emit.py`, `tests/test_loops.py`, `tests/test_mine.py`, `tests/test_redteam.py`
-- `source` | files=8 | mentions=12 | `src/testme/api.py`, `src/testme/audit/__init__.py`, `src/testme/cfront/__init__.py`, `src/testme/grounding/__init__.py`, `src/testme/kernel.py`, `src/testme/propose/__init__.py`, `src/testme/tir/__init__.py`, `tests/test_audit.py`
 - `without` | files=8 | mentions=12 | `src/testme/emit/__init__.py`, `src/testme/propose/__init__.py`, `tests/test_badge.py`, `tests/test_examples.py`, `tests/test_grounding.py`, `tests/test_kernel.py`, `tests/test_plugin.py`, `tests/test_propose.py`
 - `report` | files=8 | mentions=10 | `src/testme/api.py`, `src/testme/audit/__init__.py`, `src/testme/grounding/__init__.py`, `src/testme/kernel.py`, `src/testme/mine/__init__.py`, `src/testme/propose/__init__.py`, `tests/test_mine.py`, `tests/test_plugin.py`
 - `audit` | files=7 | mentions=18 | `src/testme/api.py`, `src/testme/audit/__init__.py`, `src/testme/cli.py`, `src/testme/kernel.py`, `tests/test_audit.py`, `tests/test_cli.py`, `tests/test_kernel.py`
-- `verify` | files=7 | mentions=13 | `src/testme/api.py`, `src/testme/cli.py`, `tests/test_api.py`, `tests/test_cli.py`, `tests/test_examples.py`, `tests/test_kernel.py`, `tests/test_plugin.py`
+- `verify` | files=7 | mentions=14 | `src/testme/api.py`, `src/testme/cli.py`, `tests/test_api.py`, `tests/test_cli.py`, `tests/test_examples.py`, `tests/test_kernel.py`, `tests/test_plugin.py`
 - `not` | files=7 | mentions=12 | `src/testme/cfront/__init__.py`, `src/testme/emit/__init__.py`, `src/testme/kernel.py`, `src/testme/mine/__init__.py`, `tests/test_emit.py`, `tests/test_mine.py`, `tests/test_propose.py`
 - `run` | files=7 | mentions=12 | `src/testme/cli.py`, `src/testme/kernel.py`, `src/testme/mcp/server.py`, `src/testme/sandbox.py`, `tests/test_cfront_oracle.py`, `tests/test_mcp.py`, `tests/test_sandbox.py`
 - `every` | files=7 | mentions=9 | `scripts/release_gate.py`, `src/testme/api.py`, `src/testme/emit/__init__.py`, `src/testme/kernel.py`, `src/testme/mine/__init__.py`, `src/testme/propose/__init__.py`, `tests/test_plugin.py`
@@ -56,55 +56,55 @@ Nouns map atomically to file sets (EXTRACTED); verbs aggregate structural edges 
 ## Verb Edges
 
 - `lean` --depends_on--> `testme` (strength 1.00)
-- `testme` --depends_on--> `json` (strength 1.00)
-- `lean` --depends_on--> `audit` (strength 0.93)
-- `lean` --depends_on--> `when` (strength 0.93)
-- `testme` --depends_on--> `audit` (strength 0.93)
-- `testme` --depends_on--> `code` (strength 0.93)
-- `lean` --depends_on--> `axiom` (strength 0.86)
-- `lean` --depends_on--> `axioms` (strength 0.86)
-- `lean` --depends_on--> `code` (strength 0.86)
-- `lean` --depends_on--> `every` (strength 0.86)
-- `lean` --depends_on--> `json` (strength 0.86)
-- `lean` --depends_on--> `kernel` (strength 0.86)
-- `lean` --depends_on--> `only` (strength 0.86)
-- `lean` --depends_on--> `parse` (strength 0.86)
-- `lean` --depends_on--> `report` (strength 0.86)
-- `lean` --depends_on--> `source` (strength 0.86)
-- `lean` --depends_on--> `theorem` (strength 0.86)
-- `testme` --depends_on--> `cache` (strength 0.86)
-- `testme` --depends_on--> `when` (strength 0.86)
-- `testme` --depends_on--> `axiom` (strength 0.79)
-- `testme` --depends_on--> `axioms` (strength 0.79)
-- `testme` --depends_on--> `every` (strength 0.79)
-- `testme` --depends_on--> `ground` (strength 0.79)
-- `testme` --depends_on--> `kernel` (strength 0.79)
-- `testme` --depends_on--> `lean` (strength 0.79)
-- `testme` --depends_on--> `mine` (strength 0.79)
-- `testme` --depends_on--> `only` (strength 0.79)
-- `testme` --depends_on--> `parse` (strength 0.79)
-- `testme` --depends_on--> `propose` (strength 0.79)
-- `testme` --depends_on--> `report` (strength 0.79)
-- `testme` --depends_on--> `source` (strength 0.79)
-- `testme` --depends_on--> `theorem` (strength 0.79)
-- `testme` --depends_on--> `translate` (strength 0.79)
-- `testme` --depends_on--> `verify` (strength 0.79)
-- `json` --depends_on--> `testme` (strength 0.71)
-- `json` --depends_on--> `when` (strength 0.71)
-- `run` --depends_on--> `testme` (strength 0.71)
-- `testme` --depends_on--> `api` (strength 0.71)
-- `testme` --depends_on--> `law` (strength 0.71)
-- `every` --depends_on--> `testme` (strength 0.64)
-- `json` --depends_on--> `audit` (strength 0.64)
-- `json` --depends_on--> `axiom` (strength 0.64)
-- `json` --depends_on--> `axioms` (strength 0.64)
-- `json` --depends_on--> `code` (strength 0.64)
-- `json` --depends_on--> `every` (strength 0.64)
-- `json` --depends_on--> `kernel` (strength 0.64)
-- `json` --depends_on--> `lean` (strength 0.64)
-- `json` --depends_on--> `only` (strength 0.64)
-- `json` --depends_on--> `parse` (strength 0.64)
-- `json` --depends_on--> `report` (strength 0.64)
+- `lean` --depends_on--> `audit` (strength 0.88)
+- `testme` --depends_on--> `json` (strength 0.88)
+- `lean` --depends_on--> `when` (strength 0.81)
+- `testme` --depends_on--> `audit` (strength 0.81)
+- `testme` --depends_on--> `code` (strength 0.81)
+- `lean` --depends_on--> `axiom` (strength 0.75)
+- `lean` --depends_on--> `axioms` (strength 0.75)
+- `lean` --depends_on--> `code` (strength 0.75)
+- `lean` --depends_on--> `every` (strength 0.75)
+- `lean` --depends_on--> `json` (strength 0.75)
+- `lean` --depends_on--> `kernel` (strength 0.75)
+- `lean` --depends_on--> `only` (strength 0.75)
+- `lean` --depends_on--> `parse` (strength 0.75)
+- `lean` --depends_on--> `report` (strength 0.75)
+- `lean` --depends_on--> `source` (strength 0.75)
+- `lean` --depends_on--> `theorem` (strength 0.75)
+- `testme` --depends_on--> `cache` (strength 0.75)
+- `testme` --depends_on--> `when` (strength 0.75)
+- `testme` --depends_on--> `axiom` (strength 0.69)
+- `testme` --depends_on--> `axioms` (strength 0.69)
+- `testme` --depends_on--> `every` (strength 0.69)
+- `testme` --depends_on--> `ground` (strength 0.69)
+- `testme` --depends_on--> `kernel` (strength 0.69)
+- `testme` --depends_on--> `lean` (strength 0.69)
+- `testme` --depends_on--> `mine` (strength 0.69)
+- `testme` --depends_on--> `only` (strength 0.69)
+- `testme` --depends_on--> `parse` (strength 0.69)
+- `testme` --depends_on--> `propose` (strength 0.69)
+- `testme` --depends_on--> `report` (strength 0.69)
+- `testme` --depends_on--> `source` (strength 0.69)
+- `testme` --depends_on--> `theorem` (strength 0.69)
+- `testme` --depends_on--> `translate` (strength 0.69)
+- `testme` --depends_on--> `verify` (strength 0.69)
+- `json` --depends_on--> `testme` (strength 0.62)
+- `json` --depends_on--> `when` (strength 0.62)
+- `lean` --depends_on--> `cache` (strength 0.62)
+- `lean` --depends_on--> `ground` (strength 0.62)
+- `lean` --depends_on--> `mine` (strength 0.62)
+- `lean` --depends_on--> `propose` (strength 0.62)
+- `lean` --depends_on--> `translate` (strength 0.62)
+- `lean` --depends_on--> `verify` (strength 0.62)
+- `run` --depends_on--> `testme` (strength 0.62)
+- `testme` --depends_on--> `api` (strength 0.62)
+- `testme` --depends_on--> `law` (strength 0.62)
+- `every` --depends_on--> `testme` (strength 0.56)
+- `json` --depends_on--> `audit` (strength 0.56)
+- `json` --depends_on--> `axiom` (strength 0.56)
+- `json` --depends_on--> `axioms` (strength 0.56)
+- `json` --depends_on--> `code` (strength 0.56)
 
 ## Dialectic
 
@@ -116,5 +116,5 @@ Nouns map atomically to file sets (EXTRACTED); verbs aggregate structural edges 
 - Thesis: `audit` centralizes 7 files; Antithesis: `cache` pulls 6 files with 3 shared (Jaccard 0.30); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
 - Thesis: `audit` centralizes 7 files; Antithesis: `ground` pulls 5 files with 3 shared (Jaccard 0.33); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
 - Thesis: `audit` centralizes 7 files; Antithesis: `kernel` pulls 5 files with 3 shared (Jaccard 0.33); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
-- Thesis: `audit` centralizes 7 files; Antithesis: `lean` pulls 13 files with 5 shared (Jaccard 0.33); Synthesis: should they merge, split by layer, or keep `depends_on` explicit?
+- Thesis: `audit` centralizes 7 files; Antithesis: `lean` pulls 14 files with 5 shared (Jaccard 0.31); Synthesis: should they merge, split by layer, or keep `depends_on` explicit?
 - Thesis: `audit` centralizes 7 files; Antithesis: `only` pulls 9 files with 4 shared (Jaccard 0.33); Synthesis: should they merge, split by layer, or keep `depends_on` explicit?

@@ -11,7 +11,8 @@
 | `test_sum_all` | function | `examples/total.py:28` | `def test_sum_all()` |
 | `test_total` | function | `examples/total.py:12` | `def test_total()` |
 | `total` | function | `examples/total.py:4` | `def total()` |
-| `main` | function | `scripts/release_gate.py:12` | `def main()` |
+| `lean_build` | function | `scripts/release_gate.py:14` | `def lean_build()` |
+| `main` | function | `scripts/release_gate.py:30` | `def main()` |
 | `AxiomReport` | class | `src/testme/api.py:100` | `class AxiomReport` |
 | `Diagnostic` | class | `src/testme/api.py:66` | `class Diagnostic` |
 | `GroundingReport` | class | `src/testme/api.py:116` | `class GroundingReport` |
@@ -20,29 +21,29 @@
 | `TestmeError` | class | `src/testme/api.py:41` | `class TestmeError(Exception)` |
 | `TranslationResult` | class | `src/testme/api.py:138` | `class TranslationResult` |
 | `VerifyResult` | class | `src/testme/api.py:156` | `class VerifyResult` |
-| `_Cache` | class | `src/testme/api.py:471` | `class _Cache` |
+| `_Cache` | class | `src/testme/api.py:470` | `class _Cache` |
 | `__init__` | method | `src/testme/api.py:42` | `def __init__(self, code, message, hint)` |
 | `_law_closure` | function | `src/testme/api.py:264` | `def _law_closure(text, law)` |
 | `_law_roots` | function | `src/testme/api.py:251` | `def _law_roots(law)` |
-| `_set_emitter` | function | `src/testme/api.py:514` | `def _set_emitter(emitter)` |
-| `check_axioms` | function | `src/testme/api.py:434` | `def check_axioms(lean_src, filename)` |
-| `emit` | function | `src/testme/api.py:519` | `def emit(value)` |
-| `export` | function | `src/testme/api.py:526` | `def export(name)` |
+| `_set_emitter` | function | `src/testme/api.py:513` | `def _set_emitter(emitter)` |
+| `check_axioms` | function | `src/testme/api.py:433` | `def check_axioms(lean_src, filename)` |
+| `emit` | function | `src/testme/api.py:518` | `def emit(value)` |
+| `export` | function | `src/testme/api.py:525` | `def export(name)` |
 | `find` | function | `src/testme/api.py:180` | `def find(name)` |
 | `format` | method | `src/testme/api.py:172` | `def format(self)` |
-| `ground` | function | `src/testme/api.py:461` | `def ground(builtin, n, seed)` |
-| `help` | function | `src/testme/api.py:612` | `def help(topic)` |
-| `invalidate` | method | `src/testme/api.py:482` | `def invalidate(self)` |
-| `kernel_axioms` | function | `src/testme/api.py:454` | `def kernel_axioms(lean_src)` |
-| `key` | method | `src/testme/api.py:491` | `def key(self)` |
+| `ground` | function | `src/testme/api.py:460` | `def ground(builtin, n, seed)` |
+| `help` | function | `src/testme/api.py:611` | `def help(topic)` |
+| `invalidate` | method | `src/testme/api.py:481` | `def invalidate(self)` |
+| `kernel_axioms` | function | `src/testme/api.py:453` | `def kernel_axioms(lean_src)` |
+| `key` | method | `src/testme/api.py:490` | `def key(self)` |
 | `lean_toolchain` | function | `src/testme/api.py:179` | `def lean_toolchain()` |
-| `mark_tested` | function | `src/testme/api.py:534` | `def mark_tested(project_path)` |
-| `mine` | function | `src/testme/api.py:447` | `def mine(target)` |
+| `mark_tested` | function | `src/testme/api.py:533` | `def mark_tested(project_path)` |
+| `mine` | function | `src/testme/api.py:446` | `def mine(target)` |
 | `project_dir` | function | `src/testme/api.py:187` | `def project_dir()` |
-| `propose` | function | `src/testme/api.py:440` | `def propose(path)` |
-| `report` | function | `src/testme/api.py:541` | `def report(receipt)` |
-| `root` | method | `src/testme/api.py:472` | `def root(self)` |
-| `stats` | method | `src/testme/api.py:475` | `def stats(self)` |
+| `propose` | function | `src/testme/api.py:439` | `def propose(path)` |
+| `report` | function | `src/testme/api.py:540` | `def report(receipt)` |
+| `root` | method | `src/testme/api.py:471` | `def root(self)` |
+| `stats` | method | `src/testme/api.py:474` | `def stats(self)` |
 | `to_json` | method | `src/testme/api.py:48` | `def to_json(self)` |
 | `to_json` | method | `src/testme/api.py:61` | `def to_json(self)` |
 | `to_json` | method | `src/testme/api.py:72` | `def to_json(self)` |
@@ -255,10 +256,10 @@
 | `_statement` | function | `src/testme/tir/__init__.py:363` | `def _statement(node)` |
 | `translate_expression` | function | `src/testme/tir/__init__.py:451` | `def translate_expression(source)` |
 | `translate_source` | function | `src/testme/tir/__init__.py:491` | `def translate_source(source, module, filename)` |
-| `test_cache_stats` | function | `tests/test_api.py:95` | `def test_cache_stats(tmp_path, monkeypatch)` |
-| `test_check_axioms` | function | `tests/test_api.py:90` | `def test_check_axioms()` |
-| `test_help_topics` | function | `tests/test_api.py:104` | `def test_help_topics()` |
-| `test_receipt_shape_matches_schema_contract` | function | `tests/test_api.py:69` | `def test_receipt_shape_matches_schema_contract()` |
+| `test_cache_stats` | function | `tests/test_api.py:102` | `def test_cache_stats(tmp_path, monkeypatch)` |
+| `test_check_axioms` | function | `tests/test_api.py:97` | `def test_check_axioms()` |
+| `test_help_topics` | function | `tests/test_api.py:111` | `def test_help_topics()` |
+| `test_receipt_shape_matches_schema_contract` | function | `tests/test_api.py:76` | `def test_receipt_shape_matches_schema_contract()` |
 | `test_reject_class` | function | `tests/test_api.py:41` | `def test_reject_class()` |
 | `test_reject_foreign_import` | function | `tests/test_api.py:29` | `def test_reject_foreign_import()` |
 | `test_reject_impure_builtin` | function | `tests/test_api.py:22` | `def test_reject_impure_builtin()` |
@@ -267,9 +268,10 @@
 | `test_reject_unknown_callable` | function | `tests/test_api.py:52` | `def test_reject_unknown_callable()` |
 | `test_translate_from_path` | function | `tests/test_api.py:14` | `def test_translate_from_path(tmp_path)` |
 | `test_translate_pure_function` | function | `tests/test_api.py:5` | `def test_translate_pure_function()` |
-| `test_verify_is_structured_and_deterministic` | function | `tests/test_api.py:58` | `def test_verify_is_structured_and_deterministic()` |
-| `test_verify_rejects_vacuous_requires` | function | `tests/test_api.py:110` | `def test_verify_rejects_vacuous_requires()` |
-| `test_verify_reports_missing_proof` | function | `tests/test_api.py:85` | `def test_verify_reports_missing_proof()` |
+| `test_verify_accepts_source_text` | function | `tests/test_api.py:58` | `def test_verify_accepts_source_text()` |
+| `test_verify_is_structured_and_deterministic` | function | `tests/test_api.py:65` | `def test_verify_is_structured_and_deterministic()` |
+| `test_verify_rejects_vacuous_requires` | function | `tests/test_api.py:117` | `def test_verify_rejects_vacuous_requires()` |
+| `test_verify_reports_missing_proof` | function | `tests/test_api.py:92` | `def test_verify_reports_missing_proof()` |
 | `test_allowed_axioms` | function | `tests/test_audit.py:4` | `def test_allowed_axioms()` |
 | `test_forbidden_axiom` | function | `tests/test_audit.py:10` | `def test_forbidden_axiom()` |
 | `test_lean_source_clean` | function | `tests/test_audit.py:25` | `def test_lean_source_clean()` |

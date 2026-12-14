@@ -6,7 +6,7 @@
 | `examples/code_mode.py` | - | examples | 0 | 0 |
 | `examples/suma.py` | - | examples | 3 | 0 |
 | `examples/total.py` | - | examples | 6 | 0 |
-| `scripts/release_gate.py` | Release gate: every front must pass before deploynator releases testme. | misc | 1 | 0 |
+| `scripts/release_gate.py` | Release gate: every front must pass before deploynator releases testme. | misc | 2 | 0 |
 | `src/testme/__init__.py` | - | testme | 0 | 0 |
 | `src/testme/__main__.py` | - | testme | 0 | 0 |
 | `src/testme/api.py` | translate_c: Parse pure C source into the same TIR as Python, or reject it. | testme | 42 | 13 |
@@ -27,7 +27,7 @@
 | `src/testme/propose/__init__.py` | Propose `@law` decorators for existing pytest tests without rewriting them. | misc | 13 | 0 |
 | `src/testme/sandbox.py` | - | testme | 9 | 3 |
 | `src/testme/tir/__init__.py` | translate_expression: Parse one Python expression into TIR, or reject it with diagnostics. | misc | 12 | 0 |
-| `tests/test_api.py` | - | tests | 15 | 0 |
+| `tests/test_api.py` | - | tests | 16 | 0 |
 | `tests/test_audit.py` | - | tests | 7 | 0 |
 | `tests/test_badge.py` | - | tests | 6 | 0 |
 | `tests/test_cfront.py` | Tests for the C front end and the Lean emitter. | tests | 11 | 0 |

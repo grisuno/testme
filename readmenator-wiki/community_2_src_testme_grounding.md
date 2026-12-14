@@ -68,17 +68,13 @@ This community groups 7 file(s) rooted at `tests` with dominant language py (coh
 
 ## Risks
 
+- [taint high] `scripts/release_gate.py` -> `src/testme/kernel.py` via `subprocess` (4 hops)
 - [taint high] `src/testme/api.py` -> `src/testme/kernel.py` via `subprocess` (1 hops)
 - [taint high] `src/testme/kernel.py` -> `src/testme/kernel.py` via `subprocess` (0 hops)
 - [taint high] `src/testme/kernel.py` -> `src/testme/api.py` via `subprocess` (1 hops)
-- [taint high] `src/testme/kernel.py` -> `src/testme/kernel.py` via `subprocess` (2 hops)
 - [taint high] `src/testme/kernel.py` -> `src/testme/badge.py` via `subprocess` (2 hops)
+- [taint high] `src/testme/kernel.py` -> `src/testme/kernel.py` via `subprocess` (2 hops)
 - [taint high] `src/testme/mine/__init__.py` -> `src/testme/kernel.py` via `subprocess` (2 hops)
-- [taint high] `src/testme/sandbox.py` -> `src/testme/kernel.py` via `subprocess` (2 hops)
-- [taint high] `tests/test_cfront_oracle.py` -> `tests/test_cfront_oracle.py` via `subprocess` (0 hops)
-- [taint high] `tests/test_cfront_oracle.py` -> `src/testme/kernel.py` via `subprocess` (1 hops)
-- [taint high] `tests/test_cfront_oracle.py` -> `src/testme/api.py` via `subprocess` (1 hops)
-- [taint high] `tests/test_cfront_oracle.py` -> `src/testme/badge.py` via `subprocess` (2 hops)
 - [cycle] `src/testme/api.py` -> `src/testme/kernel.py` -> `src/testme/api.py`
 - [layer strict] `src/testme/grounding/__init__.py` (testing) -> `src/testme/api.py` (presentation)
 - [layer strict] `src/testme/kernel.py` (testing) -> `src/testme/api.py` (presentation)

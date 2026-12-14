@@ -2,12 +2,12 @@
 
 > Cross-session context for agents. Sections 1-6 are regenerated from the source tree with zero LLM tokens: declared rules are quoted verbatim with `file:line`, measured baselines come from the scan. Section 7 is written by agents and humans and is preserved across rebuilds.
 
-Generated from 44 files at commit `f9028bb7ab6f`. Read this first, then `readmenator-wiki/index.md`, then `readmenator . ask "<question>"` for anything specific.
+Generated from 44 files at commit `affa96661e09`. Read this first, then `readmenator-wiki/index.md`, then `readmenator . ask "<question>"` for anything specific.
 
 ## 1. Purpose and domain
 
 - What it is: Formal verification for pure Python functions with pytest and Lean 4: write `requires`/`ensures` laws, run `pytest --testme`, and Lean's kernel checks the universal theorem for the closed subset that has a Lean model. (`README.md:3`)
-- Domain vocabulary (term, files): `testme` (21), `lean` (13), `law` (12), `json` (11), `rejected` (8), `source` (8), `without` (8), `report` (8), `audit` (7), `verify` (7), `not` (7), `run` (7), `axioms` (6), `proof` (6), `canonical` (6)
+- Domain vocabulary (term, files): `testme` (21), `lean` (14), `law` (12), `json` (11), `source` (9), `rejected` (8), `without` (8), `report` (8), `audit` (7), `verify` (7), `not` (7), `run` (7), `axioms` (6), `proof` (6), `canonical` (6)
 - Subsystem `src/testme: __init__`: 12 files, core `src/testme/cfront/__init__.py`: The C front end: a pure subset of C into the same TIR as Python.
 - Subsystem `src/testme: cli`: 10 files, core `src/testme/cli.py`
 - Subsystem `src/testme/grounding`: 7 files, core `src/testme/kernel.py`: Run generated Lean through the kernel and audit the axioms it used.
@@ -81,7 +81,7 @@ Declared:
 - **Headers / interface definitions:** document the contract — inputs, outputs, (`CLAUDE.md:83`)
 
 Measured baseline:
-- py: 44 files, 443 symbols; docstrings on 5% of symbols; functions snake_case (100%); types PascalCase (100%); median file 87 lines, max 877.
+- py: 44 files, 445 symbols; docstrings on 5% of symbols; functions snake_case (100%); types PascalCase (100%); median file 87 lines, max 877.
 - Tests: 19 files under tests; follow the existing naming (e.g. `test_api.py`).
 
 ## 5. Minimum deliverables

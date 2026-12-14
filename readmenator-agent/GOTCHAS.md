@@ -15,7 +15,7 @@ Editing these files can break the listed number of dependents. Run their tests a
 ## Hotspots (complexity + centrality)
 
 - `src/testme/api.py` -- complexity: 0.9, centrality: 1.0, combined: 1.0
-- `scripts/release_gate.py` -- complexity: 0.0, centrality: 0.2, combined: 0.1
+- `scripts/release_gate.py` -- complexity: 0.0, centrality: 0.2, combined: 0.2
 - `examples/total.py` -- complexity: 0.1, centrality: 0.0, combined: 0.1
 - `examples/suma.py` -- complexity: 0.1, centrality: 0.0, combined: 0.0
 - `examples/code_mode.py` -- complexity: 0.0, centrality: 0.1, combined: 0.0

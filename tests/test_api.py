@@ -55,6 +55,13 @@ def test_reject_unknown_callable():
     assert any(d.code == "TM1005" for d in result.diagnostics)
 
 
+def test_verify_accepts_source_text():
+    law = api.Law(name="sum_empty", requires="True", ensures="suma([]) == 0", proof="rfl")
+    result = api.verify(law, source="def suma(xs):\n    return sum(xs)\n")
+    assert result.status in {"verified", "toolchain_missing"}
+    assert not any(d.code == "TM2003" for d in result.diagnostics)
+
+
 def test_verify_is_structured_and_deterministic():
     law = api.Law(name="id", requires="True", ensures="True", proof="exact requires")
     first = api.verify(law)

@@ -311,11 +311,14 @@ def verify(law: Law, *, proof: str | None = None, source: str | _Path | None = N
         diagnostics.append(Diagnostic("TM2002", "law requires a non-empty `ensures` clause"))
 
     sources: dict[str, str] = {}
+    source_is_file = False
     if source is not None:
         path = _Path(source)
-        if not path.is_file():
-            diagnostics.append(Diagnostic("TM2003", f"source not found: {path}"))
-        else:
+        try:
+            source_is_file = path.is_file()
+        except OSError:
+            source_is_file = False
+        if source_is_file:
             sources[det.relative_path(path)] = det.sha256_file(path)
 
     toolchain = lean_toolchain()
@@ -345,11 +348,7 @@ def verify(law: Law, *, proof: str | None = None, source: str | _Path | None = N
         status = "unsupported"
         if source is not None:
             path = _Path(source)
-            try:
-                is_file = path.is_file()
-            except OSError:
-                is_file = False
-            if is_file:
+            if source_is_file:
                 filtered = _law_closure(path.read_text(encoding="utf-8"), law)
                 translated = (
                     translate(filtered, module=path.stem)

@@ -13,7 +13,7 @@ graph LR
 
 ## scripts (2.1)
 
-scripts groups 1 files (py) around main. Release gate: every front must pass before deploynator releases testme.
+scripts groups 1 files (py) around lean_build, main. Release gate: every front must pass before deploynator releases testme.
 
 ## src (2.2)
 
