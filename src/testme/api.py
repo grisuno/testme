@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import ast
 import functools
 import os
 import platform
@@ -26,7 +27,10 @@ __all__ = [
     "export",
     "ground",
     "help",
+    "kernel_axioms",
     "mark_tested",
+    "mine",
+    "propose",
     "report",
     "translate",
     "translate_c",
@@ -80,12 +84,14 @@ class Law:
     requires: str
     ensures: str
     proof: str | None = None
+    params: tuple[str, ...] = ()
 
     def to_json(self) -> dict[str, Any]:
         return {
             "name": self.name,
             "requires": self.requires,
             "ensures": self.ensures,
+            "params": list(self.params),
             "proof_sha256": det.sha256_text(self.proof) if self.proof is not None else None,
         }
 
@@ -179,6 +185,9 @@ def lean_toolchain() -> dict[str, str | None]:
         return str(candidate) if candidate.is_file() else None
 
     def project_dir() -> Path | None:
+        configured = os.environ.get("TESTME_LEAN_DIR")
+        if configured and (Path(configured) / "lean-toolchain").is_file():
+            return Path(configured)
         for candidate in (Path.cwd(), Path.cwd() / "Lean"):
             if (candidate / "lean-toolchain").is_file():
                 return candidate
@@ -239,6 +248,60 @@ def translate_c(source: str | Path, module: str | None = None) -> TranslationRes
     return translate_c_source(text, module=name)
 
 
+def _law_roots(law: Law) -> set[str]:
+    roots: set[str] = set()
+    for expression in (law.requires, law.ensures):
+        try:
+            tree = ast.parse(expression, mode="eval")
+        except SyntaxError:
+            continue
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
+                roots.add(node.func.id)
+    return roots
+
+
+def _law_closure(text: str, law: Law) -> str | None:
+    """Keep only the functions the law reaches; None when it needs none.
+
+    This is the PLAN's dependency cutoff: unrelated imports and test helpers
+    never enter the translation, so a law verifies the code it names.
+    """
+    roots = _law_roots(law)
+    if not roots:
+        return text
+    try:
+        tree = ast.parse(text)
+    except SyntaxError:
+        return text
+    definitions = {
+        node.name: node for node in tree.body if isinstance(node, ast.FunctionDef)
+    }
+    selected: set[str] = set()
+    stack = [name for name in roots if name in definitions]
+    if not stack:
+        return None
+    while stack:
+        name = stack.pop()
+        if name in selected:
+            continue
+        selected.add(name)
+        for node in ast.walk(definitions[name]):
+            if (
+                isinstance(node, ast.Call)
+                and isinstance(node.func, ast.Name)
+                and node.func.id in definitions
+            ):
+                stack.append(node.func.id)
+    lines = text.splitlines(keepends=True)
+    chunks = [
+        "".join(lines[node.lineno - 1:node.end_lineno])
+        for node in tree.body
+        if isinstance(node, ast.FunctionDef) and node.name in selected
+    ]
+    return "\n\n".join(chunk.rstrip("\n") for chunk in chunks) + "\n"
+
+
 def verify(law: Law, *, proof: str | None = None, source: str | Path | None = None) -> VerifyResult:
     proof_text = proof if proof is not None else law.proof
     diagnostics: list[Diagnostic] = []
@@ -269,19 +332,64 @@ def verify(law: Law, *, proof: str | None = None, source: str | Path | None = No
             )
         )
 
+    axioms: tuple[str, ...] = ()
     if any(d.code == "TM3001" for d in diagnostics):
         status = "toolchain_missing"
     elif diagnostics:
         status = "invalid"
     else:
-        diagnostics.append(
-            Diagnostic(
-                "TM3003",
-                "kernel verification is not available in this build",
-                hint="lands in M3 of PLAN.md",
-            )
-        )
+        from testme.emit import emit_law, emit_module, law_ident
+        from testme.kernel import check_source
+
+        tir: dict[str, Any] | None = None
         status = "unsupported"
+        if source is not None:
+            path = Path(source)
+            try:
+                is_file = path.is_file()
+            except OSError:
+                is_file = False
+            if is_file:
+                filtered = _law_closure(path.read_text(encoding="utf-8"), law)
+                translated = (
+                    translate(filtered, module=path.stem)
+                    if filtered is not None
+                    else None
+                )
+            else:
+                translated = translate(source)
+            if translated is None:
+                pass
+            elif not translated.ok:
+                diagnostics.extend(translated.diagnostics)
+            else:
+                tir = translated.tir
+        if not diagnostics:
+            module_lean = ""
+            if tir is not None:
+                module = emit_module(tir)
+                if not module.ok:
+                    diagnostics.extend(module.diagnostics)
+                else:
+                    module_lean = module.lean or ""
+            if not diagnostics:
+                emitted = emit_law(
+                    law,
+                    params=law.params,
+                    tir=tir,
+                    proof=proof_text,
+                    include_header=tir is None,
+                )
+                if not emitted.ok:
+                    diagnostics.extend(emitted.diagnostics)
+                else:
+                    kernel = check_source(
+                        module_lean + (emitted.lean or ""),
+                        theorem=f"TestmeLaws.«{law_ident(law.name)}»",
+                    )
+                    status = kernel.status
+                    axioms = kernel.axioms
+                    diagnostics.extend(kernel.diagnostics)
 
     lean_version = toolchain["version"] or "unavailable"
     receipt: dict[str, Any] = {
@@ -301,7 +409,7 @@ def verify(law: Law, *, proof: str | None = None, source: str | Path | None = No
             "lake": toolchain["lake"] is not None,
             "python": platform.python_version(),
         },
-        "axioms": [],
+        "axioms": list(axioms),
         "diagnostics": [diagnostic.to_json() for diagnostic in diagnostics],
     }
     receipt["result_sha256"] = det.sha256_text(
@@ -329,10 +437,35 @@ def check_axioms(lean_src: str, filename: str = "<lean>") -> AxiomReport:
     return audit_lean_source(lean_src, filename=filename)
 
 
+def propose(path: str | Path, *, write: bool = False):
+    """Propose `@law` decorators as a diff; never silently rewrites a test body."""
+    from testme.propose import propose_file
+
+    return propose_file(path, write=write)
+
+
+def mine(target: str | Path, *, timeout_s: int = 120):
+    """Mine a ReadMenator graph (or a directory through the CLI) into law candidates."""
+    from testme.mine import mine as mine_target
+
+    return mine_target(target, timeout_s=timeout_s)
+
+
+def kernel_axioms(lean_src: str, *, names: tuple[str, ...] | None = None):
+    """Audit the axioms of every theorem with the kernel, per declaration."""
+    from testme.kernel import audit_declarations
+
+    return audit_declarations(lean_src, names=names)
+
+
 def ground(builtin: str, n: int = 1000, seed: int = 0) -> GroundingReport:
     from testme.grounding import LEAN_EVALUATORS, ground_builtin
+    from testme.kernel import find_lake, lean_project_dir
 
-    return ground_builtin(builtin, n=n, seed=seed, lean_evaluator=LEAN_EVALUATORS.get(builtin))
+    evaluator = LEAN_EVALUATORS.get(builtin)
+    if evaluator is not None and (find_lake() is None or lean_project_dir() is None):
+        evaluator = None
+    return ground_builtin(builtin, n=n, seed=seed, lean_evaluator=evaluator)
 
 
 class _Cache:
@@ -433,6 +566,21 @@ _HELP: dict[str, dict[str, Any]] = {
         "signature": "tm.check_axioms(lean_src) -> AxiomReport",
         "summary": "Audit Lean source for forbidden axioms and escape hatches.",
         "example": "tm.emit(tm.check_axioms('theorem t : True := by trivial').to_json())",
+    },
+    "kernel_axioms": {
+        "signature": "tm.kernel_axioms(lean_src, names=None) -> DeclarationReport",
+        "summary": "Ask the kernel for the axioms of each theorem; authoritative over the regex.",
+        "example": "tm.emit(tm.kernel_axioms('theorem t : True := by trivial').to_json())",
+    },
+    "mine": {
+        "signature": "tm.mine(target, timeout_s=120) -> MiningReport",
+        "summary": "Mine a ReadMenator graph into pure law candidates with tests and closure.",
+        "example": "tm.emit(tm.mine('graph.json').to_json())",
+    },
+    "propose": {
+        "signature": "tm.propose(path, write=False) -> ProposalReport",
+        "summary": "Propose @law decorators for existing tests as a diff; the body is never rewritten.",
+        "example": "tm.emit(tm.propose('tests/test_suma.py').to_json())",
     },
     "ground": {
         "signature": "tm.ground(builtin, n=1000, seed=0) -> GroundingReport",

@@ -165,3 +165,9 @@ cython_debug/
 .testme/
 .lake/
 .readmenator_cache/
+
+# Generated ReadMenator artifacts (keep local copies out of git)
+*.mp4
+readmenator-maps/
+readmenator-graphrag/
+readmenator-apidocs/

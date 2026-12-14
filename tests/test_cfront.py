@@ -81,6 +81,14 @@ def test_has_at_lowers_identically():
     assert c.lean == py.lean
 
 
+def test_wide_unsigned_is_typed_and_wrapped():
+    result = tm.translate_c("unsigned int f(unsigned int x) { return x + 1; }")
+    assert result.ok, result.diagnostics
+    body = result.tir["functions"][0]["body"]
+    assert body[0]["value"]["k"] == "cast"
+    assert body[1]["value"]["k"] == "cast"
+
+
 def test_emit_rejects_floats():
     result = tm.translate("def f(x: float) -> float:\n    return x + 1.5\n")
     assert result.ok
@@ -94,7 +102,7 @@ def test_emit_rejects_loops_for_now():
     assert result.ok
     emitted = emit_module(result.tir)
     assert not emitted.ok
-    assert any("for" in d.message for d in emitted.diagnostics)
+    assert emitted.diagnostics[0].code == "TM1003"
 
 
 def test_prefix_separates_the_two_sides():

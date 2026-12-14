@@ -34,10 +34,29 @@ def pytest_unconfigure(config: pytest.Config) -> None:
         os.environ.pop(VERIFY_ENV, None)
 
 
+@pytest.hookimpl(hookwrapper=True)
+def pytest_runtest_makereport(item: pytest.Item, call: pytest.CallInfo) -> object:
+    outcome = yield
+    report = outcome.get_result()
+    setattr(item, f"rep_{report.when}", report)
+
+
+def _verified_law_this_session(session: pytest.Session) -> bool:
+    for item in getattr(session, "items", ()):
+        if item.get_closest_marker("laws") is None:
+            continue
+        report = getattr(item, "rep_call", None)
+        if report is not None and report.passed:
+            return True
+    return False
+
+
 def pytest_sessionfinish(session: pytest.Session, exitstatus: int) -> None:
     if not session.config.getoption("--testme"):
         return
     if int(exitstatus) != 0:
+        return
+    if not _verified_law_this_session(session):
         return
     from testme import api
 

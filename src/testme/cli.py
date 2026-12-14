@@ -20,6 +20,7 @@ _STATUS_EXIT = {
     "unsupported": EXIT_UNSUPPORTED,
     "invalid": EXIT_UNSUPPORTED,
     "toolchain_missing": EXIT_TOOLCHAIN,
+    "exhausted": EXIT_SANDBOX,
 }
 
 
@@ -54,8 +55,14 @@ def _cmd_verify(args: argparse.Namespace) -> int:
     proof = args.proof
     if args.proof_file:
         proof = Path(args.proof_file).read_text(encoding="utf-8")
-    law = api.Law(name=args.name, requires=args.requires, ensures=args.ensures)
-    result = api.verify(law, proof=proof, source=args.source)
+    law = api.Law(
+        name=args.name,
+        requires=args.requires,
+        ensures=args.ensures,
+        proof=proof,
+        params=tuple(args.param or ()),
+    )
+    result = api.verify(law, source=args.source)
     print(det.canonical_json(result.to_json()))
     return _STATUS_EXIT.get(result.status, EXIT_FAILED)
 
@@ -80,10 +87,30 @@ def _cmd_audit(args: argparse.Namespace) -> int:
     if path.suffix == ".json":
         data = json.loads(path.read_text(encoding="utf-8"))
         report = audit.audit_axioms(data.get("axioms", []))
+    elif args.kernel:
+        kernel_report = api.kernel_axioms(path.read_text(encoding="utf-8"))
+        print(det.canonical_json(kernel_report.to_json()))
+        return kernel_report.exit_code
     else:
         report = audit.audit_lean_source(path.read_text(encoding="utf-8"), filename=str(path))
     print(det.canonical_json(report.to_json()))
     return EXIT_OK if report.ok else EXIT_UNSUPPORTED
+
+
+def _cmd_propose(args: argparse.Namespace) -> int:
+    report = api.propose(args.path, write=args.write)
+    print(det.canonical_json(report.to_json()))
+    return EXIT_OK if report.ok else EXIT_UNSUPPORTED
+
+
+def _cmd_mine(args: argparse.Namespace) -> int:
+    report = api.mine(args.path, timeout_s=args.timeout)
+    print(det.canonical_json(report.to_json()))
+    if report.ok:
+        return EXIT_OK
+    if any(diagnostic.code == "TM7001" for diagnostic in report.diagnostics):
+        return EXIT_TOOLCHAIN
+    return EXIT_UNSUPPORTED
 
 
 def _cmd_ground(args: argparse.Namespace) -> int:
@@ -136,6 +163,7 @@ def build_parser() -> argparse.ArgumentParser:
     verify.add_argument("--requires", required=True)
     verify.add_argument("--ensures", required=True)
     verify.add_argument("--name", default="cli_law")
+    verify.add_argument("--param", action="append", help="a universally quantified variable")
     verify.add_argument("--proof")
     verify.add_argument("--proof-file")
     verify.add_argument("--source")
@@ -148,7 +176,22 @@ def build_parser() -> argparse.ArgumentParser:
 
     audit = subparsers.add_parser("audit", help="audit a Lean source file or a receipt JSON")
     audit.add_argument("path")
+    audit.add_argument(
+        "--kernel",
+        action="store_true",
+        help="ask the kernel for the axioms of each theorem instead of the regex preflight",
+    )
     audit.set_defaults(handler=_cmd_audit)
+
+    propose = subparsers.add_parser("propose", help="propose @law decorators as a diff")
+    propose.add_argument("path")
+    propose.add_argument("--write", action="store_true", help="apply the insertions to the file")
+    propose.set_defaults(handler=_cmd_propose)
+
+    mine = subparsers.add_parser("mine", help="mine a ReadMenator graph into law candidates")
+    mine.add_argument("path", help="a directory to analyze or an existing graph.json")
+    mine.add_argument("--timeout", type=int, default=120)
+    mine.set_defaults(handler=_cmd_mine)
 
     ground = subparsers.add_parser("ground", help="run the differential grounding harness")
     ground.add_argument("builtin")

@@ -97,7 +97,6 @@ FORBIDDEN_NODES: tuple[tuple[type[ast.AST], str, str], ...] = (
     (ast.With, "TM1001", "context managers are not supported in v1"),
     (ast.Try, "TM1005", "try/except is not supported yet"),
     (ast.Raise, "TM1005", "explicit raise is not supported yet"),
-    (ast.While, "TM1001", "while loops are not supported yet"),
     (ast.Match, "TM1001", "match statements are not supported"),
     (ast.Delete, "TM1002", "deletion mutates state"),
     (ast.Break, "TM1001", "break is not supported"),
@@ -198,9 +197,9 @@ def _check_function(node: ast.FunctionDef, defined: set[str], filename: str) -> 
     local_names = {
         arg.arg for arg in [*args.posonlyargs, *args.args, *args.kwonlyargs]
     }
-    decorator_ids = {id(decorator) for decorator in node.decorator_list}
+    body_nodes = [child for statement in node.body for child in ast.walk(statement)]
 
-    for child in ast.walk(node):
+    for child in body_nodes:
         if isinstance(child, (ast.FunctionDef, ast.Lambda)) and child is not node:
             diagnostics.append(
                 _diagnostic(filename, child, "TM1001", "nested functions are not supported")
@@ -208,11 +207,16 @@ def _check_function(node: ast.FunctionDef, defined: set[str], filename: str) -> 
         for forbidden_type, code, message in FORBIDDEN_NODES:
             if isinstance(child, forbidden_type):
                 diagnostics.append(_diagnostic(filename, child, code, message))
-        if isinstance(child, ast.Call) and id(child) not in decorator_ids:
+        if isinstance(child, ast.Call):
             diagnostics.extend(_check_call(child, defined, local_names, filename))
         if isinstance(child, ast.Attribute) and child.attr.startswith("_"):
             diagnostics.append(
                 _diagnostic(filename, child, "TM1002", "private or dunder attribute access is not allowed")
+            )
+        if isinstance(child, (ast.For, ast.While)) and child.orelse:
+            diagnostics.append(
+                _diagnostic(filename, child, "TM1001", "loop else clauses are not supported",
+                            hint="move the else branch after the loop")
             )
         if isinstance(child, (ast.Assign, ast.AugAssign, ast.AnnAssign)):
             targets = child.targets if isinstance(child, ast.Assign) else [child.target]
@@ -310,14 +314,18 @@ def _expr(node: ast.expr) -> dict[str, Any]:
         }
     if isinstance(node, ast.Call):
         func = node.func
-        if isinstance(func, ast.Name):
-            target: dict[str, Any] = (
-                {"k": "builtin", "name": func.id}
-                if func.id in PURE_BUILTINS
-                else {"k": "var", "name": func.id}
-            )
-        else:
-            target = {"k": "attr", "value": _expr(func.value), "name": func.attr}
+        if isinstance(func, ast.Name) and func.id in PURE_BUILTINS:
+            return {
+                "k": "builtin",
+                "name": func.id,
+                "args": [_expr(arg) for arg in node.args],
+                "kwargs": {keyword.arg: _expr(keyword.value) for keyword in node.keywords},
+            }
+        target: dict[str, Any] = (
+            {"k": "var", "name": func.id}
+            if isinstance(func, ast.Name)
+            else {"k": "attr", "value": _expr(func.value), "name": func.attr}
+        )
         return {
             "k": "call",
             "fn": target,
@@ -377,6 +385,12 @@ def _statement(node: ast.stmt) -> dict[str, Any] | None:
             "body": [item for statement in node.body if (item := _statement(statement)) is not None],
             "orelse": [item for statement in node.orelse if (item := _statement(statement)) is not None],
         }
+    if isinstance(node, ast.While):
+        return {
+            "k": "while",
+            "test": _expr(node.test),
+            "body": [item for statement in node.body if (item := _statement(statement)) is not None],
+        }
     if isinstance(node, ast.For):
         return {
             "k": "for",
@@ -410,6 +424,68 @@ def _function(node: ast.FunctionDef) -> dict[str, Any]:
         "decorators": [ast.unparse(decorator) for decorator in node.decorator_list],
         "body": body,
     }
+
+
+def _rewrite_builtins(node: Any, names: frozenset[str]) -> Any:
+    if isinstance(node, list):
+        return [_rewrite_builtins(item, names) for item in node]
+    if not isinstance(node, dict):
+        return node
+    if (
+        node.get("k") == "call"
+        and node.get("fn", {}).get("k") == "var"
+        and node["fn"].get("name") in names
+    ):
+        return {
+            "k": "builtin",
+            "name": node["fn"]["name"],
+            "args": [_rewrite_builtins(arg, names) for arg in node.get("args", [])],
+            "kwargs": {
+                key: _rewrite_builtins(value, names)
+                for key, value in (node.get("kwargs") or {}).items()
+            },
+        }
+    return {key: _rewrite_builtins(value, names) for key, value in node.items()}
+
+
+def translate_expression(
+    source: str,
+    *,
+    defined: frozenset[str] = frozenset(),
+    variables: frozenset[str] = frozenset(),
+    builtins: frozenset[str] = frozenset(),
+    filename: str = "<expression>",
+) -> tuple[dict[str, Any] | None, tuple[Diagnostic, ...]]:
+    """Parse one Python expression into TIR, or reject it with diagnostics.
+
+    `defined` names the callables of the enclosing module and `variables` the
+    bound parameters, so an unknown callable is rejected instead of emitted as
+    a free Lean identifier.
+    """
+    try:
+        tree = ast.parse(source, mode="eval", filename=filename)
+    except SyntaxError as exc:
+        return None, (
+            Diagnostic(
+                "TM1000",
+                f"syntax error: {exc.msg}",
+                Location(filename, exc.lineno or 1, exc.offset or 0),
+            ),
+        )
+    diagnostics: list[Diagnostic] = []
+    allowed = set(defined) | set(builtins)
+    for child in ast.walk(tree):
+        if isinstance(child, ast.Call):
+            diagnostics.extend(_check_call(child, allowed, set(variables), filename))
+        elif isinstance(child, ast.Lambda):
+            diagnostics.append(_diagnostic(filename, child, "TM1001", "lambdas are not supported in v1"))
+    if diagnostics:
+        return None, _dedupe(diagnostics)
+    try:
+        expression = _expr(tree.body)
+    except (TypeError, KeyError) as exc:
+        return None, (Diagnostic("TM1004", f"unsupported expression: {exc}"),)
+    return _rewrite_builtins(expression, builtins), ()
 
 
 def translate_source(source: str, module: str = "<string>", filename: str | None = None) -> TranslationResult:

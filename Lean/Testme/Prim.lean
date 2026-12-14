@@ -101,6 +101,14 @@ where
     | [], sub => sub == []
     | c :: rest, sub => sub.isPrefixOf (c :: rest) || isInfix rest sub
 
+/-- C integer conversion: wrap an integer to `bits` two's-complement bits. -/
+def wrap (bits : Nat) (signed : Bool) : Value → Value
+  | Value.int i =>
+    let m := Int.emod i ((2 : Int) ^ bits)
+    if signed && m ≥ (2 : Int) ^ (bits - 1) then Value.int (m - (2 : Int) ^ bits)
+    else Value.int m
+  | v => v
+
 end Value
 
 -- Structural equality that the kernel reduces: the derived `BEq` instance
@@ -122,6 +130,23 @@ def beqList : List Value → List Value → Bool
   | [], [] => true
   | x :: xs, y :: ys => Value.beq x y && beqList xs ys
   | _, _ => false
+end
+
+mutual
+/-- Structural equality is reflexive, so proofs can close `beq x x = true`. -/
+theorem Value.beq_refl : ∀ v : Value, Value.beq v v = true
+  | .none => rfl
+  | .bool _ => by simp [Value.beq]
+  | .int _ => by simp [Value.beq]
+  | .str _ => by simp [Value.beq]
+  | .bytes _ => by simp [Value.beq]
+  | .tuple xs => by simpa [Value.beq] using beqList_refl xs
+  | .list xs => by simpa [Value.beq] using beqList_refl xs
+  | .dict xs => by simpa [Value.beq] using beqList_refl xs
+  | .fset xs => by simpa [Value.beq] using beqList_refl xs
+theorem beqList_refl : ∀ xs : List Value, beqList xs xs = true
+  | [] => rfl
+  | x :: xs => by simp [beqList, Value.beq_refl x, beqList_refl xs]
 end
 
 /-- The class of a Python exception, as a number (its constructor). -/

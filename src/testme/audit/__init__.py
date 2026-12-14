@@ -8,6 +8,29 @@ from testme.api import Diagnostic, Location
 
 ALLOWED_AXIOMS = frozenset({"propext", "Classical.choice", "Quot.sound"})
 
+PROOF_ESCAPE = re.compile(
+    r"^\s*(?:#|(?:import|namespace|section|end|theorem|lemma|axiom|def|instance|"
+    r"macro|syntax|elab|notation|attribute|open|set_option|mutual)\b)",
+    re.MULTILINE,
+)
+
+
+def audit_proof(proof: str, filename: str = "<proof>") -> tuple[Diagnostic, ...]:
+    """Reject command-level escapes in a proof: it may only contain tactics."""
+    findings: list[Diagnostic] = []
+    for match in PROOF_ESCAPE.finditer(proof):
+        line = proof.count("\n", 0, match.start()) + 1
+        column = match.start() - proof.rfind("\n", 0, match.start())
+        findings.append(
+            Diagnostic(
+                "TM5010",
+                "a proof may only contain tactics, not commands",
+                Location(filename, line, column),
+                hint="move declarations to the translator; the proof file cannot redeclare the goal",
+            )
+        )
+    return tuple(findings)
+
 FORBIDDEN_PATTERNS: tuple[tuple[re.Pattern[str], str, str], ...] = (
     (re.compile(r"\bsorry\b"), "TM5001", "`sorry` is forbidden"),
     (re.compile(r"\bnative_decide\b"), "TM5002", "`native_decide` is forbidden"),

@@ -4,8 +4,11 @@ The subset is closed and explicit. It takes scalar parameters (`int`,
 `long long`, `double` as an opaque value, `bool`) and string parameters
 (`const char *`, modeled as a list of characters), local variables,
 `if`/`else`, `return`, calls to functions defined in the same file, arithmetic
-and comparisons. Character literals are one-character strings (char
-arithmetic is not modeled). Pointers are opaque strings: no indexing, no
+and comparisons. Integer expressions follow C's promotion and conversion
+rules: unsigned operations wrap at their width (modelled with `Value.wrap`),
+while signed arithmetic stays exact, a refinement of C's undefined overflow.
+Character literals are one-character strings (char arithmetic is not
+modeled). Pointers are opaque strings: no indexing, no
 arithmetic on them, and `strchr`/`strcmp` are only accepted in the idioms
 `strchr(s, c) != NULL`, `strchr(s, c) == NULL`, `strcmp(a, b) == 0` and
 `strcmp(a, b) != 0`, which are modeled as containment and equality.
@@ -488,15 +491,21 @@ class _Parser:
     def primary(self) -> dict:
         token = self.next()
         if token.kind == "num":
-            text = token.text.lower().rstrip("ul")
+            low = token.text.lower()
+            digits = low.rstrip("ul")
+            suffix = low[len(digits):]
             try:
-                if "0x" in text:
-                    return {"k": "const", "pytype": "int", "value": int(text, 16)}
-                if "." in text or "e" in text:
-                    return {"k": "const", "pytype": "float", "value": float(text)}
-                return {"k": "const", "pytype": "int", "value": int(text)}
+                if "0x" in digits:
+                    value = int(digits, 16)
+                elif "." in digits or "e" in digits:
+                    return {"k": "const", "pytype": "float", "value": float(digits)}
+                else:
+                    value = int(digits)
             except ValueError:
                 raise _Reject(f"bad number {token.text!r} at line {token.line}") from None
+            return {"k": "const", "pytype": "int", "value": value,
+                    "hex": digits.startswith("0x"), "unsigned_suffix": "u" in suffix,
+                    "long_suffix": "l" in suffix}
         if token.kind == "str":
             return {"k": "const", "pytype": "str", "value": token.text}
         if token.kind == "char":
@@ -573,13 +582,249 @@ def _strcmp_idiom(op: str, left: dict, right: dict) -> dict:
             "ops": ["eq" if op == "==" else "noteq"], "comparators": [right]}
 
 
-def _def(name: str, ret: str, params: list[dict], body: list[dict]) -> dict:
+_TYPES: dict[str, tuple[int, bool] | None] = {
+    "bool": (8, True),
+    "_Bool": (8, True),
+    "char": (8, True),
+    "signed char": (8, True),
+    "unsigned char": (8, False),
+    "short": (16, True),
+    "unsigned short": (16, False),
+    "int": (32, True),
+    "unsigned int": (32, False),
+    "unsigned": (32, False),
+    "long": (64, True),
+    "unsigned long": (64, False),
+    "long long": (64, True),
+    "unsigned long long": (64, False),
+    "size_t": (64, False),
+    "ssize_t": (64, True),
+    "int8_t": (8, True),
+    "uint8_t": (8, False),
+    "int16_t": (16, True),
+    "uint16_t": (16, False),
+    "int32_t": (32, True),
+    "uint32_t": (32, False),
+    "int64_t": (64, True),
+    "uint64_t": (64, False),
+    "double": None,
+    "float": None,
+}
+
+
+def _promote(spec: tuple[int, bool]) -> tuple[int, bool]:
+    """C integer promotion: anything narrower than int becomes int."""
+    return (32, True) if spec[0] < 32 else spec
+
+
+def _common(a: tuple[int, bool], b: tuple[int, bool]) -> tuple[int, bool]:
+    """Usual arithmetic conversions on two promoted types."""
+    a, b = _promote(a), _promote(b)
+    if a[0] < b[0]:
+        a, b = b, a
+    if a[0] == b[0]:
+        return (a[0], a[1] and b[1])
+    return a
+
+
+def _literal_type(node: dict) -> tuple[int, bool]:
+    value = node["value"]
+    if node.get("unsigned_suffix"):
+        if value < 2**32 and not node.get("long_suffix"):
+            return (32, False)
+        if value < 2**64:
+            return (64, False)
+        raise _Reject(f"integer literal {value} does not fit in 64 bits")
+    if node.get("long_suffix"):
+        if value < 2**63:
+            return (64, True)
+        raise _Reject(f"signed integer literal {value} does not fit in 64 bits",
+                      hint="add a u suffix to make it unsigned")
+    if node.get("hex"):
+        if value < 2**31:
+            return (32, True)
+        if value < 2**32:
+            return (32, False)
+        if value < 2**63:
+            return (64, True)
+        if value < 2**64:
+            return (64, False)
+        raise _Reject(f"integer literal {value} does not fit in 64 bits")
+    if value < 2**31:
+        return (32, True)
+    if value < 2**63:
+        return (64, True)
+    raise _Reject(f"decimal integer literal {value} does not fit in a signed type",
+                  hint="add a u suffix to make it unsigned")
+
+
+def _cast(bits: int, signed: bool, value: dict) -> dict:
+    return {"k": "cast", "bits": bits, "signed": signed, "value": value}
+
+
+def _convert(value: dict, frm: tuple[int, bool], to: tuple[int, bool]) -> dict:
+    """C conversion of an expression from type `frm` to type `to`.
+
+    Unsigned targets wrap (well defined in C). Signed targets reinterpret an
+    unsigned source and wrap narrower values (what gcc/clang do for the
+    implementation-defined cases). Widening signed conversions stay exact.
+    """
+    if frm == to:
+        return value
+    if not to[1]:
+        return _cast(to[0], False, value)
+    if not frm[1] or to[0] < frm[0]:
+        return _cast(to[0], True, value)
+    return value
+
+
+def _type_expr(expr: dict, env: dict[str, tuple[int, bool] | None],
+               sigs: dict[str, tuple[tuple[int, bool] | None, list]]) -> tuple[dict, tuple[int, bool] | None]:
+    """Annotate `expr` with the C conversions the model needs; return (node, type)."""
+    k = expr.get("k")
+    if k == "const":
+        if expr.get("pytype") == "int":
+            return expr, _literal_type(expr)
+        if expr.get("pytype") == "bool":
+            return expr, (8, True)
+        return expr, None
+    if k == "var":
+        if expr["name"] not in env:
+            raise _Reject(f"unknown variable {expr['name']!r}")
+        return expr, env[expr["name"]]
+    if k == "binop":
+        left, lt = _type_expr(expr["left"], env, sigs)
+        right, rt = _type_expr(expr["right"], env, sigs)
+        if lt is None or rt is None:
+            return {"k": "binop", "op": expr["op"], "left": left, "right": right}, None
+        common = _common(lt, rt)
+        node = {
+            "k": "binop",
+            "op": expr["op"],
+            "left": _convert(left, _promote(lt), common),
+            "right": _convert(right, _promote(rt), common),
+        }
+        if not common[1]:
+            node = _cast(common[0], False, node)
+        return node, common
+    if k == "unop":
+        operand, t = _type_expr(expr["operand"], env, sigs)
+        node = {"k": "unop", "op": expr["op"], "operand": operand}
+        if expr["op"] == "not":
+            return node, None
+        if expr["op"] == "uadd":
+            return node, t
+        if t is None:
+            return node, None
+        if not t[1]:
+            return _cast(t[0], False, node), t
+        return node, t
+    if k == "compare":
+        left, lt = _type_expr(expr["left"], env, sigs)
+        comparators = []
+        for comparator in expr["comparators"]:
+            right, rt = _type_expr(comparator, env, sigs)
+            if lt is not None and rt is not None:
+                common = _common(lt, rt)
+                left = _convert(left, _promote(lt), common)
+                right = _convert(right, _promote(rt), common)
+                lt = common
+            comparators.append(right)
+        return {"k": "compare", "left": left, "ops": list(expr["ops"]),
+                "comparators": comparators}, None
+    if k == "cboolop":
+        values = [_type_expr(value, env, sigs)[0] for value in expr["values"]]
+        return {"k": "cboolop", "op": expr["op"], "values": values}, None
+    if k == "call":
+        fn = expr.get("fn", {})
+        name = fn.get("name") if fn.get("k") == "var" else None
+        args = [_type_expr(arg, env, sigs)[0] for arg in expr["args"]]
+        node = {"k": "call", "fn": fn, "args": args, "kwargs": expr.get("kwargs") or {}}
+        sig = sigs.get(name) if name is not None else None
+        return node, (sig[0] if sig is not None else None)
+    if k == "builtin":
+        args = [_type_expr(arg, env, sigs)[0] for arg in expr["args"]]
+        node = {"k": "builtin", "name": expr["name"], "args": args}
+        if expr["name"] == "strlen":
+            return node, (64, False)
+        if expr["name"] == "strcmp":
+            return node, (32, True)
+        return node, None
+    return expr, None
+
+
+def _convert_body(body: list[dict], env: dict[str, tuple[int, bool] | None],
+                  ret_type: tuple[int, bool] | None,
+                  sigs: dict[str, tuple[tuple[int, bool] | None, list]]) -> list[dict]:
+    out = []
+    for statement in body:
+        k = statement.get("k")
+        if k == "block":
+            out.extend(_convert_body(statement["body"], env, ret_type, sigs))
+        elif k == "let":
+            annotation = statement.get("annotation")
+            if annotation:
+                env[statement["name"]] = _TYPES.get(annotation)
+            target = _TYPES.get(annotation) if annotation else env.get(statement["name"])
+            value, vt = _type_expr(statement["value"], env, sigs)
+            if target is not None and vt is not None:
+                value = _convert(value, vt, target)
+            out.append(dict(statement, value=value))
+        elif k == "augassign":
+            target = env.get(statement["name"])
+            value, _ = _type_expr(statement["value"], env, sigs)
+            combined = {"k": "binop", "op": statement["op"],
+                        "left": {"k": "var", "name": statement["name"]},
+                        "right": value}
+            combined, ct = _type_expr(combined, env, sigs)
+            if target is not None and ct is not None:
+                combined = _convert(combined, ct, target)
+            out.append({"k": "let", "name": statement["name"], "value": combined})
+        elif k == "return":
+            value, vt = _type_expr(statement["value"], env, sigs)
+            if ret_type is not None and vt is not None:
+                value = _convert(value, vt, ret_type)
+            out.append(dict(statement, value=value))
+        elif k == "if":
+            test, _ = _type_expr(statement["test"], env, sigs)
+            out.append(dict(statement, test=test,
+                            body=_convert_body(statement["body"], dict(env), ret_type, sigs),
+                            orelse=_convert_body(statement["orelse"], dict(env), ret_type, sigs)))
+        elif k == "while":
+            test, _ = _type_expr(statement["test"], env, sigs)
+            out.append(dict(statement, test=test,
+                            body=_convert_body(statement["body"], dict(env), ret_type, sigs)))
+        elif k == "callstmt":
+            call, _ = _type_expr(statement["call"], env, sigs)
+            out.append(dict(statement, call=call))
+        else:
+            out.append(statement)
+    return out
+
+
+def _def(name: str, ret: str, params: list[dict], body: list[dict],
+         sigs: dict[str, tuple[tuple[int, bool] | None, list]]) -> dict:
+    cleaned = _clean(body)
+    pre: list[dict] = []
+    env: dict[str, tuple[int, bool] | None] = {}
+    for param in params:
+        spec = _TYPES.get(param["ctype"])
+        env[param["name"]] = spec
+        if spec is not None and (not spec[1] or spec[0] < 32):
+            pre.append(
+                {
+                    "k": "let",
+                    "name": param["name"],
+                    "value": _cast(spec[0], spec[1], {"k": "var", "name": param["name"]}),
+                }
+            )
+    cleaned = _convert_body(cleaned, env, _TYPES.get(ret), sigs)
     return {
         "k": "def",
         "name": name,
         "params": [p["name"] for p in params],
         "decorators": [],
-        "body": _clean(body),
+        "body": pre + cleaned,
     }
 
 
@@ -604,8 +849,18 @@ def translate_source(source: str, module: str = "<string>",
         return TranslationResult(
             ok=False, module=module, functions=(), tir=None,
             diagnostics=(Diagnostic("TM1100", exc.message, hint=exc.hint),))
-    defs = [_def(fn["name"], fn["return"], fn["params"], fn["body"])
-            for fn in functions]
+    sigs = {
+        fn["name"]: (_TYPES.get(fn["return"]),
+                     [_TYPES.get(p["ctype"]) for p in fn["params"]])
+        for fn in functions
+    }
+    try:
+        defs = [_def(fn["name"], fn["return"], fn["params"], fn["body"], sigs)
+                for fn in functions]
+    except _Reject as exc:
+        return TranslationResult(
+            ok=False, module=module, functions=(), tir=None,
+            diagnostics=(Diagnostic("TM1100", exc.message, hint=exc.hint),))
     tir = {
         "schema": "testme.tir/v1",
         "module": module,

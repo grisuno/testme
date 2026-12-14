@@ -56,10 +56,10 @@ def test_reject_unknown_callable():
 
 
 def test_verify_is_structured_and_deterministic():
-    law = api.Law(name="id", requires="True", ensures="x == x", proof="by rfl")
+    law = api.Law(name="id", requires="True", ensures="True", proof="exact requires")
     first = api.verify(law)
     second = api.verify(law)
-    assert first.status in {"toolchain_missing", "unsupported", "verified"}
+    assert first.status in {"toolchain_missing", "verified"}
     assert first.receipt["schema"] == det.RECEIPT_SCHEMA
     assert first.receipt["status"] == first.status
     assert first.receipt["result_sha256"]
@@ -67,7 +67,7 @@ def test_verify_is_structured_and_deterministic():
 
 
 def test_receipt_shape_matches_schema_contract():
-    receipt = api.verify(api.Law(name="id", requires="True", ensures="x == x", proof="by rfl")).receipt
+    receipt = api.verify(api.Law(name="id", requires="True", ensures="True", proof="exact requires")).receipt
     required = {
         "schema",
         "status",
@@ -105,3 +105,8 @@ def test_help_topics():
     assert "translate" in api.help()["sdk"]
     assert api.help("translate")["signature"].startswith("tm.translate")
     assert api.help("nope")["error"]["code"] == "TM0001"
+
+
+def test_verify_rejects_vacuous_requires():
+    result = api.verify(api.Law(name="id", requires="False", ensures="True", proof="exact requires"))
+    assert any(d.code == "TM5011" for d in result.diagnostics)

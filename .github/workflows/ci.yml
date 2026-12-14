@@ -30,3 +30,12 @@ jobs:
       - name: Build Lean
         working-directory: Lean
         run: ~/.elan/bin/lake build
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Install testme
+        run: python -m pip install -e ".[dev]"
+      - name: Kernel axiom audit per declaration
+        run: python -m testme audit --kernel tests/fixtures/lean/Audit.lean
+      - name: Differential grounding against the Lean model
+        run: python -m pytest tests/test_grounding.py

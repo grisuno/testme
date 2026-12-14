@@ -1,0 +1,88 @@
+{
+  "nodes": [
+    {
+      "id": "suma.py",
+      "label": "suma.py",
+      "kind": "module",
+      "language": "py",
+      "doc": "",
+      "symbols": [
+        {
+          "name": "suma",
+          "kind": "function",
+          "line": 4,
+          "doc": "",
+          "signature": "def suma(xs)"
+        },
+        {
+          "name": "test_suma_append",
+          "kind": "function",
+          "line": 12,
+          "doc": "",
+          "signature": "def test_suma_append(l, r)"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "suma.py",
+      "target": "testme",
+      "relation": "imports",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "suma.py::suma",
+      "target": "suma.py::sum",
+      "relation": "calls",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "suma.py::test_suma_append",
+      "target": "suma.py::law",
+      "relation": "calls",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "suma.py::test_suma_append",
+      "target": "suma.py::suma",
+      "relation": "calls",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "suma.py::test_suma_append",
+      "target": "suma.py::suma",
+      "relation": "calls",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "suma.py::test_suma_append",
+      "target": "suma.py::suma",
+      "relation": "calls",
+      "confidence": "EXTRACTED"
+    }
+  ],
+  "metadata": {
+    "file_count": 1,
+    "symbol_count": 2,
+    "import_count": 6,
+    "resolved_import_count": 0
+  },
+  "analysis": {
+    "god_nodes": [
+      {
+        "node_id": "suma.py",
+        "score": 0.2
+      }
+    ],
+    "communities": [],
+    "surprising_connections": [],
+    "suggested_questions": [
+      "What does suma.py depend on, and what depends on it? (0 connections)",
+      "What is the overall architecture of this codebase?"
+    ]
+  },
+  "concepts": [],
+  "concept_relations": [],
+  "dialectic_questions": []
+}

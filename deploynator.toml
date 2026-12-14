@@ -1,3 +1,9 @@
 [project]
 name = "testme"
 version_file = "pyproject.toml"
+
+[tests]
+commands = [
+  "python -m pytest -q",
+  "python scripts/release_gate.py",
+]

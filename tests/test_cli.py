@@ -31,10 +31,10 @@ def test_translate_rejected(tmp_path, capsys):
 
 
 def test_verify_prints_receipt(capsys):
-    code = main(["verify", "--requires", "True", "--ensures", "x == x", "--proof", "by rfl"])
+    code = main(["verify", "--requires", "True", "--ensures", "True", "--proof", "exact requires"])
     payload = json.loads(capsys.readouterr().out)
     assert payload["receipt"]["schema"] == "testme.receipt/v1"
-    assert code in {2, 3}
+    assert code in {0, 3}
 
 
 def test_audit_lean(tmp_path, capsys):
@@ -55,3 +55,14 @@ def test_cache_stats(tmp_path, monkeypatch, capsys):
     monkeypatch.setenv("TESTME_CACHE_DIR", str(tmp_path / "cache"))
     assert main(["cache", "stats"]) == 0
     assert json.loads(capsys.readouterr().out) == {"entries": 0, "bytes": 0}
+
+
+def test_receipt_is_identical_across_cli_and_api(capsys):
+    from testme import api
+
+    law = api.Law(name="id", requires="True", ensures="True", proof="exact requires")
+    direct = api.verify(law)
+    code = main(["verify", "--name", "id", "--requires", "True", "--ensures", "True", "--proof", "exact requires"])
+    payload = json.loads(capsys.readouterr().out)
+    assert code in {0, 3}
+    assert payload["receipt"] == direct.receipt
