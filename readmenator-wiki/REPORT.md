@@ -9,7 +9,7 @@ Every edge is tagged. Extracted means parsed from source; inferred means derived
 | Confidence | Count | Meaning |
 |------------|-------|---------|
 | EXTRACTED | 41 | Resolved import edges parsed from source |
-| EXTRACTED | 213 | Raw import statements (may include externals) |
+| EXTRACTED | 214 | Raw import statements (may include externals) |
 | INFERRED | 5 | Surprising cross-community bridges |
 | AMBIGUOUS | 0 | No uncertain edges are emitted by the static scanner |
 

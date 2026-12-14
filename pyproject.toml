@@ -30,4 +30,7 @@ testme = ["schemas/*.json"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
-markers = ["laws: formal laws collected and verified by testme"]
+markers = [
+  "laws: formal laws collected and verified by testme",
+  "lean: needs the Lean toolchain (deselected by `make fast`)",
+]

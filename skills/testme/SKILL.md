@@ -44,10 +44,24 @@ import testme.api as tm
 tm.emit(tm.check_axioms("theorem t : True := by trivial").to_json())
 ```
 
+## Docs
+
+Full reference in the repository: `docs/quickstart.md`, `docs/mcp-code-mode.md`,
+`docs/trust-model.md`, `docs/cli.md`. Read them before assuming a behavior.
+
+## Dev loop
+
+- `make fast`: pure-Python checks; kernel-backed tests and `@law` items are
+  skipped, never reported as passed.
+- `testme ground <builtin>`: differential check against CPython, milliseconds.
+- `pytest --testme -k <law>`: kernel check for one law.
+- The release gate runs the full suite plus `lake build`; there is no skip flag
+  in the release path.
+
 ## Rules
 
 - Everything unsupported is rejected with structured diagnostics; never assume it was ignored.
 - Read `receipt.status` and `receipt.diagnostics` before concluding anything.
 - Verification needs a pinned Lean toolchain; when it is missing the receipt says `toolchain_missing`.
-- Do not bypass the sandbox: no file, network, or process access in code mode.
+- The code-mode sandbox is an AST preflight plus rlimits, not a security sandbox: do not run untrusted code.
 - Same script + same inputs = same canonical output. Do not depend on clocks or randomness.

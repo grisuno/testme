@@ -128,28 +128,28 @@
 - Layer: testing
 - Language: py
 - Symbols:
-  - `test_suma_append_verifies` (function, line 35) `def test_suma_append_verifies()`
-  - `test_sum_empty_verifies` (function, line 42) `def test_sum_empty_verifies()`
-  - `test_buggy_suma_fails_the_law_without_weakening_it` (function, line 49) `def test_buggy_suma_fails_the_law_without_weakening_it(tmp_path)`
-  - `test_total_loop_verifies` (function, line 57) `def test_total_loop_verifies()`
-  - `test_sum_all_dynamic_loop_verifies` (function, line 68) `def test_sum_all_dynamic_loop_verifies()`
-  - `test_countdown_while_loop_verifies` (function, line 79) `def test_countdown_while_loop_verifies()`
+  - `test_suma_append_verifies` (function, line 37) `def test_suma_append_verifies()`
+  - `test_sum_empty_verifies` (function, line 44) `def test_sum_empty_verifies()`
+  - `test_buggy_suma_fails_the_law_without_weakening_it` (function, line 51) `def test_buggy_suma_fails_the_law_without_weakening_it(tmp_path)`
+  - `test_total_loop_verifies` (function, line 59) `def test_total_loop_verifies()`
+  - `test_sum_all_dynamic_loop_verifies` (function, line 70) `def test_sum_all_dynamic_loop_verifies()`
+  - `test_countdown_while_loop_verifies` (function, line 81) `def test_countdown_while_loop_verifies()`
 - Depends on: `src/testme/kernel.py`
 
 ## tests/test_grounding.py
 - Layer: testing
 - Language: py
 - Symbols:
-  - `test_differential_detects_divergence` (function, line 12) `def test_differential_detects_divergence()`
-  - `test_ground_without_lean_is_explicit` (function, line 19) `def test_ground_without_lean_is_explicit()`
-  - `test_ground_with_reference_model` (function, line 25) `def test_ground_with_reference_model()`
-  - `test_ground_unknown_builtin` (function, line 31) `def test_ground_unknown_builtin()`
-  - `test_at_least_ten_lean_evaluators_are_registered` (function, line 36) `def test_at_least_ten_lean_evaluators_are_registered()`
-  - `test_ground_len_against_the_lean_model` (function, line 41) `def test_ground_len_against_the_lean_model()`
-  - `test_ground_sum_against_the_lean_model` (function, line 48) `def test_ground_sum_against_the_lean_model()`
-  - `test_ground_reversed_against_the_lean_model` (function, line 54) `def test_ground_reversed_against_the_lean_model()`
-  - `test_a_wrong_model_diverges` (function, line 60) `def test_a_wrong_model_diverges()`
-  - `test_grounding_scale_acceptance` (function, line 67) `def test_grounding_scale_acceptance()`
+  - `test_differential_detects_divergence` (function, line 14) `def test_differential_detects_divergence()`
+  - `test_ground_without_lean_is_explicit` (function, line 21) `def test_ground_without_lean_is_explicit()`
+  - `test_ground_with_reference_model` (function, line 27) `def test_ground_with_reference_model()`
+  - `test_ground_unknown_builtin` (function, line 33) `def test_ground_unknown_builtin()`
+  - `test_at_least_ten_lean_evaluators_are_registered` (function, line 38) `def test_at_least_ten_lean_evaluators_are_registered()`
+  - `test_ground_len_against_the_lean_model` (function, line 43) `def test_ground_len_against_the_lean_model()`
+  - `test_ground_sum_against_the_lean_model` (function, line 50) `def test_ground_sum_against_the_lean_model()`
+  - `test_ground_reversed_against_the_lean_model` (function, line 56) `def test_ground_reversed_against_the_lean_model()`
+  - `test_a_wrong_model_diverges` (function, line 62) `def test_a_wrong_model_diverges()`
+  - `test_grounding_scale_acceptance` (function, line 69) `def test_grounding_scale_acceptance()`
 - Depends on: `src/testme/kernel.py`
 
 ## tests/test_kernel.py
@@ -157,32 +157,32 @@
 - Layer: testing
 - Language: py
 - Symbols:
-  - `test_parse_axioms_from_depends_on` (function, line 21) `def test_parse_axioms_from_depends_on()`
-  - `test_parse_axioms_from_no_axioms` (function, line 26) `def test_parse_axioms_from_no_axioms()`
-  - `test_parse_axioms_absent` (function, line 30) `def test_parse_axioms_absent()`
-  - `test_exit_codes_are_stable` (function, line 34) `def test_exit_codes_are_stable()`
-  - `test_preflight_rejects_sorry_before_the_kernel` (function, line 42) `def test_preflight_rejects_sorry_before_the_kernel()`
-  - `test_kernel_verifies_a_trivial_theorem` (function, line 49) `def test_kernel_verifies_a_trivial_theorem()`
-  - `test_verify_end_to_end` (function, line 56) `def test_verify_end_to_end()`
-  - `test_verify_reports_a_failed_law` (function, line 63) `def test_verify_reports_a_failed_law()`
-  - `test_generated_module_elaborates` (function, line 70) `def test_generated_module_elaborates(tmp_path)`
-  - `test_verify_rejects_unknown_predicate_without_guessing` (function, line 81) `def test_verify_rejects_unknown_predicate_without_guessing()`
-  - `test_parse_axiom_reports_per_declaration` (function, line 92) `def test_parse_axiom_reports_per_declaration()`
-  - `test_declared_theorems_tracks_namespaces_and_scopes` (function, line 102) `def test_declared_theorems_tracks_namespaces_and_scopes()`
-  - `test_audit_declarations_preflight_rejects_sorry` (function, line 121) `def test_audit_declarations_preflight_rejects_sorry()`
-  - `test_audit_declarations_allows_permitted_axioms` (function, line 128) `def test_audit_declarations_allows_permitted_axioms()`
-  - `test_kernel_audit_rejects_admit_that_evades_the_regex` (function, line 135) `def test_kernel_audit_rejects_admit_that_evades_the_regex()`
-  - `test_concrete_equality_closes_by_rfl` (function, line 144) `def test_concrete_equality_closes_by_rfl()`
-  - `test_concrete_string_equality_closes_by_rfl` (function, line 150) `def test_concrete_string_equality_closes_by_rfl()`
-  - `test_strict_recheck_rejects_implicit_binders` (function, line 159) `def test_strict_recheck_rejects_implicit_binders()`
+  - `test_parse_axioms_from_depends_on` (function, line 23) `def test_parse_axioms_from_depends_on()`
+  - `test_parse_axioms_from_no_axioms` (function, line 28) `def test_parse_axioms_from_no_axioms()`
+  - `test_parse_axioms_absent` (function, line 32) `def test_parse_axioms_absent()`
+  - `test_exit_codes_are_stable` (function, line 36) `def test_exit_codes_are_stable()`
+  - `test_preflight_rejects_sorry_before_the_kernel` (function, line 44) `def test_preflight_rejects_sorry_before_the_kernel()`
+  - `test_kernel_verifies_a_trivial_theorem` (function, line 51) `def test_kernel_verifies_a_trivial_theorem()`
+  - `test_verify_end_to_end` (function, line 58) `def test_verify_end_to_end()`
+  - `test_verify_reports_a_failed_law` (function, line 65) `def test_verify_reports_a_failed_law()`
+  - `test_generated_module_elaborates` (function, line 72) `def test_generated_module_elaborates(tmp_path)`
+  - `test_verify_rejects_unknown_predicate_without_guessing` (function, line 83) `def test_verify_rejects_unknown_predicate_without_guessing()`
+  - `test_parse_axiom_reports_per_declaration` (function, line 94) `def test_parse_axiom_reports_per_declaration()`
+  - `test_declared_theorems_tracks_namespaces_and_scopes` (function, line 104) `def test_declared_theorems_tracks_namespaces_and_scopes()`
+  - `test_audit_declarations_preflight_rejects_sorry` (function, line 123) `def test_audit_declarations_preflight_rejects_sorry()`
+  - `test_audit_declarations_allows_permitted_axioms` (function, line 130) `def test_audit_declarations_allows_permitted_axioms()`
+  - `test_kernel_audit_rejects_admit_that_evades_the_regex` (function, line 137) `def test_kernel_audit_rejects_admit_that_evades_the_regex()`
+  - `test_concrete_equality_closes_by_rfl` (function, line 146) `def test_concrete_equality_closes_by_rfl()`
+  - `test_concrete_string_equality_closes_by_rfl` (function, line 152) `def test_concrete_string_equality_closes_by_rfl()`
+  - `test_strict_recheck_rejects_implicit_binders` (function, line 161) `def test_strict_recheck_rejects_implicit_binders()`
 - Depends on: `src/testme/kernel.py`
 
 ## tests/test_lean_build.py
 - Layer: testing
 - Language: py
 - Symbols:
-  - `_lake` (function, line 10) `def _lake()`
-  - `test_lean_library_builds` (function, line 19) `def test_lean_library_builds()`
+  - `_lake` (function, line 12) `def _lake()`
+  - `test_lean_library_builds` (function, line 21) `def test_lean_library_builds()`
 
 ## tests/test_loops.py
 - Doc: A2.4 first slice: loops with a literal bound unroll; the rest is rejected.
@@ -276,21 +276,21 @@
 - Layer: testing
 - Language: py
 - Symbols:
-  - `codes` (function, line 15) `def codes(result)`
-  - `test_attack_01_command_smuggled_in_proof` (function, line 19) `def test_attack_01_command_smuggled_in_proof()`
-  - `test_attack_02_proof_redeclares_the_goal` (function, line 23) `def test_attack_02_proof_redeclares_the_goal()`
-  - `test_attack_03_identity_comparison` (function, line 27) `def test_attack_03_identity_comparison()`
-  - `test_attack_04_unknown_callable` (function, line 34) `def test_attack_04_unknown_callable()`
-  - `test_attack_05_global_mutation` (function, line 39) `def test_attack_05_global_mutation()`
-  - `test_attack_06_vacuous_requires` (function, line 44) `def test_attack_06_vacuous_requires()`
-  - `test_attack_07_missing_proof` (function, line 49) `def test_attack_07_missing_proof()`
-  - `test_attack_08_sorry` (function, line 55) `def test_attack_08_sorry()`
-  - `test_attack_09_new_axiom` (function, line 60) `def test_attack_09_new_axiom()`
-  - `test_attack_10_native_decide` (function, line 65) `def test_attack_10_native_decide()`
-  - `test_attack_11_sorry_at_kernel_level` (function, line 70) `def test_attack_11_sorry_at_kernel_level()`
-  - `test_attack_12_admit_at_kernel_level` (function, line 78) `def test_attack_12_admit_at_kernel_level()`
-  - `test_attack_13_native_decide_at_kernel_level` (function, line 86) `def test_attack_13_native_decide_at_kernel_level()`
-  - `test_attack_14_new_axiom_at_kernel_level` (function, line 94) `def test_attack_14_new_axiom_at_kernel_level()`
+  - `codes` (function, line 17) `def codes(result)`
+  - `test_attack_01_command_smuggled_in_proof` (function, line 21) `def test_attack_01_command_smuggled_in_proof()`
+  - `test_attack_02_proof_redeclares_the_goal` (function, line 25) `def test_attack_02_proof_redeclares_the_goal()`
+  - `test_attack_03_identity_comparison` (function, line 29) `def test_attack_03_identity_comparison()`
+  - `test_attack_04_unknown_callable` (function, line 36) `def test_attack_04_unknown_callable()`
+  - `test_attack_05_global_mutation` (function, line 41) `def test_attack_05_global_mutation()`
+  - `test_attack_06_vacuous_requires` (function, line 46) `def test_attack_06_vacuous_requires()`
+  - `test_attack_07_missing_proof` (function, line 51) `def test_attack_07_missing_proof()`
+  - `test_attack_08_sorry` (function, line 57) `def test_attack_08_sorry()`
+  - `test_attack_09_new_axiom` (function, line 62) `def test_attack_09_new_axiom()`
+  - `test_attack_10_native_decide` (function, line 67) `def test_attack_10_native_decide()`
+  - `test_attack_11_sorry_at_kernel_level` (function, line 72) `def test_attack_11_sorry_at_kernel_level()`
+  - `test_attack_12_admit_at_kernel_level` (function, line 80) `def test_attack_12_admit_at_kernel_level()`
+  - `test_attack_13_native_decide_at_kernel_level` (function, line 88) `def test_attack_13_native_decide_at_kernel_level()`
+  - `test_attack_14_new_axiom_at_kernel_level` (function, line 96) `def test_attack_14_new_axiom_at_kernel_level()`
 - Depends on: `src/testme/kernel.py`
 
 ## tests/test_sandbox.py

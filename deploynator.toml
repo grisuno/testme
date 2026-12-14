@@ -2,6 +2,8 @@
 name = "testme_lean"
 version_file = "pyproject.toml"
 
+# The release gate is strict on purpose: the kernel is always checked.
+# For the local fast loop use `make fast`, never a skip flag here.
 [tests]
 commands = [
   "python -m pytest -q",

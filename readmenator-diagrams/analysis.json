@@ -1,7 +1,7 @@
 {
  "metadata": {
-  "generated_at": "2026-12-14T05:08:57.405005+00:00",
-  "source_tree_hash": "c000490e9ae3f484f93d759d308be87f679923bc7af52e19506125d0eb5d4c6e",
+  "generated_at": "2026-12-14T14:29:24.135120+00:00",
+  "source_tree_hash": "bd1db65c291c62d6dc5e945820ba9d04415b8cf36feb050f6220863bf566f4a6",
   "repo_name": "testme",
   "depth_level": 2,
   "depth_cap": 3,
@@ -1660,42 +1660,42 @@
   "src/testme/law.py|src/testme/law.py::Law": {
    "file_path": "src/testme/law.py",
    "qualified_name": "src/testme/law.py::Law",
-   "start_line": 17,
-   "end_line": 23,
+   "start_line": 18,
+   "end_line": 24,
    "type": "CLASS",
-   "content_hash": "ebdeef21cc08be35"
+   "content_hash": "72cb76ed36ac7930"
   },
   "src/testme/law.py|src/testme/law.py::to_api": {
    "file_path": "src/testme/law.py",
    "qualified_name": "src/testme/law.py::to_api",
-   "start_line": 24,
-   "end_line": 33,
+   "start_line": 25,
+   "end_line": 34,
    "type": "FUNCTION",
-   "content_hash": "2e6705ae0dfb42bb"
+   "content_hash": "7c4b1248c0231dfb"
   },
   "src/testme/law.py|src/testme/law.py::law": {
    "file_path": "src/testme/law.py",
    "qualified_name": "src/testme/law.py::law",
-   "start_line": 34,
-   "end_line": 34,
+   "start_line": 35,
+   "end_line": 35,
    "type": "FUNCTION",
-   "content_hash": "0ba4c9c809ead558"
+   "content_hash": "a2de3fdd5f1412b9"
   },
   "src/testme/law.py|src/testme/law.py::decorate": {
    "file_path": "src/testme/law.py",
    "qualified_name": "src/testme/law.py::decorate",
-   "start_line": 35,
-   "end_line": 44,
+   "start_line": 36,
+   "end_line": 45,
    "type": "FUNCTION",
-   "content_hash": "1377abab20469c5a"
+   "content_hash": "d40545ba917acf1a"
   },
   "src/testme/law.py|src/testme/law.py::wrapper": {
    "file_path": "src/testme/law.py",
    "qualified_name": "src/testme/law.py::wrapper",
-   "start_line": 45,
-   "end_line": 76,
+   "start_line": 46,
+   "end_line": 81,
    "type": "FUNCTION",
-   "content_hash": "3f24bc9ecf0655bc"
+   "content_hash": "4d7bad06272e6d34"
   },
   "src/testme/mcp/server.py|src/testme/mcp/server.py::build_server": {
    "file_path": "src/testme/mcp/server.py",
@@ -2740,290 +2740,290 @@
   "tests/test_examples.py|tests/test_examples.py::test_suma_append_verifies": {
    "file_path": "tests/test_examples.py",
    "qualified_name": "tests/test_examples.py::test_suma_append_verifies",
-   "start_line": 35,
-   "end_line": 41,
+   "start_line": 37,
+   "end_line": 43,
    "type": "FUNCTION",
-   "content_hash": "eda4dfb404b9fc47"
+   "content_hash": "3fa4e2ea6e081385"
   },
   "tests/test_examples.py|tests/test_examples.py::test_sum_empty_verifies": {
    "file_path": "tests/test_examples.py",
    "qualified_name": "tests/test_examples.py::test_sum_empty_verifies",
-   "start_line": 42,
-   "end_line": 48,
+   "start_line": 44,
+   "end_line": 50,
    "type": "FUNCTION",
-   "content_hash": "8bac9ca203386390"
+   "content_hash": "71705831be9298ab"
   },
   "tests/test_examples.py|tests/test_examples.py::test_buggy_suma_fails_the_law_without_weakening_it": {
    "file_path": "tests/test_examples.py",
    "qualified_name": "tests/test_examples.py::test_buggy_suma_fails_the_law_without_weakening_it",
-   "start_line": 49,
-   "end_line": 56,
+   "start_line": 51,
+   "end_line": 58,
    "type": "FUNCTION",
-   "content_hash": "9121d2ad7d98905a"
+   "content_hash": "2c12bd13329b8661"
   },
   "tests/test_examples.py|tests/test_examples.py::test_total_loop_verifies": {
    "file_path": "tests/test_examples.py",
    "qualified_name": "tests/test_examples.py::test_total_loop_verifies",
-   "start_line": 57,
-   "end_line": 67,
+   "start_line": 59,
+   "end_line": 69,
    "type": "FUNCTION",
-   "content_hash": "f7cb8d510e696405"
+   "content_hash": "09a4c05300021b8d"
   },
   "tests/test_examples.py|tests/test_examples.py::test_sum_all_dynamic_loop_verifies": {
    "file_path": "tests/test_examples.py",
    "qualified_name": "tests/test_examples.py::test_sum_all_dynamic_loop_verifies",
-   "start_line": 68,
-   "end_line": 78,
+   "start_line": 70,
+   "end_line": 80,
    "type": "FUNCTION",
-   "content_hash": "10bc070d087f66bf"
+   "content_hash": "6e3c0b8ff7bf2b14"
   },
   "tests/test_examples.py|tests/test_examples.py::test_countdown_while_loop_verifies": {
    "file_path": "tests/test_examples.py",
    "qualified_name": "tests/test_examples.py::test_countdown_while_loop_verifies",
-   "start_line": 79,
-   "end_line": 87,
+   "start_line": 81,
+   "end_line": 89,
    "type": "FUNCTION",
-   "content_hash": "61878193362290e5"
+   "content_hash": "20e5965917c324be"
   },
   "tests/test_grounding.py|tests/test_grounding.py::test_differential_detects_divergence": {
    "file_path": "tests/test_grounding.py",
    "qualified_name": "tests/test_grounding.py::test_differential_detects_divergence",
-   "start_line": 12,
-   "end_line": 18,
+   "start_line": 14,
+   "end_line": 20,
    "type": "FUNCTION",
-   "content_hash": "2fb4853e3a7003b2"
+   "content_hash": "246c188b434b5962"
   },
   "tests/test_grounding.py|tests/test_grounding.py::test_ground_without_lean_is_explicit": {
    "file_path": "tests/test_grounding.py",
    "qualified_name": "tests/test_grounding.py::test_ground_without_lean_is_explicit",
-   "start_line": 19,
-   "end_line": 24,
+   "start_line": 21,
+   "end_line": 26,
    "type": "FUNCTION",
-   "content_hash": "c6f66e52007092de"
+   "content_hash": "7f66769cd44e1320"
   },
   "tests/test_grounding.py|tests/test_grounding.py::test_ground_with_reference_model": {
    "file_path": "tests/test_grounding.py",
    "qualified_name": "tests/test_grounding.py::test_ground_with_reference_model",
-   "start_line": 25,
-   "end_line": 30,
+   "start_line": 27,
+   "end_line": 32,
    "type": "FUNCTION",
-   "content_hash": "222daeddaae51841"
+   "content_hash": "d7a57581bf0e1e81"
   },
   "tests/test_grounding.py|tests/test_grounding.py::test_ground_unknown_builtin": {
    "file_path": "tests/test_grounding.py",
    "qualified_name": "tests/test_grounding.py::test_ground_unknown_builtin",
-   "start_line": 31,
-   "end_line": 35,
+   "start_line": 33,
+   "end_line": 37,
    "type": "FUNCTION",
-   "content_hash": "241ccca380c8f263"
+   "content_hash": "7ad29cf6e99a4330"
   },
   "tests/test_grounding.py|tests/test_grounding.py::test_at_least_ten_lean_evaluators_are_registered": {
    "file_path": "tests/test_grounding.py",
    "qualified_name": "tests/test_grounding.py::test_at_least_ten_lean_evaluators_are_registered",
-   "start_line": 36,
-   "end_line": 40,
+   "start_line": 38,
+   "end_line": 42,
    "type": "FUNCTION",
-   "content_hash": "f9cac5c633b3e564"
+   "content_hash": "16ca4b2b61135062"
   },
   "tests/test_grounding.py|tests/test_grounding.py::test_ground_len_against_the_lean_model": {
    "file_path": "tests/test_grounding.py",
    "qualified_name": "tests/test_grounding.py::test_ground_len_against_the_lean_model",
-   "start_line": 41,
-   "end_line": 47,
+   "start_line": 43,
+   "end_line": 49,
    "type": "FUNCTION",
-   "content_hash": "2b1175ce1799007b"
+   "content_hash": "3642347b7b62609f"
   },
   "tests/test_grounding.py|tests/test_grounding.py::test_ground_sum_against_the_lean_model": {
    "file_path": "tests/test_grounding.py",
    "qualified_name": "tests/test_grounding.py::test_ground_sum_against_the_lean_model",
-   "start_line": 48,
-   "end_line": 53,
+   "start_line": 50,
+   "end_line": 55,
    "type": "FUNCTION",
-   "content_hash": "19e31c58181a1d71"
+   "content_hash": "72e67ab198350060"
   },
   "tests/test_grounding.py|tests/test_grounding.py::test_ground_reversed_against_the_lean_model": {
    "file_path": "tests/test_grounding.py",
    "qualified_name": "tests/test_grounding.py::test_ground_reversed_against_the_lean_model",
-   "start_line": 54,
-   "end_line": 59,
+   "start_line": 56,
+   "end_line": 61,
    "type": "FUNCTION",
-   "content_hash": "baf4e7a4ce234097"
+   "content_hash": "b38f407ee22808e8"
   },
   "tests/test_grounding.py|tests/test_grounding.py::test_a_wrong_model_diverges": {
    "file_path": "tests/test_grounding.py",
    "qualified_name": "tests/test_grounding.py::test_a_wrong_model_diverges",
-   "start_line": 60,
-   "end_line": 66,
+   "start_line": 62,
+   "end_line": 68,
    "type": "FUNCTION",
-   "content_hash": "f99eaf3cda8d6728"
+   "content_hash": "cfd1b3142a8ca52e"
   },
   "tests/test_grounding.py|tests/test_grounding.py::test_grounding_scale_acceptance": {
    "file_path": "tests/test_grounding.py",
    "qualified_name": "tests/test_grounding.py::test_grounding_scale_acceptance",
-   "start_line": 67,
-   "end_line": 70,
+   "start_line": 69,
+   "end_line": 72,
    "type": "FUNCTION",
-   "content_hash": "3879f71d88a405e0"
+   "content_hash": "bcc3a4372406d7a7"
   },
   "tests/test_kernel.py|tests/test_kernel.py::test_parse_axioms_from_depends_on": {
    "file_path": "tests/test_kernel.py",
    "qualified_name": "tests/test_kernel.py::test_parse_axioms_from_depends_on",
-   "start_line": 21,
-   "end_line": 25,
+   "start_line": 23,
+   "end_line": 27,
    "type": "FUNCTION",
-   "content_hash": "d97a4c162e50284b"
+   "content_hash": "351434c4b7430ea4"
   },
   "tests/test_kernel.py|tests/test_kernel.py::test_parse_axioms_from_no_axioms": {
    "file_path": "tests/test_kernel.py",
    "qualified_name": "tests/test_kernel.py::test_parse_axioms_from_no_axioms",
-   "start_line": 26,
-   "end_line": 29,
+   "start_line": 28,
+   "end_line": 31,
    "type": "FUNCTION",
-   "content_hash": "f630d0a751f2c166"
+   "content_hash": "ec587db1cc9f4286"
   },
   "tests/test_kernel.py|tests/test_kernel.py::test_parse_axioms_absent": {
    "file_path": "tests/test_kernel.py",
    "qualified_name": "tests/test_kernel.py::test_parse_axioms_absent",
-   "start_line": 30,
-   "end_line": 33,
+   "start_line": 32,
+   "end_line": 35,
    "type": "FUNCTION",
-   "content_hash": "011872347b1602c3"
+   "content_hash": "8c0f215194bfd7db"
   },
   "tests/test_kernel.py|tests/test_kernel.py::test_exit_codes_are_stable": {
    "file_path": "tests/test_kernel.py",
    "qualified_name": "tests/test_kernel.py::test_exit_codes_are_stable",
-   "start_line": 34,
-   "end_line": 41,
+   "start_line": 36,
+   "end_line": 43,
    "type": "FUNCTION",
-   "content_hash": "6f920ed9cd189110"
+   "content_hash": "6878d2805411b12d"
   },
   "tests/test_kernel.py|tests/test_kernel.py::test_preflight_rejects_sorry_before_the_kernel": {
    "file_path": "tests/test_kernel.py",
    "qualified_name": "tests/test_kernel.py::test_preflight_rejects_sorry_before_the_kernel",
-   "start_line": 42,
-   "end_line": 48,
+   "start_line": 44,
+   "end_line": 50,
    "type": "FUNCTION",
-   "content_hash": "4386d346c07cfc55"
+   "content_hash": "b9008b832748e3b8"
   },
   "tests/test_kernel.py|tests/test_kernel.py::test_kernel_verifies_a_trivial_theorem": {
    "file_path": "tests/test_kernel.py",
    "qualified_name": "tests/test_kernel.py::test_kernel_verifies_a_trivial_theorem",
-   "start_line": 49,
-   "end_line": 55,
+   "start_line": 51,
+   "end_line": 57,
    "type": "FUNCTION",
-   "content_hash": "158c1cc72484a3ee"
+   "content_hash": "fde490d8ce9adb0a"
   },
   "tests/test_kernel.py|tests/test_kernel.py::test_verify_end_to_end": {
    "file_path": "tests/test_kernel.py",
    "qualified_name": "tests/test_kernel.py::test_verify_end_to_end",
-   "start_line": 56,
-   "end_line": 62,
+   "start_line": 58,
+   "end_line": 64,
    "type": "FUNCTION",
-   "content_hash": "41202ef9feb79d90"
+   "content_hash": "e755c2b95b080495"
   },
   "tests/test_kernel.py|tests/test_kernel.py::test_verify_reports_a_failed_law": {
    "file_path": "tests/test_kernel.py",
    "qualified_name": "tests/test_kernel.py::test_verify_reports_a_failed_law",
-   "start_line": 63,
-   "end_line": 69,
+   "start_line": 65,
+   "end_line": 71,
    "type": "FUNCTION",
-   "content_hash": "2e18d99040a65903"
+   "content_hash": "f341ad99fa6c2256"
   },
   "tests/test_kernel.py|tests/test_kernel.py::test_generated_module_elaborates": {
    "file_path": "tests/test_kernel.py",
    "qualified_name": "tests/test_kernel.py::test_generated_module_elaborates",
-   "start_line": 70,
-   "end_line": 80,
+   "start_line": 72,
+   "end_line": 82,
    "type": "FUNCTION",
-   "content_hash": "7202fae1f28eca5c"
+   "content_hash": "0748c3e8c133846c"
   },
   "tests/test_kernel.py|tests/test_kernel.py::test_verify_rejects_unknown_predicate_without_guessing": {
    "file_path": "tests/test_kernel.py",
    "qualified_name": "tests/test_kernel.py::test_verify_rejects_unknown_predicate_without_guessing",
-   "start_line": 81,
-   "end_line": 91,
+   "start_line": 83,
+   "end_line": 93,
    "type": "FUNCTION",
-   "content_hash": "9151e70915e348cd"
+   "content_hash": "9b821e30de4be0c3"
   },
   "tests/test_kernel.py|tests/test_kernel.py::test_parse_axiom_reports_per_declaration": {
    "file_path": "tests/test_kernel.py",
    "qualified_name": "tests/test_kernel.py::test_parse_axiom_reports_per_declaration",
-   "start_line": 92,
-   "end_line": 101,
+   "start_line": 94,
+   "end_line": 103,
    "type": "FUNCTION",
-   "content_hash": "ff24dff7f3efef98"
+   "content_hash": "7d9c5b00381d4d30"
   },
   "tests/test_kernel.py|tests/test_kernel.py::test_declared_theorems_tracks_namespaces_and_scopes": {
    "file_path": "tests/test_kernel.py",
    "qualified_name": "tests/test_kernel.py::test_declared_theorems_tracks_namespaces_and_scopes",
-   "start_line": 102,
-   "end_line": 120,
+   "start_line": 104,
+   "end_line": 122,
    "type": "FUNCTION",
-   "content_hash": "671bd5e128356ca0"
+   "content_hash": "d3fdacd4bfded188"
   },
   "tests/test_kernel.py|tests/test_kernel.py::test_audit_declarations_preflight_rejects_sorry": {
    "file_path": "tests/test_kernel.py",
    "qualified_name": "tests/test_kernel.py::test_audit_declarations_preflight_rejects_sorry",
-   "start_line": 121,
-   "end_line": 127,
+   "start_line": 123,
+   "end_line": 129,
    "type": "FUNCTION",
-   "content_hash": "6e21ab1f22af29e1"
+   "content_hash": "ae78daa6cbb0d119"
   },
   "tests/test_kernel.py|tests/test_kernel.py::test_audit_declarations_allows_permitted_axioms": {
    "file_path": "tests/test_kernel.py",
    "qualified_name": "tests/test_kernel.py::test_audit_declarations_allows_permitted_axioms",
-   "start_line": 128,
-   "end_line": 134,
+   "start_line": 130,
+   "end_line": 136,
    "type": "FUNCTION",
-   "content_hash": "096c55cca682669b"
+   "content_hash": "dd45674b5693256b"
   },
   "tests/test_kernel.py|tests/test_kernel.py::test_kernel_audit_rejects_admit_that_evades_the_regex": {
    "file_path": "tests/test_kernel.py",
    "qualified_name": "tests/test_kernel.py::test_kernel_audit_rejects_admit_that_evades_the_regex",
-   "start_line": 135,
-   "end_line": 143,
+   "start_line": 137,
+   "end_line": 145,
    "type": "FUNCTION",
-   "content_hash": "019b18d0d7fa8546"
+   "content_hash": "d1bf3be94de6e3d2"
   },
   "tests/test_kernel.py|tests/test_kernel.py::test_concrete_equality_closes_by_rfl": {
    "file_path": "tests/test_kernel.py",
    "qualified_name": "tests/test_kernel.py::test_concrete_equality_closes_by_rfl",
-   "start_line": 144,
-   "end_line": 149,
+   "start_line": 146,
+   "end_line": 151,
    "type": "FUNCTION",
-   "content_hash": "f04f680df34ef256"
+   "content_hash": "3d283288c3d30ab6"
   },
   "tests/test_kernel.py|tests/test_kernel.py::test_concrete_string_equality_closes_by_rfl": {
    "file_path": "tests/test_kernel.py",
    "qualified_name": "tests/test_kernel.py::test_concrete_string_equality_closes_by_rfl",
-   "start_line": 150,
-   "end_line": 158,
+   "start_line": 152,
+   "end_line": 160,
    "type": "FUNCTION",
-   "content_hash": "71a16e6f637dcbbb"
+   "content_hash": "4a79581a5fdf3aa2"
   },
   "tests/test_kernel.py|tests/test_kernel.py::test_strict_recheck_rejects_implicit_binders": {
    "file_path": "tests/test_kernel.py",
    "qualified_name": "tests/test_kernel.py::test_strict_recheck_rejects_implicit_binders",
-   "start_line": 159,
-   "end_line": 162,
+   "start_line": 161,
+   "end_line": 164,
    "type": "FUNCTION",
-   "content_hash": "bf81190807b8bfcb"
+   "content_hash": "6a45bad80100c8bd"
   },
   "tests/test_lean_build.py|tests/test_lean_build.py::_lake": {
    "file_path": "tests/test_lean_build.py",
    "qualified_name": "tests/test_lean_build.py::_lake",
-   "start_line": 10,
-   "end_line": 18,
+   "start_line": 12,
+   "end_line": 20,
    "type": "FUNCTION",
-   "content_hash": "9c6b827e99ce7b41"
+   "content_hash": "ec4a3094a7c93c9e"
   },
   "tests/test_lean_build.py|tests/test_lean_build.py::test_lean_library_builds": {
    "file_path": "tests/test_lean_build.py",
    "qualified_name": "tests/test_lean_build.py::test_lean_library_builds",
-   "start_line": 19,
-   "end_line": 27,
+   "start_line": 21,
+   "end_line": 29,
    "type": "FUNCTION",
-   "content_hash": "e47514206ec73a0e"
+   "content_hash": "75a9abc1ed380fed"
   },
   "tests/test_loops.py|tests/test_loops.py::emit": {
    "file_path": "tests/test_loops.py",
@@ -3460,122 +3460,122 @@
   "tests/test_redteam.py|tests/test_redteam.py::codes": {
    "file_path": "tests/test_redteam.py",
    "qualified_name": "tests/test_redteam.py::codes",
-   "start_line": 15,
-   "end_line": 18,
+   "start_line": 17,
+   "end_line": 20,
    "type": "FUNCTION",
-   "content_hash": "c69097e54d59e139"
+   "content_hash": "43ad4b6454ce2b9a"
   },
   "tests/test_redteam.py|tests/test_redteam.py::test_attack_01_command_smuggled_in_proof": {
    "file_path": "tests/test_redteam.py",
    "qualified_name": "tests/test_redteam.py::test_attack_01_command_smuggled_in_proof",
-   "start_line": 19,
-   "end_line": 22,
+   "start_line": 21,
+   "end_line": 24,
    "type": "FUNCTION",
-   "content_hash": "3e5585b1d59677f8"
+   "content_hash": "cc5fbcdb61a28504"
   },
   "tests/test_redteam.py|tests/test_redteam.py::test_attack_02_proof_redeclares_the_goal": {
    "file_path": "tests/test_redteam.py",
    "qualified_name": "tests/test_redteam.py::test_attack_02_proof_redeclares_the_goal",
-   "start_line": 23,
-   "end_line": 26,
+   "start_line": 25,
+   "end_line": 28,
    "type": "FUNCTION",
-   "content_hash": "7ca39d13c1776244"
+   "content_hash": "dfb53bb0931a7ad1"
   },
   "tests/test_redteam.py|tests/test_redteam.py::test_attack_03_identity_comparison": {
    "file_path": "tests/test_redteam.py",
    "qualified_name": "tests/test_redteam.py::test_attack_03_identity_comparison",
-   "start_line": 27,
-   "end_line": 33,
+   "start_line": 29,
+   "end_line": 35,
    "type": "FUNCTION",
-   "content_hash": "6cd3e3f51dc8ed5d"
+   "content_hash": "f785431421bebc92"
   },
   "tests/test_redteam.py|tests/test_redteam.py::test_attack_04_unknown_callable": {
    "file_path": "tests/test_redteam.py",
    "qualified_name": "tests/test_redteam.py::test_attack_04_unknown_callable",
-   "start_line": 34,
-   "end_line": 38,
+   "start_line": 36,
+   "end_line": 40,
    "type": "FUNCTION",
-   "content_hash": "be73c770075915e6"
+   "content_hash": "0ae5ee63619302d1"
   },
   "tests/test_redteam.py|tests/test_redteam.py::test_attack_05_global_mutation": {
    "file_path": "tests/test_redteam.py",
    "qualified_name": "tests/test_redteam.py::test_attack_05_global_mutation",
-   "start_line": 39,
-   "end_line": 43,
+   "start_line": 41,
+   "end_line": 45,
    "type": "FUNCTION",
-   "content_hash": "c13db443a8458f51"
+   "content_hash": "bccb1a3acd6c3b4b"
   },
   "tests/test_redteam.py|tests/test_redteam.py::test_attack_06_vacuous_requires": {
    "file_path": "tests/test_redteam.py",
    "qualified_name": "tests/test_redteam.py::test_attack_06_vacuous_requires",
-   "start_line": 44,
-   "end_line": 48,
+   "start_line": 46,
+   "end_line": 50,
    "type": "FUNCTION",
-   "content_hash": "9f01bf3d74b11597"
+   "content_hash": "59a2f9bc788999f7"
   },
   "tests/test_redteam.py|tests/test_redteam.py::test_attack_07_missing_proof": {
    "file_path": "tests/test_redteam.py",
    "qualified_name": "tests/test_redteam.py::test_attack_07_missing_proof",
-   "start_line": 49,
-   "end_line": 54,
+   "start_line": 51,
+   "end_line": 56,
    "type": "FUNCTION",
-   "content_hash": "61c700ec1f2cc4d2"
+   "content_hash": "5151513226912ff0"
   },
   "tests/test_redteam.py|tests/test_redteam.py::test_attack_08_sorry": {
    "file_path": "tests/test_redteam.py",
    "qualified_name": "tests/test_redteam.py::test_attack_08_sorry",
-   "start_line": 55,
-   "end_line": 59,
+   "start_line": 57,
+   "end_line": 61,
    "type": "FUNCTION",
-   "content_hash": "8b1a422dcd64c1c3"
+   "content_hash": "eee825ffc4f9a92e"
   },
   "tests/test_redteam.py|tests/test_redteam.py::test_attack_09_new_axiom": {
    "file_path": "tests/test_redteam.py",
    "qualified_name": "tests/test_redteam.py::test_attack_09_new_axiom",
-   "start_line": 60,
-   "end_line": 64,
+   "start_line": 62,
+   "end_line": 66,
    "type": "FUNCTION",
-   "content_hash": "29e30cfe5ac8c721"
+   "content_hash": "8929314ede73a488"
   },
   "tests/test_redteam.py|tests/test_redteam.py::test_attack_10_native_decide": {
    "file_path": "tests/test_redteam.py",
    "qualified_name": "tests/test_redteam.py::test_attack_10_native_decide",
-   "start_line": 65,
-   "end_line": 69,
+   "start_line": 67,
+   "end_line": 71,
    "type": "FUNCTION",
-   "content_hash": "48ca7c1a7eb38aea"
+   "content_hash": "5761e39e18cee4e5"
   },
   "tests/test_redteam.py|tests/test_redteam.py::test_attack_11_sorry_at_kernel_level": {
    "file_path": "tests/test_redteam.py",
    "qualified_name": "tests/test_redteam.py::test_attack_11_sorry_at_kernel_level",
-   "start_line": 70,
-   "end_line": 77,
+   "start_line": 72,
+   "end_line": 79,
    "type": "FUNCTION",
-   "content_hash": "4de73250fe967475"
+   "content_hash": "bee9858e8203ad44"
   },
   "tests/test_redteam.py|tests/test_redteam.py::test_attack_12_admit_at_kernel_level": {
    "file_path": "tests/test_redteam.py",
    "qualified_name": "tests/test_redteam.py::test_attack_12_admit_at_kernel_level",
-   "start_line": 78,
-   "end_line": 85,
+   "start_line": 80,
+   "end_line": 87,
    "type": "FUNCTION",
-   "content_hash": "dfba340941494062"
+   "content_hash": "6d260e8309ccb878"
   },
   "tests/test_redteam.py|tests/test_redteam.py::test_attack_13_native_decide_at_kernel_level": {
    "file_path": "tests/test_redteam.py",
    "qualified_name": "tests/test_redteam.py::test_attack_13_native_decide_at_kernel_level",
-   "start_line": 86,
-   "end_line": 93,
+   "start_line": 88,
+   "end_line": 95,
    "type": "FUNCTION",
-   "content_hash": "f61e26e752a647ef"
+   "content_hash": "4043f7d22ae258c0"
   },
   "tests/test_redteam.py|tests/test_redteam.py::test_attack_14_new_axiom_at_kernel_level": {
    "file_path": "tests/test_redteam.py",
    "qualified_name": "tests/test_redteam.py::test_attack_14_new_axiom_at_kernel_level",
-   "start_line": 94,
-   "end_line": 98,
+   "start_line": 96,
+   "end_line": 100,
    "type": "FUNCTION",
-   "content_hash": "1ab68351a5aa7260"
+   "content_hash": "ea266fa82e59bb40"
   },
   "tests/test_sandbox.py|tests/test_sandbox.py::test_run_emits_canonical_value": {
    "file_path": "tests/test_sandbox.py",
@@ -6338,7 +6338,7 @@
        "target": "src/testme/kernel.py|src/testme/kernel.py::find_lake",
        "call_sites": [
         {
-         "line": 12,
+         "line": 14,
          "column": 4
         }
        ],
@@ -6349,7 +6349,7 @@
        "target": "src/testme/kernel.py|src/testme/kernel.py::lean_project_dir",
        "call_sites": [
         {
-         "line": 12,
+         "line": 14,
          "column": 27
         }
        ],
@@ -6360,7 +6360,7 @@
        "target": "src/testme/kernel.py|src/testme/kernel.py::to_json",
        "call_sites": [
         {
-         "line": 37,
+         "line": 39,
          "column": 40
         }
        ],
@@ -6371,7 +6371,7 @@
        "target": "src/testme/kernel.py|src/testme/kernel.py::to_json",
        "call_sites": [
         {
-         "line": 45,
+         "line": 47,
          "column": 40
         }
        ],
@@ -6382,7 +6382,7 @@
        "target": "src/testme/kernel.py|src/testme/kernel.py::to_json",
        "call_sites": [
         {
-         "line": 64,
+         "line": 66,
          "column": 40
         }
        ],
@@ -6431,7 +6431,7 @@
        "target": "src/testme/kernel.py|src/testme/kernel.py::find_lake",
        "call_sites": [
         {
-         "line": 12,
+         "line": 14,
          "column": 4
         }
        ],
@@ -6442,7 +6442,7 @@
        "target": "src/testme/kernel.py|src/testme/kernel.py::lean_project_dir",
        "call_sites": [
         {
-         "line": 12,
+         "line": 14,
          "column": 27
         }
        ],
@@ -6453,7 +6453,7 @@
        "target": "src/testme/kernel.py|src/testme/kernel.py::to_json",
        "call_sites": [
         {
-         "line": 37,
+         "line": 39,
          "column": 40
         }
        ],
@@ -6464,7 +6464,7 @@
        "target": "src/testme/kernel.py|src/testme/kernel.py::to_json",
        "call_sites": [
         {
-         "line": 45,
+         "line": 47,
          "column": 40
         }
        ],
@@ -6475,7 +6475,7 @@
        "target": "src/testme/kernel.py|src/testme/kernel.py::to_json",
        "call_sites": [
         {
-         "line": 64,
+         "line": 66,
          "column": 40
         }
        ],
@@ -6486,7 +6486,7 @@
        "target": "src/testme/kernel.py|src/testme/kernel.py::to_json",
        "call_sites": [
         {
-         "line": 75,
+         "line": 77,
          "column": 40
         }
        ],
@@ -6497,7 +6497,7 @@
        "target": "src/testme/kernel.py|src/testme/kernel.py::to_json",
        "call_sites": [
         {
-         "line": 87,
+         "line": 89,
          "column": 40
         }
        ],
@@ -6508,7 +6508,7 @@
        "target": "src/testme/kernel.py|src/testme/kernel.py::find_lake",
        "call_sites": [
         {
-         "line": 7,
+         "line": 9,
          "column": 4
         }
        ],
@@ -6519,7 +6519,7 @@
        "target": "src/testme/kernel.py|src/testme/kernel.py::lean_project_dir",
        "call_sites": [
         {
-         "line": 7,
+         "line": 9,
          "column": 27
         }
        ],
@@ -6530,7 +6530,7 @@
        "target": "src/testme/grounding/__init__.py|src/testme/grounding/__init__.py::differential",
        "call_sites": [
         {
-         "line": 13,
+         "line": 15,
          "column": 18
         }
        ],
@@ -6541,7 +6541,7 @@
        "target": "src/testme/grounding/__init__.py|src/testme/grounding/__init__.py::ground_builtin",
        "call_sites": [
         {
-         "line": 20,
+         "line": 22,
          "column": 13
         }
        ],
@@ -6552,7 +6552,7 @@
        "target": "src/testme/grounding/__init__.py|src/testme/grounding/__init__.py::ground_builtin",
        "call_sites": [
         {
-         "line": 26,
+         "line": 28,
          "column": 13
         }
        ],
@@ -6563,7 +6563,7 @@
        "target": "src/testme/grounding/__init__.py|src/testme/grounding/__init__.py::ground_builtin",
        "call_sites": [
         {
-         "line": 32,
+         "line": 34,
          "column": 13
         }
        ],
@@ -6574,7 +6574,7 @@
        "target": "src/testme/grounding/__init__.py|src/testme/grounding/__init__.py::ground_builtin",
        "call_sites": [
         {
-         "line": 42,
+         "line": 44,
          "column": 13
         }
        ],
@@ -6585,7 +6585,7 @@
        "target": "src/testme/kernel.py|src/testme/kernel.py::to_json",
        "call_sites": [
         {
-         "line": 43,
+         "line": 45,
          "column": 22
         }
        ],
@@ -6596,7 +6596,7 @@
        "target": "src/testme/grounding/__init__.py|src/testme/grounding/__init__.py::ground_builtin",
        "call_sites": [
         {
-         "line": 49,
+         "line": 51,
          "column": 13
         }
        ],
@@ -6607,7 +6607,7 @@
        "target": "src/testme/kernel.py|src/testme/kernel.py::to_json",
        "call_sites": [
         {
-         "line": 50,
+         "line": 52,
          "column": 22
         }
        ],
@@ -6618,7 +6618,7 @@
        "target": "src/testme/grounding/__init__.py|src/testme/grounding/__init__.py::ground_builtin",
        "call_sites": [
         {
-         "line": 55,
+         "line": 57,
          "column": 13
         }
        ],
@@ -6629,7 +6629,7 @@
        "target": "src/testme/kernel.py|src/testme/kernel.py::to_json",
        "call_sites": [
         {
-         "line": 56,
+         "line": 58,
          "column": 22
         }
        ],
@@ -6640,7 +6640,7 @@
        "target": "src/testme/grounding/__init__.py|src/testme/grounding/__init__.py::ground_builtin",
        "call_sites": [
         {
-         "line": 61,
+         "line": 63,
          "column": 13
         }
        ],
@@ -6651,7 +6651,7 @@
        "target": "src/testme/grounding/__init__.py|src/testme/grounding/__init__.py::ground_builtin",
        "call_sites": [
         {
-         "line": 68,
+         "line": 70,
          "column": 13
         }
        ],
@@ -6662,7 +6662,7 @@
        "target": "src/testme/kernel.py|src/testme/kernel.py::to_json",
        "call_sites": [
         {
-         "line": 69,
+         "line": 71,
          "column": 22
         }
        ],
@@ -6673,7 +6673,7 @@
        "target": "src/testme/kernel.py|src/testme/kernel.py::find_lake",
        "call_sites": [
         {
-         "line": 17,
+         "line": 19,
          "column": 17
         }
        ],
@@ -6684,7 +6684,7 @@
        "target": "src/testme/kernel.py|src/testme/kernel.py::lean_project_dir",
        "call_sites": [
         {
-         "line": 17,
+         "line": 19,
          "column": 45
         }
        ],
@@ -6695,7 +6695,7 @@
        "target": "src/testme/kernel.py|src/testme/kernel.py::parse_axioms",
        "call_sites": [
         {
-         "line": 23,
+         "line": 25,
          "column": 11
         }
        ],
@@ -6706,7 +6706,7 @@
        "target": "src/testme/kernel.py|src/testme/kernel.py::parse_axioms",
        "call_sites": [
         {
-         "line": 27,
+         "line": 29,
          "column": 11
         }
        ],
@@ -6717,29 +6717,7 @@
        "target": "src/testme/kernel.py|src/testme/kernel.py::parse_axioms",
        "call_sites": [
         {
-         "line": 31,
-         "column": 11
-        }
-       ],
-       "description": ""
-      },
-      {
-       "source": "tests/test_kernel.py|tests/test_kernel.py::test_exit_codes_are_stable",
-       "target": "src/testme/kernel.py|src/testme/kernel.py::exit_code",
-       "call_sites": [
-        {
-         "line": 35,
-         "column": 11
-        }
-       ],
-       "description": ""
-      },
-      {
-       "source": "tests/test_kernel.py|tests/test_kernel.py::test_exit_codes_are_stable",
-       "target": "src/testme/kernel.py|src/testme/kernel.py::exit_code",
-       "call_sites": [
-        {
-         "line": 36,
+         "line": 33,
          "column": 11
         }
        ],
@@ -6779,11 +6757,33 @@
        "description": ""
       },
       {
+       "source": "tests/test_kernel.py|tests/test_kernel.py::test_exit_codes_are_stable",
+       "target": "src/testme/kernel.py|src/testme/kernel.py::exit_code",
+       "call_sites": [
+        {
+         "line": 40,
+         "column": 11
+        }
+       ],
+       "description": ""
+      },
+      {
+       "source": "tests/test_kernel.py|tests/test_kernel.py::test_exit_codes_are_stable",
+       "target": "src/testme/kernel.py|src/testme/kernel.py::exit_code",
+       "call_sites": [
+        {
+         "line": 41,
+         "column": 11
+        }
+       ],
+       "description": ""
+      },
+      {
        "source": "tests/test_kernel.py|tests/test_kernel.py::test_preflight_rejects_sorry_before_the_kernel",
        "target": "src/testme/kernel.py|src/testme/kernel.py::check_source",
        "call_sites": [
         {
-         "line": 43,
+         "line": 45,
          "column": 13
         }
        ],
@@ -6794,7 +6794,7 @@
        "target": "src/testme/kernel.py|src/testme/kernel.py::check_source",
        "call_sites": [
         {
-         "line": 50,
+         "line": 52,
          "column": 13
         }
        ],
@@ -6805,7 +6805,7 @@
        "target": "src/testme/kernel.py|src/testme/kernel.py::to_json",
        "call_sites": [
         {
-         "line": 58,
+         "line": 60,
          "column": 40
         }
        ],
@@ -6816,7 +6816,7 @@
        "target": "src/testme/kernel.py|src/testme/kernel.py::to_json",
        "call_sites": [
         {
-         "line": 78,
+         "line": 80,
          "column": 40
         }
        ],
@@ -6827,7 +6827,7 @@
        "target": "src/testme/kernel.py|src/testme/kernel.py::parse_axiom_reports",
        "call_sites": [
         {
-         "line": 97,
+         "line": 99,
          "column": 14
         }
        ],
@@ -6838,7 +6838,7 @@
        "target": "src/testme/kernel.py|src/testme/kernel.py::declared_theorems",
        "call_sites": [
         {
-         "line": 118,
+         "line": 120,
          "column": 11
         }
        ],
@@ -6849,7 +6849,7 @@
        "target": "src/testme/kernel.py|src/testme/kernel.py::audit_declarations",
        "call_sites": [
         {
-         "line": 122,
+         "line": 124,
          "column": 13
         }
        ],
@@ -6860,7 +6860,7 @@
        "target": "src/testme/kernel.py|src/testme/kernel.py::audit_declarations",
        "call_sites": [
         {
-         "line": 129,
+         "line": 131,
          "column": 13
         }
        ],
@@ -6871,7 +6871,7 @@
        "target": "src/testme/kernel.py|src/testme/kernel.py::to_json",
        "call_sites": [
         {
-         "line": 130,
+         "line": 132,
          "column": 22
         }
        ],
@@ -6882,7 +6882,7 @@
        "target": "src/testme/kernel.py|src/testme/kernel.py::audit_declarations",
        "call_sites": [
         {
-         "line": 138,
+         "line": 140,
          "column": 13
         }
        ],
@@ -6893,7 +6893,7 @@
        "target": "src/testme/kernel.py|src/testme/kernel.py::to_json",
        "call_sites": [
         {
-         "line": 146,
+         "line": 148,
          "column": 40
         }
        ],
@@ -6904,7 +6904,7 @@
        "target": "src/testme/kernel.py|src/testme/kernel.py::to_json",
        "call_sites": [
         {
-         "line": 155,
+         "line": 157,
          "column": 40
         }
        ],
@@ -6915,7 +6915,7 @@
        "target": "src/testme/kernel.py|src/testme/kernel.py::check_source",
        "call_sites": [
         {
-         "line": 160,
+         "line": 162,
          "column": 13
         }
        ],
@@ -6926,7 +6926,7 @@
        "target": "src/testme/kernel.py|src/testme/kernel.py::find_lake",
        "call_sites": [
         {
-         "line": 10,
+         "line": 12,
          "column": 4
         }
        ],
@@ -6937,7 +6937,7 @@
        "target": "src/testme/kernel.py|src/testme/kernel.py::lean_project_dir",
        "call_sites": [
         {
-         "line": 10,
+         "line": 12,
          "column": 27
         }
        ],
@@ -6972,32 +6972,32 @@
     {
      "qualified_name": "src/testme/law.py::Law",
      "reference_file": "src/testme/law.py",
-     "reference_start_line": 17,
-     "reference_end_line": 23
+     "reference_start_line": 18,
+     "reference_end_line": 24
     },
     {
      "qualified_name": "src/testme/law.py::to_api",
      "reference_file": "src/testme/law.py",
-     "reference_start_line": 24,
-     "reference_end_line": 33
+     "reference_start_line": 25,
+     "reference_end_line": 34
     },
     {
      "qualified_name": "src/testme/law.py::law",
      "reference_file": "src/testme/law.py",
-     "reference_start_line": 34,
-     "reference_end_line": 34
+     "reference_start_line": 35,
+     "reference_end_line": 35
     },
     {
      "qualified_name": "src/testme/law.py::decorate",
      "reference_file": "src/testme/law.py",
-     "reference_start_line": 35,
-     "reference_end_line": 44
+     "reference_start_line": 36,
+     "reference_end_line": 45
     },
     {
      "qualified_name": "src/testme/law.py::wrapper",
      "reference_file": "src/testme/law.py",
-     "reference_start_line": 45,
-     "reference_end_line": 76
+     "reference_start_line": 46,
+     "reference_end_line": 81
     },
     {
      "qualified_name": "tests/test_plugin.py::sample_law",
@@ -8148,7 +8148,7 @@
      "target": "src/testme/api.py|src/testme/api.py::verify",
      "call_sites": [
       {
-       "line": 36,
+       "line": 38,
        "column": 13
       }
      ],
@@ -8159,7 +8159,7 @@
      "target": "src/testme/api.py|src/testme/api.py::verify",
      "call_sites": [
       {
-       "line": 44,
+       "line": 46,
        "column": 13
       }
      ],
@@ -8170,7 +8170,7 @@
      "target": "src/testme/api.py|src/testme/api.py::verify",
      "call_sites": [
       {
-       "line": 52,
+       "line": 54,
        "column": 13
       }
      ],
@@ -8181,7 +8181,7 @@
      "target": "src/testme/api.py|src/testme/api.py::verify",
      "call_sites": [
       {
-       "line": 59,
+       "line": 61,
        "column": 13
       }
      ],
@@ -8192,7 +8192,7 @@
      "target": "src/testme/api.py|src/testme/api.py::verify",
      "call_sites": [
       {
-       "line": 70,
+       "line": 72,
        "column": 13
       }
      ],
@@ -8203,7 +8203,7 @@
      "target": "src/testme/api.py|src/testme/api.py::verify",
      "call_sites": [
       {
-       "line": 81,
+       "line": 83,
        "column": 13
       }
      ],
@@ -8214,7 +8214,7 @@
      "target": "src/testme/api.py|src/testme/api.py::verify",
      "call_sites": [
       {
-       "line": 57,
+       "line": 59,
        "column": 13
       }
      ],
@@ -8225,7 +8225,7 @@
      "target": "src/testme/api.py|src/testme/api.py::verify",
      "call_sites": [
       {
-       "line": 64,
+       "line": 66,
        "column": 13
       }
      ],
@@ -8236,7 +8236,7 @@
      "target": "src/testme/api.py|src/testme/api.py::verify",
      "call_sites": [
       {
-       "line": 73,
+       "line": 75,
        "column": 13
       }
      ],
@@ -8247,7 +8247,7 @@
      "target": "src/testme/api.py|src/testme/api.py::verify",
      "call_sites": [
       {
-       "line": 82,
+       "line": 84,
        "column": 13
       }
      ],
@@ -8258,7 +8258,7 @@
      "target": "src/testme/api.py|src/testme/api.py::verify",
      "call_sites": [
       {
-       "line": 145,
+       "line": 147,
        "column": 13
       }
      ],
@@ -8269,7 +8269,7 @@
      "target": "src/testme/api.py|src/testme/api.py::verify",
      "call_sites": [
       {
-       "line": 151,
+       "line": 153,
        "column": 13
       }
      ],
@@ -8280,7 +8280,7 @@
      "target": "src/testme/audit/__init__.py|src/testme/audit/__init__.py::audit_proof",
      "call_sites": [
       {
-       "line": 20,
+       "line": 22,
        "column": 11
       }
      ],
@@ -8291,7 +8291,7 @@
      "target": "src/testme/audit/__init__.py|src/testme/audit/__init__.py::audit_proof",
      "call_sites": [
       {
-       "line": 24,
+       "line": 26,
        "column": 11
       }
      ],
@@ -8302,7 +8302,7 @@
      "target": "src/testme/api.py|src/testme/api.py::verify",
      "call_sites": [
       {
-       "line": 28,
+       "line": 30,
        "column": 13
       }
      ],
@@ -8313,7 +8313,7 @@
      "target": "src/testme/api.py|src/testme/api.py::translate",
      "call_sites": [
       {
-       "line": 35,
+       "line": 37,
        "column": 13
       }
      ],
@@ -8324,7 +8324,7 @@
      "target": "src/testme/api.py|src/testme/api.py::translate",
      "call_sites": [
       {
-       "line": 40,
+       "line": 42,
        "column": 13
       }
      ],
@@ -8335,7 +8335,7 @@
      "target": "src/testme/api.py|src/testme/api.py::verify",
      "call_sites": [
       {
-       "line": 45,
+       "line": 47,
        "column": 13
       }
      ],
@@ -8346,7 +8346,7 @@
      "target": "src/testme/api.py|src/testme/api.py::verify",
      "call_sites": [
       {
-       "line": 50,
+       "line": 52,
        "column": 13
       }
      ],
@@ -8357,7 +8357,7 @@
      "target": "src/testme/api.py|src/testme/api.py::check_axioms",
      "call_sites": [
       {
-       "line": 56,
+       "line": 58,
        "column": 15
       }
      ],
@@ -8368,7 +8368,7 @@
      "target": "src/testme/api.py|src/testme/api.py::check_axioms",
      "call_sites": [
       {
-       "line": 61,
+       "line": 63,
        "column": 15
       }
      ],
@@ -8379,7 +8379,7 @@
      "target": "src/testme/api.py|src/testme/api.py::check_axioms",
      "call_sites": [
       {
-       "line": 66,
+       "line": 68,
        "column": 15
       }
      ],
@@ -8459,7 +8459,7 @@
      "target": "src/testme/api.py|src/testme/api.py::verify",
      "call_sites": [
       {
-       "line": 47,
+       "line": 52,
        "column": 25
       }
      ],
@@ -8475,7 +8475,7 @@
      "target": "src/testme/api.py|src/testme/api.py::verify",
      "call_sites": [
       {
-       "line": 47,
+       "line": 52,
        "column": 25
       }
      ],
@@ -8496,7 +8496,7 @@
      "target": "src/testme/determinism.py|src/testme/determinism.py::canonical_json",
      "call_sites": [
       {
-       "line": 57,
+       "line": 62,
        "column": 41
       }
      ],
@@ -8512,7 +8512,7 @@
      "target": "src/testme/determinism.py|src/testme/determinism.py::canonical_json",
      "call_sites": [
       {
-       "line": 57,
+       "line": 62,
        "column": 41
       }
      ],

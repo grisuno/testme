@@ -14,6 +14,8 @@ from testme.kernel import (
     parse_axioms,
 )
 
+pytestmark = pytest.mark.lean
+
 LEAN_AVAILABLE = find_lake() is not None and lean_project_dir() is not None
 needs_lean = pytest.mark.skipif(not LEAN_AVAILABLE, reason="Lean toolchain not installed")
 

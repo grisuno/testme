@@ -4,6 +4,8 @@ from pathlib import Path
 
 import pytest
 
+pytestmark = pytest.mark.lean
+
 LEAN_DIR = Path(__file__).resolve().parents[1] / "Lean"
 
 

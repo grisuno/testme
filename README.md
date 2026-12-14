@@ -1,19 +1,58 @@
 # testme
 
-Formal verification for pure Python functions with pytest and Lean 4: write `requires`/`ensures` laws, run `pytest --testme`, and Lean's kernel checks the universal theorem for the closed subset that has a Lean model. Constructs outside that subset are rejected with a structured diagnostic, never ignored.
+Formal verification for pure Python (and a closed C subset) with pytest and
+Lean 4: write `requires`/`ensures` laws next to your code and
+`pytest --testme` translates the code to Lean, where the kernel checks the
+universal theorem. Anything outside the subset is rejected with a structured
+diagnostic, never ignored.
 
-- One core (`testme.api`) and four fronts: pytest plugin, CLI, MCP in code mode, and an agent skill.
-- A C front end (`tm.translate_c`) lowers a closed subset of C into the same TIR as Python, so a C port and its Python original can be compared in Lean.
-- Deterministic by design: canonical JSON, content-addressed cache, pinned toolchains, verifiable receipts.
-- Automatable by agent, cron or human through the same execution path.
-
-The full specification lives in [PLAN.md](PLAN.md).
-
-to install 
+- One core (`testme.api`) and four fronts: pytest plugin, CLI, MCP in code
+  mode, and agent skills.
+- Deterministic by design: canonical JSON, content hashes, pinned toolchains,
+  verifiable receipts.
+- The C front end lowers C into the same TIR as Python, so a port and its
+  original can be compared in the same model.
 
 ```bash
-pip install testme-lean   # import testme
+pip install testme-lean   # import testme; needs elan + Lean 4
 ```
+
+```python
+from testme import law
+
+
+def suma(xs):
+    return sum(xs)
+
+
+@law(requires="True", ensures="suma([]) == 0", proof="rfl")
+def test_sum_empty():
+    assert suma([]) == 0
+```
+
+```bash
+pytest --testme
+```
+
+## Topics
+
+| Topic | Documentation |
+| --- | --- |
+| Install, first law, first receipt | [docs/quickstart.md](docs/quickstart.md) |
+| Python subset: what is accepted and what is rejected | [docs/python-subset.md](docs/python-subset.md) |
+| Writing `requires`/`ensures` laws and Lean proofs | [docs/laws.md](docs/laws.md) |
+| The C front end and its integer semantics | [docs/c-frontend.md](docs/c-frontend.md) |
+| Differential grounding of builtins against CPython | [docs/grounding.md](docs/grounding.md) |
+| Trust model, kernel sandbox and code-mode sandbox | [docs/trust-model.md](docs/trust-model.md) |
+| CLI reference and exit codes | [docs/cli.md](docs/cli.md) |
+| pytest plugin, markers and environment variables | [docs/pytest-plugin.md](docs/pytest-plugin.md) |
+| MCP code mode (`run` tool, SDK surface) | [docs/mcp-code-mode.md](docs/mcp-code-mode.md) |
+| Receipts, hashes and the verification cache | [docs/receipts-and-cache.md](docs/receipts-and-cache.md) |
+| Architecture and invariants | [docs/architecture.md](docs/architecture.md) |
+| Local dev loop, release gate, deploynator + readmenator | [docs/development.md](docs/development.md) |
+| Agent skills shipped with the repo | [docs/skills.md](docs/skills.md) |
+
+The full specification lives in [PLAN.md](PLAN.md); agent rules in [AGENTS.md](AGENTS.md).
 
 A project courtesy of **LazyOwn Redteam**.
 
@@ -24,6 +63,13 @@ A project courtesy of **LazyOwn Redteam**.
 Deployed with [deploynator](https://github.com/grisuno/deploynator)
 
 <!-- /deploynator-footer -->
+<!-- testme-footer -->
+
+---
+
+Tested with [TestMe](https://github.com/grisuno/testme)
+
+<!-- /testme-footer -->
 
 <!-- readmenator-kb-link -->
 ## Knowledge Base
@@ -64,7 +110,7 @@ a zero-token polyglot static analysis tool. Regenerate with
   - `graph-force.html` -- Force-graph explorer (2D/3D, reach, paths, lenses)
   - `graph-bundle.html` -- Edge bundle explorer (circle + sphere)
   - `components.html` -- Component diagrams
-- **[docs/](./docs/)** -- Static site (GitHub Pages ready).
+- **[readmenator-site/](./readmenator-site/)** -- Static site (GitHub Pages ready).
   - Gallery copy + `llms.txt` (agent entry point) + `md/` docs + video
 - **[readmenator-diagrams/](./readmenator-diagrams/)** -- Component diagrams.
   - `analysis.json` + `graph LR` markdown + per-component pages + `index.html`
@@ -81,10 +127,3 @@ AI agents: Read `readmenator-wiki/index.md` first for the big picture, then `rea
 Developers: Read `KNOWLEDGE_BASE.md` for full architecture reference, open `readmenator-maps/index.html` for the visual gallery.
 <!-- /readmenator-kb-link -->
 
-<!-- testme-footer -->
-
----
-
-Tested with [TestMe](https://github.com/grisuno/testme)
-
-<!-- /testme-footer -->

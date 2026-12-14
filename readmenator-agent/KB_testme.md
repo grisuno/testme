@@ -141,11 +141,11 @@
 - Layer: testing
 - Language: py
 - Symbols:
-  - `Law` (class, line 17) `class Law`
-  - `law` (function, line 34) `def law()`
-  - `to_api` (method, line 24) `def to_api(self)`
-  - `decorate` (function, line 35) `def decorate(fn)`
-  - `wrapper` (function, line 45) `def wrapper()`
+  - `Law` (class, line 18) `class Law`
+  - `law` (function, line 35) `def law()`
+  - `to_api` (method, line 25) `def to_api(self)`
+  - `decorate` (function, line 36) `def decorate(fn)`
+  - `wrapper` (function, line 46) `def wrapper()`
 - Imported by: `src/testme/__init__.py`, `tests/test_plugin.py`
 
 ## src/testme/plugin.py

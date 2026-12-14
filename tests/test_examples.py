@@ -7,6 +7,8 @@ import pytest
 from testme import api
 from testme.kernel import find_lake, lean_project_dir
 
+pytestmark = pytest.mark.lean
+
 ROOT = Path(__file__).resolve().parents[1]
 needs_lean = pytest.mark.skipif(
     find_lake() is None or lean_project_dir(ROOT) is None,

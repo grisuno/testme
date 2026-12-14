@@ -73,13 +73,13 @@ This community groups 10 file(s) rooted at `src/testme` with dominant language p
 ## Risks
 
 - [taint high] `scripts/release_gate.py` -> `scripts/release_gate.py` via `subprocess` (0 hops)
-- [taint high] `scripts/release_gate.py` -> `src/testme/cli.py` via `subprocess` (1 hops)
 - [taint high] `scripts/release_gate.py` -> `src/testme/mcp/server.py` via `subprocess` (1 hops)
+- [taint high] `scripts/release_gate.py` -> `src/testme/cli.py` via `subprocess` (1 hops)
 - [taint high] `scripts/release_gate.py` -> `src/testme/sandbox.py` via `subprocess` (2 hops)
 - [taint high] `scripts/release_gate.py` -> `src/testme/determinism.py` via `subprocess` (2 hops)
 - [taint high] `scripts/release_gate.py` -> `src/testme/api.py` via `subprocess` (3 hops)
-- [taint high] `scripts/release_gate.py` -> `src/testme/badge.py` via `subprocess` (4 hops)
 - [taint high] `scripts/release_gate.py` -> `src/testme/kernel.py` via `subprocess` (4 hops)
+- [taint high] `scripts/release_gate.py` -> `src/testme/badge.py` via `subprocess` (4 hops)
 - [layer strict] `src/testme/sandbox.py` (testing) -> `src/testme/api.py` (presentation)
 
 ## Open Questions

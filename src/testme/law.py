@@ -11,6 +11,7 @@ from testme import determinism as det
 F = TypeVar("F", bound=Callable[..., Any])
 
 VERIFY_ENV = "TESTME_VERIFY"
+FAST_ENV = "TESTME_DEV_FAST"
 
 
 @dataclass(frozen=True)
@@ -44,6 +45,10 @@ def law(*, requires: str, ensures: str, proof: str | None = None) -> Callable[[F
 
         def wrapper(*args: Any, **kwargs: Any) -> None:
             if os.environ.get(VERIFY_ENV) == "1":
+                if os.environ.get(FAST_ENV) == "1":
+                    import pytest
+
+                    pytest.skip("kernel disabled by TESTME_DEV_FAST; run without it to verify")
                 result = api.verify(
                     spec.to_api(),
                     proof=spec.proof,

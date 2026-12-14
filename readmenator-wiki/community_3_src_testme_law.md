@@ -16,11 +16,11 @@ This community groups 3 file(s) rooted at `src/testme` with dominant language py
 
 ## Key Symbols
 
-- `Law` (class, `src/testme/law.py:17`) `class Law`
-- `to_api` (method, `src/testme/law.py:24`) `def to_api(self)`
-- `law` (function, `src/testme/law.py:34`) `def law()`
-- `decorate` (function, `src/testme/law.py:35`) `def decorate(fn)`
-- `wrapper` (function, `src/testme/law.py:45`) `def wrapper()`
+- `Law` (class, `src/testme/law.py:18`) `class Law`
+- `to_api` (method, `src/testme/law.py:25`) `def to_api(self)`
+- `law` (function, `src/testme/law.py:35`) `def law()`
+- `decorate` (function, `src/testme/law.py:36`) `def decorate(fn)`
+- `wrapper` (function, `src/testme/law.py:46`) `def wrapper()`
 - `sample_law` (function, `tests/test_plugin.py:7`) `def sample_law(x)`
 - `test_metadata` (function, `tests/test_plugin.py:11`) `def test_metadata()`
 - `test_skips_without_verify` (function, `tests/test_plugin.py:19`) `def test_skips_without_verify(monkeypatch)`

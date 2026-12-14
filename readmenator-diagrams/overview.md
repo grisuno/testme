@@ -71,11 +71,11 @@ src/testme: law groups 3 files (py) around Law, to_api, law, decorate, wrapper.
 
 **Related Classes/Methods**:
 
-- <a href="../src/testme/law.py#L17-L23">src/testme/law.py::Law</a>
-- <a href="../src/testme/law.py#L24-L33">src/testme/law.py::to_api</a>
+- <a href="../src/testme/law.py#L18-L24">src/testme/law.py::Law</a>
+- <a href="../src/testme/law.py#L25-L34">src/testme/law.py::to_api</a>
 - <a href="../src/testme/law.py">src/testme/law.py::law</a>
-- <a href="../src/testme/law.py#L35-L44">src/testme/law.py::decorate</a>
-- <a href="../src/testme/law.py#L45-L76">src/testme/law.py::wrapper</a>
+- <a href="../src/testme/law.py#L36-L45">src/testme/law.py::decorate</a>
+- <a href="../src/testme/law.py#L46-L81">src/testme/law.py::wrapper</a>
 - <a href="../tests/test_plugin.py#L7-L10">tests/test_plugin.py::sample_law</a>
 - <a href="../tests/test_plugin.py#L11-L18">tests/test_plugin.py::test_metadata</a>
 - <a href="../tests/test_plugin.py#L19-L24">tests/test_plugin.py::test_skips_without_verify</a>

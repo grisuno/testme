@@ -3,6 +3,8 @@ import pytest
 from testme.grounding import LEAN_EVALUATORS, differential, ground_builtin
 from testme.kernel import find_lake, lean_project_dir
 
+pytestmark = pytest.mark.lean
+
 needs_lean = pytest.mark.skipif(
     find_lake() is None or lean_project_dir() is None,
     reason="Lean toolchain not installed",

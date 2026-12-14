@@ -88,6 +88,17 @@ later answers instead of re-verifying from scratch.
   the release; a verified receipt is a prerequisite, not an option.
 - Documentation: link each verified function to its receipt in the knowledge
   base. The spec lives in the code (`@law`), not in separate docs.
+- Hand-written reference: `docs/laws.md`, `docs/python-subset.md`,
+  `docs/c-frontend.md`, `docs/grounding.md`, `docs/trust-model.md`,
+  `docs/receipts-and-cache.md`.
+
+### Local loop vs release gate
+
+- Fast iteration: `make fast` (kernel-backed tests and laws are skipped, never
+  passed), `testme ground <builtin>`, `tm.translate(...)` for diagnostics.
+- Kernel check: `pytest --testme -k <law>` or `tm.verify(law, source=...)`.
+- Release: deploynator runs the full suite, `lake build` and the release gate;
+  the kernel is mandatory there. Never add a skip flag to the release path.
 
 ## Code mode
 
