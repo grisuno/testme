@@ -14,7 +14,7 @@ diagnostic, never ignored.
   original can be compared in the same model.
 
 ```bash
-pip install testme-lean   # import testme; needs elan + Lean 4
+pip install testme_lean   # import testme; needs elan + Lean 4
 ```
 
 ```python
