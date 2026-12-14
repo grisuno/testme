@@ -1,17 +1,17 @@
 {
   "tool": "readmenator",
   "schema_version": 2,
-  "generated_at": "2026-12-14T04:38:47Z",
+  "generated_at": "2026-12-14T05:07:44Z",
   "project_root": ".",
   "project_name": "testme",
-  "git_commit": "f9028bb7ab6f913048e611978443beb5460fb471",
+  "git_commit": "affa96661e09661921c50f3fe3967d1cba039585",
   "git_branch": "main",
-  "source_fingerprint": "3d4d4cd769e9eb69dd16224fede6500798fdadeb904ec6b18eaa525b185008cd",
+  "source_fingerprint": "c000490e9ae3f484f93d759d308be87f679923bc7af52e19506125d0eb5d4c6e",
   "freshness_check": "readmenator . fresh  # exit 0 = docs match sources, exit 1 = run: readmenator . --rebuild",
   "files": 44,
-  "symbols": 443,
-  "imports": 211,
-  "calls": 2189,
+  "symbols": 445,
+  "imports": 213,
+  "calls": 2200,
   "inherits": 3,
   "resolved_imports": 41,
   "security_findings": 0,
@@ -44,18 +44,18 @@
   "documents": [
     {
       "path": "API.md",
-      "lines": 52,
-      "approx_tokens": 966
+      "lines": 53,
+      "approx_tokens": 984
     },
     {
       "path": "ARCHITECTURE.md",
       "lines": 80,
-      "approx_tokens": 1131
+      "approx_tokens": 1136
     },
     {
       "path": "CONCEPTS.md",
       "lines": 120,
-      "approx_tokens": 3543
+      "approx_tokens": 3551
     },
     {
       "path": "GOTCHAS.md",
@@ -79,8 +79,8 @@
     },
     {
       "path": "KB_misc.md",
-      "lines": 189,
-      "approx_tokens": 2411
+      "lines": 190,
+      "approx_tokens": 2425
     },
     {
       "path": "KB_testme.md",
@@ -89,8 +89,8 @@
     },
     {
       "path": "KB_tests.md",
-      "lines": 307,
-      "approx_tokens": 5373
+      "lines": 308,
+      "approx_tokens": 5397
     },
     {
       "path": "MEMORY.md",
@@ -104,8 +104,8 @@
     },
     {
       "path": "SYMBOLS.md",
-      "lines": 447,
-      "approx_tokens": 11295
+      "lines": 449,
+      "approx_tokens": 11344
     },
     {
       "path": "recipes/add-function.md",

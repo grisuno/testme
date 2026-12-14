@@ -15,7 +15,8 @@
 
 ## scripts/release_gate.py
 Depends on: `src/testme/cli.py`, `src/testme/mcp/server.py`
-- `main` (function) `scripts/release_gate.py:12` `def main()`
+- `lean_build` (function) `scripts/release_gate.py:14` `def lean_build()`
+- `main` (function) `scripts/release_gate.py:30` `def main()`
 
 ## src/testme/api.py
 Depends on: `src/testme/badge.py`, `src/testme/kernel.py`
@@ -36,17 +37,17 @@ Imported by: `examples/code_mode.py`, `src/testme/audit/__init__.py`, `src/testm
 - `translate` (function) `src/testme/api.py:217` `def translate(source, module)`
 - `translate_c` (function) `src/testme/api.py:234` `def translate_c(source, module)` -- Parse pure C source into the same TIR as Python, or reject it.
 - `verify` (function) `src/testme/api.py:305` `def verify(law)`
-- `check_axioms` (function) `src/testme/api.py:434` `def check_axioms(lean_src, filename)`
-- `propose` (function) `src/testme/api.py:440` `def propose(path)` -- Propose `@law` decorators as a diff; never silently rewrites a test body.
-- `mine` (function) `src/testme/api.py:447` `def mine(target)` -- Mine a ReadMenator graph (or a directory through the CLI) into law candidates.
-- `kernel_axioms` (function) `src/testme/api.py:454` `def kernel_axioms(lean_src)` -- Audit the axioms of every theorem with the kernel, per declaration.
-- `ground` (function) `src/testme/api.py:461` `def ground(builtin, n, seed)`
-- `_Cache.root` (method) `src/testme/api.py:472` `def root(self)`
-- `_Cache.stats` (method) `src/testme/api.py:475` `def stats(self)`
-- `_Cache.invalidate` (method) `src/testme/api.py:482` `def invalidate(self)`
-- `_Cache.key` (method) `src/testme/api.py:491` `def key(self)`
-- `emit` (function) `src/testme/api.py:519` `def emit(value)`
-- `export` (function) `src/testme/api.py:526` `def export(name)`
-- `mark_tested` (function) `src/testme/api.py:534` `def mark_tested(project_path)` -- Leave the anchored TestMe footer in the project README.
-- `report` (function) `src/testme/api.py:541` `def report(receipt)`
-- `help` (function) `src/testme/api.py:612` `def help(topic)`
+- `check_axioms` (function) `src/testme/api.py:433` `def check_axioms(lean_src, filename)`
+- `propose` (function) `src/testme/api.py:439` `def propose(path)` -- Propose `@law` decorators as a diff; never silently rewrites a test body.
+- `mine` (function) `src/testme/api.py:446` `def mine(target)` -- Mine a ReadMenator graph (or a directory through the CLI) into law candidates.
+- `kernel_axioms` (function) `src/testme/api.py:453` `def kernel_axioms(lean_src)` -- Audit the axioms of every theorem with the kernel, per declaration.
+- `ground` (function) `src/testme/api.py:460` `def ground(builtin, n, seed)`
+- `_Cache.root` (method) `src/testme/api.py:471` `def root(self)`
+- `_Cache.stats` (method) `src/testme/api.py:474` `def stats(self)`
+- `_Cache.invalidate` (method) `src/testme/api.py:481` `def invalidate(self)`
+- `_Cache.key` (method) `src/testme/api.py:490` `def key(self)`
+- `emit` (function) `src/testme/api.py:518` `def emit(value)`
+- `export` (function) `src/testme/api.py:525` `def export(name)`
+- `mark_tested` (function) `src/testme/api.py:533` `def mark_tested(project_path)` -- Leave the anchored TestMe footer in the project README.
+- `report` (function) `src/testme/api.py:540` `def report(receipt)`
+- `help` (function) `src/testme/api.py:611` `def help(topic)`

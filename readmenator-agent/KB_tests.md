@@ -12,13 +12,14 @@
   - `test_reject_class` (function, line 41) `def test_reject_class()`
   - `test_reject_syntax_error` (function, line 46) `def test_reject_syntax_error()`
   - `test_reject_unknown_callable` (function, line 52) `def test_reject_unknown_callable()`
-  - `test_verify_is_structured_and_deterministic` (function, line 58) `def test_verify_is_structured_and_deterministic()`
-  - `test_receipt_shape_matches_schema_contract` (function, line 69) `def test_receipt_shape_matches_schema_contract()`
-  - `test_verify_reports_missing_proof` (function, line 85) `def test_verify_reports_missing_proof()`
-  - `test_check_axioms` (function, line 90) `def test_check_axioms()`
-  - `test_cache_stats` (function, line 95) `def test_cache_stats(tmp_path, monkeypatch)`
-  - `test_help_topics` (function, line 104) `def test_help_topics()`
-  - `test_verify_rejects_vacuous_requires` (function, line 110) `def test_verify_rejects_vacuous_requires()`
+  - `test_verify_accepts_source_text` (function, line 58) `def test_verify_accepts_source_text()`
+  - `test_verify_is_structured_and_deterministic` (function, line 65) `def test_verify_is_structured_and_deterministic()`
+  - `test_receipt_shape_matches_schema_contract` (function, line 76) `def test_receipt_shape_matches_schema_contract()`
+  - `test_verify_reports_missing_proof` (function, line 92) `def test_verify_reports_missing_proof()`
+  - `test_check_axioms` (function, line 97) `def test_check_axioms()`
+  - `test_cache_stats` (function, line 102) `def test_cache_stats(tmp_path, monkeypatch)`
+  - `test_help_topics` (function, line 111) `def test_help_topics()`
+  - `test_verify_rejects_vacuous_requires` (function, line 117) `def test_verify_rejects_vacuous_requires()`
 
 ## tests/test_audit.py
 - Layer: testing

@@ -10,7 +10,7 @@ This community groups 10 file(s) rooted at `src/testme` with dominant language p
 
 | File | Language | Layer | Symbols | Doc |
 |------|----------|-------|---------|-----|
-| `scripts/release_gate.py` | py | utility | 1 | yes |
+| `scripts/release_gate.py` | py | utility | 2 | yes |
 | `src/testme/__main__.py` | py | testing | 0 | no |
 | `src/testme/cli.py` | py | testing | 13 | no |
 | `src/testme/determinism.py` | py | testing | 10 | no |
@@ -23,7 +23,8 @@ This community groups 10 file(s) rooted at `src/testme` with dominant language p
 
 ## Key Symbols
 
-- `main` (function, `scripts/release_gate.py:12`) `def main()`
+- `lean_build` (function, `scripts/release_gate.py:14`) `def lean_build()`
+- `main` (function, `scripts/release_gate.py:30`) `def main()`
 - `_cmd_version` (function, `src/testme/cli.py:27`) `def _cmd_version(args)`
 - `_cmd_help` (function, `src/testme/cli.py:32`) `def _cmd_help(args)`
 - `_cmd_translate` (function, `src/testme/cli.py:37`) `def _cmd_translate(args)`
@@ -52,7 +53,6 @@ This community groups 10 file(s) rooted at `src/testme` with dominant language p
 - `main` (function, `src/testme/mcp/server.py:36`) `def main()`
 - `RunResult` (class, `src/testme/sandbox.py:119`) `class RunResult`
 - `to_json` (method, `src/testme/sandbox.py:128`) `def to_json(self)`
-- `preflight` (function, `src/testme/sandbox.py:140`) `def preflight(code)`
 
 ## Internal vs External Edges
 
@@ -72,16 +72,20 @@ This community groups 10 file(s) rooted at `src/testme` with dominant language p
 
 ## Risks
 
-- [taint high] `src/testme/sandbox.py` -> `src/testme/sandbox.py` via `subprocess` (0 hops)
-- [taint high] `src/testme/sandbox.py` -> `src/testme/api.py` via `subprocess` (1 hops)
-- [taint high] `src/testme/sandbox.py` -> `src/testme/kernel.py` via `subprocess` (2 hops)
-- [taint high] `src/testme/sandbox.py` -> `src/testme/badge.py` via `subprocess` (2 hops)
+- [taint high] `scripts/release_gate.py` -> `scripts/release_gate.py` via `subprocess` (0 hops)
+- [taint high] `scripts/release_gate.py` -> `src/testme/cli.py` via `subprocess` (1 hops)
+- [taint high] `scripts/release_gate.py` -> `src/testme/mcp/server.py` via `subprocess` (1 hops)
+- [taint high] `scripts/release_gate.py` -> `src/testme/sandbox.py` via `subprocess` (2 hops)
+- [taint high] `scripts/release_gate.py` -> `src/testme/determinism.py` via `subprocess` (2 hops)
+- [taint high] `scripts/release_gate.py` -> `src/testme/api.py` via `subprocess` (3 hops)
+- [taint high] `scripts/release_gate.py` -> `src/testme/badge.py` via `subprocess` (4 hops)
+- [taint high] `scripts/release_gate.py` -> `src/testme/kernel.py` via `subprocess` (4 hops)
 - [layer strict] `src/testme/sandbox.py` (testing) -> `src/testme/api.py` (presentation)
 
 ## Open Questions
 
 - Why do 9 file(s) lack file-level docs (e.g. `src/testme/__main__.py`)? What purpose do they serve?
-- Is the dangerous import `subprocess` in `src/testme/sandbox.py` still required, or can it be isolated?
+- Is the dangerous import `subprocess` in `scripts/release_gate.py` still required, or can it be isolated?
 - What would break if the most connected file in src/testme: cli changed?
 - Should src/testme: cli be split, given cohesion 0.92?
 

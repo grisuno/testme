@@ -43,7 +43,7 @@
 - `conftest.py` -> pathlib, sys
 - `examples/suma.py` -> testme
 - `examples/total.py` -> testme
-- `scripts/release_gate.py` -> asyncio, pathlib, sys, testme
+- `scripts/release_gate.py` -> asyncio, pathlib, shutil, subprocess, sys, testme
 - `src/testme/__init__.py` -> importlib.metadata, testme
 - `src/testme/api.py` -> __future__, ast, dataclasses, functools, os, pathlib, platform, shutil, subprocess, testme, testme.audit, testme.cfront, testme.emit, testme.grounding, testme.mine, testme.propose, testme.tir, typing
 - `src/testme/audit/__init__.py` -> __future__, dataclasses, re, typing

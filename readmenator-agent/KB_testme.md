@@ -29,18 +29,18 @@
   - `_law_roots` (function, line 251) `def _law_roots(law)`
   - `_law_closure` (function, line 264) `def _law_closure(text, law)`
   - `verify` (function, line 305) `def verify(law)`
-  - `check_axioms` (function, line 434) `def check_axioms(lean_src, filename)`
-  - `propose` (function, line 440) `def propose(path)`
-  - `mine` (function, line 447) `def mine(target)`
-  - `kernel_axioms` (function, line 454) `def kernel_axioms(lean_src)`
-  - `ground` (function, line 461) `def ground(builtin, n, seed)`
-  - `_Cache` (class, line 471) `class _Cache`
-  - `_set_emitter` (function, line 514) `def _set_emitter(emitter)`
-  - `emit` (function, line 519) `def emit(value)`
-  - `export` (function, line 526) `def export(name)`
-  - `mark_tested` (function, line 534) `def mark_tested(project_path)`
-  - `report` (function, line 541) `def report(receipt)`
-  - `help` (function, line 612) `def help(topic)`
+  - `check_axioms` (function, line 433) `def check_axioms(lean_src, filename)`
+  - `propose` (function, line 439) `def propose(path)`
+  - `mine` (function, line 446) `def mine(target)`
+  - `kernel_axioms` (function, line 453) `def kernel_axioms(lean_src)`
+  - `ground` (function, line 460) `def ground(builtin, n, seed)`
+  - `_Cache` (class, line 470) `class _Cache`
+  - `_set_emitter` (function, line 513) `def _set_emitter(emitter)`
+  - `emit` (function, line 518) `def emit(value)`
+  - `export` (function, line 525) `def export(name)`
+  - `mark_tested` (function, line 533) `def mark_tested(project_path)`
+  - `report` (function, line 540) `def report(receipt)`
+  - `help` (function, line 611) `def help(topic)`
   - `__init__` (method, line 42) `def __init__(self, code, message, hint)`
   - `to_json` (method, line 48) `def to_json(self)`
   - `to_json` (method, line 61) `def to_json(self)`
@@ -53,10 +53,10 @@
   - `format` (method, line 172) `def format(self)`
   - `find` (function, line 180) `def find(name)`
   - `project_dir` (function, line 187) `def project_dir()`
-  - `root` (method, line 472) `def root(self)`
-  - `stats` (method, line 475) `def stats(self)`
-  - `invalidate` (method, line 482) `def invalidate(self)`
-  - `key` (method, line 491) `def key(self)`
+  - `root` (method, line 471) `def root(self)`
+  - `stats` (method, line 474) `def stats(self)`
+  - `invalidate` (method, line 481) `def invalidate(self)`
+  - `key` (method, line 490) `def key(self)`
 - Depends on: `src/testme/badge.py`, `src/testme/kernel.py`
 - Imported by: `examples/code_mode.py`, `src/testme/audit/__init__.py`, `src/testme/cfront/__init__.py`, `src/testme/emit/__init__.py`, `src/testme/grounding/__init__.py`, `src/testme/kernel.py`, `src/testme/mine/__init__.py`, `src/testme/propose/__init__.py`, `src/testme/sandbox.py`, `src/testme/tir/__init__.py`, `tests/test_cfront.py`, `tests/test_cfront_oracle.py`, `tests/test_emit.py`
 

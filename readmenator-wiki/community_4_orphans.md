@@ -4,7 +4,7 @@
 
 ## Definition
 
-This community groups 12 file(s) rooted at `tests` with dominant language py (cohesion 0.00). Central symbols: `_by_name`, `_graph`, `_lake`, `_verified_law_this_session`, `countdown`, `emit`, `pytest_addoption`, `pytest_collection_modifyitems`. Core file: `tests/test_api.py` (15 symbols). Documented purpose: A2.4 first slice: loops with a literal bound unroll; the rest is rejected..
+This community groups 12 file(s) rooted at `tests` with dominant language py (cohesion 0.00). Central symbols: `_by_name`, `_graph`, `_lake`, `_verified_law_this_session`, `countdown`, `emit`, `pytest_addoption`, `pytest_collection_modifyitems`. Core file: `tests/test_api.py` (16 symbols). Documented purpose: A2.4 first slice: loops with a literal bound unroll; the rest is rejected..
 
 ## Files
 
@@ -15,7 +15,7 @@ This community groups 12 file(s) rooted at `tests` with dominant language py (co
 | `examples/total.py` | py | utility | 6 | no |
 | `src/testme/mcp/__init__.py` | py | testing | 0 | no |
 | `src/testme/plugin.py` | py | testing | 7 | no |
-| `tests/test_api.py` | py | testing | 15 | no |
+| `tests/test_api.py` | py | testing | 16 | no |
 | `tests/test_audit.py` | py | testing | 7 | no |
 | `tests/test_determinism.py` | py | testing | 5 | no |
 | `tests/test_lean_build.py` | py | testing | 2 | no |
@@ -49,12 +49,12 @@ This community groups 12 file(s) rooted at `tests` with dominant language py (co
 - `test_reject_class` (function, `tests/test_api.py:41`) `def test_reject_class()`
 - `test_reject_syntax_error` (function, `tests/test_api.py:46`) `def test_reject_syntax_error()`
 - `test_reject_unknown_callable` (function, `tests/test_api.py:52`) `def test_reject_unknown_callable()`
-- `test_verify_is_structured_and_deterministic` (function, `tests/test_api.py:58`) `def test_verify_is_structured_and_deterministic()`
-- `test_receipt_shape_matches_schema_contract` (function, `tests/test_api.py:69`) `def test_receipt_shape_matches_schema_contract()`
-- `test_verify_reports_missing_proof` (function, `tests/test_api.py:85`) `def test_verify_reports_missing_proof()`
-- `test_check_axioms` (function, `tests/test_api.py:90`) `def test_check_axioms()`
-- `test_cache_stats` (function, `tests/test_api.py:95`) `def test_cache_stats(tmp_path, monkeypatch)`
-- `test_help_topics` (function, `tests/test_api.py:104`) `def test_help_topics()`
+- `test_verify_accepts_source_text` (function, `tests/test_api.py:58`) `def test_verify_accepts_source_text()`
+- `test_verify_is_structured_and_deterministic` (function, `tests/test_api.py:65`) `def test_verify_is_structured_and_deterministic()`
+- `test_receipt_shape_matches_schema_contract` (function, `tests/test_api.py:76`) `def test_receipt_shape_matches_schema_contract()`
+- `test_verify_reports_missing_proof` (function, `tests/test_api.py:92`) `def test_verify_reports_missing_proof()`
+- `test_check_axioms` (function, `tests/test_api.py:97`) `def test_check_axioms()`
+- `test_cache_stats` (function, `tests/test_api.py:102`) `def test_cache_stats(tmp_path, monkeypatch)`
 
 ## Internal vs External Edges
 

@@ -9,7 +9,8 @@
 - Layer: utility
 - Language: py
 - Symbols:
-  - `main` (function, line 12) `def main()`
+  - `lean_build` (function, line 14) `def lean_build()`
+  - `main` (function, line 30) `def main()`
 - Depends on: `src/testme/cli.py`, `src/testme/mcp/server.py`
 
 ## src/testme/audit/__init__.py

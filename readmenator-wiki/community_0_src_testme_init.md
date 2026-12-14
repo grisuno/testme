@@ -51,10 +51,10 @@ This community groups 12 file(s) rooted at `tests` with dominant language py (co
 - `_law_roots` (function, `src/testme/api.py:251`) `def _law_roots(law)`
 - `_law_closure` (function, `src/testme/api.py:264`) `def _law_closure(text, law)` - Keep only the functions the law reaches; None when it needs none.
 - `verify` (function, `src/testme/api.py:305`) `def verify(law)`
-- `check_axioms` (function, `src/testme/api.py:434`) `def check_axioms(lean_src, filename)`
-- `propose` (function, `src/testme/api.py:440`) `def propose(path)` - Propose `@law` decorators as a diff; never silently rewrites a test body.
-- `mine` (function, `src/testme/api.py:447`) `def mine(target)` - Mine a ReadMenator graph (or a directory through the CLI) into law candidates.
-- `kernel_axioms` (function, `src/testme/api.py:454`) `def kernel_axioms(lean_src)` - Audit the axioms of every theorem with the kernel, per declaration.
+- `check_axioms` (function, `src/testme/api.py:433`) `def check_axioms(lean_src, filename)`
+- `propose` (function, `src/testme/api.py:439`) `def propose(path)` - Propose `@law` decorators as a diff; never silently rewrites a test body.
+- `mine` (function, `src/testme/api.py:446`) `def mine(target)` - Mine a ReadMenator graph (or a directory through the CLI) into law candidates.
+- `kernel_axioms` (function, `src/testme/api.py:453`) `def kernel_axioms(lean_src)` - Audit the axioms of every theorem with the kernel, per declaration.
 
 ## Internal vs External Edges
 
@@ -71,21 +71,21 @@ This community groups 12 file(s) rooted at `tests` with dominant language py (co
 
 ## Risks
 
+- [taint high] `scripts/release_gate.py` -> `src/testme/api.py` via `subprocess` (3 hops)
+- [taint high] `scripts/release_gate.py` -> `src/testme/badge.py` via `subprocess` (4 hops)
 - [taint high] `src/testme/api.py` -> `src/testme/api.py` via `subprocess` (0 hops)
-- [taint high] `src/testme/api.py` -> `src/testme/kernel.py` via `subprocess` (1 hops)
 - [taint high] `src/testme/api.py` -> `src/testme/badge.py` via `subprocess` (1 hops)
+- [taint high] `src/testme/api.py` -> `src/testme/kernel.py` via `subprocess` (1 hops)
 - [taint high] `src/testme/api.py` -> `src/testme/api.py` via `subprocess` (2 hops)
 - [taint high] `src/testme/kernel.py` -> `src/testme/api.py` via `subprocess` (1 hops)
 - [taint high] `src/testme/kernel.py` -> `src/testme/badge.py` via `subprocess` (2 hops)
 - [taint high] `src/testme/mine/__init__.py` -> `src/testme/mine/__init__.py` via `subprocess` (0 hops)
 - [taint high] `src/testme/mine/__init__.py` -> `src/testme/api.py` via `subprocess` (1 hops)
-- [taint high] `src/testme/mine/__init__.py` -> `src/testme/kernel.py` via `subprocess` (2 hops)
 - [taint high] `src/testme/mine/__init__.py` -> `src/testme/badge.py` via `subprocess` (2 hops)
-- [taint high] `src/testme/sandbox.py` -> `src/testme/api.py` via `subprocess` (1 hops)
-- [taint high] `src/testme/sandbox.py` -> `src/testme/badge.py` via `subprocess` (2 hops)
-- [taint high] `tests/test_cfront_oracle.py` -> `src/testme/api.py` via `subprocess` (1 hops)
-- [taint high] `tests/test_cfront_oracle.py` -> `src/testme/badge.py` via `subprocess` (2 hops)
+- [taint high] `src/testme/mine/__init__.py` -> `src/testme/kernel.py` via `subprocess` (2 hops)
 - [cycle] `src/testme/api.py` -> `src/testme/kernel.py` -> `src/testme/api.py`
+- [layer strict] `src/testme/audit/__init__.py` (testing) -> `src/testme/api.py` (presentation)
+- [layer strict] `src/testme/cfront/__init__.py` (testing) -> `src/testme/api.py` (presentation)
 
 ## Open Questions
 
