@@ -1,29 +1,29 @@
 {
   "tool": "readmenator",
   "schema_version": 2,
-  "generated_at": "2026-12-09T04:34:56Z",
+  "generated_at": "2026-12-14T04:38:47Z",
   "project_root": ".",
   "project_name": "testme",
-  "git_commit": "446e019acdd1cb2c3300dc2fbc4e0be640eb7324",
+  "git_commit": "f9028bb7ab6f913048e611978443beb5460fb471",
   "git_branch": "main",
-  "source_fingerprint": "555eec4c4eb2d5948ae69e3200647a4260f296dfa396b2c65143dde58d7b9785",
+  "source_fingerprint": "3d4d4cd769e9eb69dd16224fede6500798fdadeb904ec6b18eaa525b185008cd",
   "freshness_check": "readmenator . fresh  # exit 0 = docs match sources, exit 1 = run: readmenator . --rebuild",
-  "files": 27,
-  "symbols": 153,
-  "imports": 108,
-  "calls": 718,
-  "inherits": 1,
-  "resolved_imports": 17,
+  "files": 44,
+  "symbols": 443,
+  "imports": 211,
+  "calls": 2189,
+  "inherits": 3,
+  "resolved_imports": 41,
   "security_findings": 0,
   "languages": {
-    "py": 27
+    "py": 44
   },
   "subsystems": {
-    "examples": 2,
+    "examples": 3,
     "mcp": 3,
-    "misc": 5,
-    "testme": 8,
-    "tests": 9
+    "misc": 9,
+    "testme": 10,
+    "tests": 19
   },
   "entrypoints": [],
   "start_here": "INDEX.md",
@@ -44,53 +44,58 @@
   "documents": [
     {
       "path": "API.md",
-      "lines": 33,
-      "approx_tokens": 554
+      "lines": 52,
+      "approx_tokens": 966
     },
     {
       "path": "ARCHITECTURE.md",
-      "lines": 46,
-      "approx_tokens": 592
+      "lines": 80,
+      "approx_tokens": 1131
     },
     {
       "path": "CONCEPTS.md",
       "lines": 120,
-      "approx_tokens": 2545
+      "approx_tokens": 3543
     },
     {
       "path": "GOTCHAS.md",
-      "lines": 27,
-      "approx_tokens": 310
+      "lines": 40,
+      "approx_tokens": 530
     },
     {
       "path": "INDEX.md",
-      "lines": 31,
-      "approx_tokens": 357
+      "lines": 48,
+      "approx_tokens": 886
     },
     {
       "path": "KB_examples.md",
-      "lines": 13,
-      "approx_tokens": 73
+      "lines": 25,
+      "approx_tokens": 189
     },
     {
       "path": "KB_mcp.md",
       "lines": 20,
-      "approx_tokens": 142
+      "approx_tokens": 149
     },
     {
       "path": "KB_misc.md",
-      "lines": 52,
-      "approx_tokens": 516
+      "lines": 189,
+      "approx_tokens": 2411
     },
     {
       "path": "KB_testme.md",
-      "lines": 122,
-      "approx_tokens": 1374
+      "lines": 177,
+      "approx_tokens": 2263
     },
     {
       "path": "KB_tests.md",
-      "lines": 101,
-      "approx_tokens": 1326
+      "lines": 307,
+      "approx_tokens": 5373
+    },
+    {
+      "path": "MEMORY.md",
+      "lines": 112,
+      "approx_tokens": 1947
     },
     {
       "path": "SECURITY.md",
@@ -99,8 +104,8 @@
     },
     {
       "path": "SYMBOLS.md",
-      "lines": 157,
-      "approx_tokens": 3517
+      "lines": 447,
+      "approx_tokens": 11295
     },
     {
       "path": "recipes/add-function.md",
@@ -114,8 +119,8 @@
     },
     {
       "path": "recipes/fix-cycle.md",
-      "lines": 6,
-      "approx_tokens": 65
+      "lines": 7,
+      "approx_tokens": 107
     },
     {
       "path": "recipes/fix-security.md",

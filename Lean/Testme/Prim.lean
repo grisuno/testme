@@ -79,7 +79,7 @@ def len : Value → Value
   | bytes bs => int bs.length
   | tuple xs => int xs.length
   | list xs => int xs.length
-  | dict kvs => int kvs.length
+  | dict kvs => int (kvs.length / 2)
   | fset xs => int xs.length
   | _ => none
 

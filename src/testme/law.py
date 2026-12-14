@@ -42,7 +42,7 @@ def law(*, requires: str, ensures: str, proof: str | None = None) -> Callable[[F
             params=params,
         )
 
-        def wrapper() -> None:
+        def wrapper(*args: Any, **kwargs: Any) -> None:
             if os.environ.get(VERIFY_ENV) == "1":
                 result = api.verify(
                     spec.to_api(),

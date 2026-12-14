@@ -14,7 +14,7 @@ from typing import Any
 from testme import determinism as det
 from testme.api import Diagnostic, Location
 
-ALLOWED_MODULES = frozenset({"testme", "testme.api"})
+ALLOWED_MODULES = frozenset({"testme.api"})
 ALLOWED_STDLIB = frozenset(
     {
         "collections",
@@ -30,26 +30,65 @@ ALLOWED_STDLIB = frozenset(
     }
 )
 FORBIDDEN_CALLS = frozenset(
-    {"__import__", "breakpoint", "compile", "eval", "exec", "exit", "input", "open", "quit"}
+    {
+        "__import__", "breakpoint", "compile", "delattr", "eval", "exec", "exit",
+        "getattr", "globals", "input", "locals", "open", "quit", "setattr", "vars",
+    }
 )
 FORBIDDEN_ATTRS = frozenset(
     {
+        "builtins",
+        "chdir",
         "chmod",
         "chown",
+        "chroot",
+        "execl",
+        "execle",
+        "execlp",
         "execv",
         "execve",
+        "execvp",
+        "ctypes",
         "fork",
+        "format",
+        "format_map",
+        "importlib",
+        "inspect",
         "kill",
+        "killpg",
+        "link",
         "makedirs",
+        "os",
         "mkdir",
+        "pathlib",
         "popen",
+        "posix_spawn",
+        "posix_spawnp",
         "remove",
         "rename",
         "replace",
         "rmdir",
+        "setgid",
+        "setpgid",
+        "setrlimit",
+        "setsid",
+        "shutil",
+        "setuid",
+        "socket",
         "spawn",
+        "spawnl",
+        "spawnle",
+        "spawnv",
+        "spawnve",
+        "spawnvp",
+        "symlink",
+        "sys",
         "system",
+        "subprocess",
         "unlink",
+        "waitpid",
+        "write_bytes",
+        "write_text",
     }
 )
 
@@ -130,14 +169,21 @@ def preflight(code: str) -> list[Diagnostic]:
             module = node.module or ""
             if module not in ALLOWED_MODULES and module.split(".")[0] not in ALLOWED_STDLIB:
                 add(node, "TM4001", f"import from {module!r} is not allowed in code mode")
+            if module in ALLOWED_MODULES:
+                for alias in node.names:
+                    if alias.name.startswith("_"):
+                        add(node, "TM4001",
+                            f"private name {alias.name!r} is not allowed in code mode")
         elif isinstance(node, ast.Call):
             func = node.func
             if isinstance(func, ast.Name) and func.id in FORBIDDEN_CALLS:
                 add(node, "TM4001", f"call to {func.id!r} is not allowed in code mode")
-            if isinstance(func, ast.Attribute) and func.attr in FORBIDDEN_ATTRS:
-                add(node, "TM4001", f"call to {func.attr!r} is not allowed in code mode")
-        elif isinstance(node, ast.Attribute) and node.attr.startswith("__") and node.attr.endswith("__"):
-            add(node, "TM4001", f"dunder attribute access {node.attr!r} is not allowed in code mode")
+        elif isinstance(node, ast.Attribute):
+            if node.attr in FORBIDDEN_ATTRS or node.attr.startswith("_"):
+                add(node, "TM4001",
+                    f"attribute {node.attr!r} is not allowed in code mode")
+        elif isinstance(node, ast.Name) and node.id.startswith("__") and node.id.endswith("__"):
+            add(node, "TM4001", f"dunder name {node.id!r} is not allowed in code mode")
         elif isinstance(node, (ast.Global, ast.Nonlocal)):
             add(node, "TM4001", "global/nonlocal statements are not allowed in code mode")
 

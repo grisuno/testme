@@ -1,7 +1,7 @@
 # Recipe: Reduce File Complexity
 
 Target hotspot: `src/testme/api.py`
-(complexity 1.0, centrality 1.0)
+(complexity 0.9, centrality 1.0)
 
 1. Read dependents: `grep -n 'src/testme/api.py' readmenator-agent/ARCHITECTURE*.md`
 2. Extract functions/classes into new files in the same subsystem

@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "testme"
+name = "testme_lean"
 version = "0.4.0"
 description = "Formal verification for pure Python functions with pytest and Lean 4"
 readme = "README.md"

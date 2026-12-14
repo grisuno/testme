@@ -169,7 +169,7 @@ def build_parser() -> argparse.ArgumentParser:
     verify.add_argument("--source")
     verify.set_defaults(handler=_cmd_verify)
 
-    run = subparsers.add_parser("run", aliases=["exec"], help="run a code-mode script in the sandbox")
+    run = subparsers.add_parser("run", aliases=["exec"], help="run a code-mode script under the preflight and rlimits")
     run.add_argument("-f", "--file", required=True)
     run.add_argument("--timeout", type=int, default=10)
     run.set_defaults(handler=_cmd_run)

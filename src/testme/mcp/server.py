@@ -21,7 +21,8 @@ def build_server() -> Any:
 
     @server.tool(
         description=(
-            "Run Python code against the testme SDK in a sandbox. "
+            "Run Python code against the testme SDK under a preflight plus rlimits "
+            "(not a security sandbox). "
             "Import testme.api as tm and call tm.emit(value) to return canonical JSON."
         )
     )

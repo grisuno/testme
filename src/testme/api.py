@@ -2,12 +2,12 @@ from __future__ import annotations
 
 import ast
 import functools
-import os
-import platform
-import shutil
-import subprocess
+import os as _os
+import platform as _platform
+import shutil as _shutil
+import subprocess as _subprocess
 from dataclasses import dataclass
-from pathlib import Path
+from pathlib import Path as _Path
 from typing import Any, Callable, Iterable
 
 from testme import determinism as det
@@ -178,17 +178,17 @@ class VerifyResult:
 @functools.lru_cache(maxsize=1)
 def lean_toolchain() -> dict[str, str | None]:
     def find(name: str) -> str | None:
-        found = shutil.which(name)
+        found = _shutil.which(name)
         if found is not None:
             return found
-        candidate = Path.home() / ".elan" / "bin" / name
+        candidate = _Path.home() / ".elan" / "bin" / name
         return str(candidate) if candidate.is_file() else None
 
-    def project_dir() -> Path | None:
-        configured = os.environ.get("TESTME_LEAN_DIR")
-        if configured and (Path(configured) / "lean-toolchain").is_file():
-            return Path(configured)
-        for candidate in (Path.cwd(), Path.cwd() / "Lean"):
+    def project_dir() -> _Path | None:
+        configured = _os.environ.get("TESTME_LEAN_DIR")
+        if configured and (_Path(configured) / "lean-toolchain").is_file():
+            return _Path(configured)
+        for candidate in (_Path.cwd(), _Path.cwd() / "Lean"):
             if (candidate / "lean-toolchain").is_file():
                 return candidate
         return None
@@ -199,7 +199,7 @@ def lean_toolchain() -> dict[str, str | None]:
     if lean is not None:
         directory = project_dir()
         try:
-            completed = subprocess.run(
+            completed = _subprocess.run(
                 [lean, "--version"],
                 capture_output=True,
                 text=True,
@@ -209,20 +209,20 @@ def lean_toolchain() -> dict[str, str | None]:
             )
             output = (completed.stdout or completed.stderr).strip()
             version = output if completed.returncode == 0 else None
-        except (OSError, subprocess.SubprocessError):
+        except (OSError, _subprocess.SubprocessError):
             version = None
     return {"lean": lean, "lake": lake, "version": version}
 
 
-def translate(source: str | Path, module: str | None = None) -> TranslationResult:
+def translate(source: str | _Path, module: str | None = None) -> TranslationResult:
     from testme.tir import translate_source
 
-    if isinstance(source, Path):
+    if isinstance(source, _Path):
         path = source
         text = path.read_text(encoding="utf-8")
         name = module or path.stem
-    elif "\n" not in source and source.endswith(".py") and Path(source).is_file():
-        path = Path(source)
+    elif "\n" not in source and source.endswith(".py") and _Path(source).is_file():
+        path = _Path(source)
         text = path.read_text(encoding="utf-8")
         name = module or path.stem
     else:
@@ -231,15 +231,15 @@ def translate(source: str | Path, module: str | None = None) -> TranslationResul
     return translate_source(text, module=name)
 
 
-def translate_c(source: str | Path, module: str | None = None) -> TranslationResult:
+def translate_c(source: str | _Path, module: str | None = None) -> TranslationResult:
     """Parse pure C source into the same TIR as Python, or reject it."""
     from testme.cfront import translate_source as translate_c_source
 
-    if isinstance(source, Path):
+    if isinstance(source, _Path):
         text = source.read_text(encoding="utf-8")
         name = module or source.stem
-    elif "\n" not in source and source.endswith((".c", ".h")) and Path(source).is_file():
-        path = Path(source)
+    elif "\n" not in source and source.endswith((".c", ".h")) and _Path(source).is_file():
+        path = _Path(source)
         text = path.read_text(encoding="utf-8")
         name = module or path.stem
     else:
@@ -302,7 +302,7 @@ def _law_closure(text: str, law: Law) -> str | None:
     return "\n\n".join(chunk.rstrip("\n") for chunk in chunks) + "\n"
 
 
-def verify(law: Law, *, proof: str | None = None, source: str | Path | None = None) -> VerifyResult:
+def verify(law: Law, *, proof: str | None = None, source: str | _Path | None = None) -> VerifyResult:
     proof_text = proof if proof is not None else law.proof
     diagnostics: list[Diagnostic] = []
     if not law.requires.strip():
@@ -312,7 +312,7 @@ def verify(law: Law, *, proof: str | None = None, source: str | Path | None = No
 
     sources: dict[str, str] = {}
     if source is not None:
-        path = Path(source)
+        path = _Path(source)
         if not path.is_file():
             diagnostics.append(Diagnostic("TM2003", f"source not found: {path}"))
         else:
@@ -344,7 +344,7 @@ def verify(law: Law, *, proof: str | None = None, source: str | Path | None = No
         tir: dict[str, Any] | None = None
         status = "unsupported"
         if source is not None:
-            path = Path(source)
+            path = _Path(source)
             try:
                 is_file = path.is_file()
             except OSError:
@@ -402,12 +402,12 @@ def verify(law: Law, *, proof: str | None = None, source: str | Path | None = No
             law=law.to_json(),
             proof=proof_text,
             lean_version=lean_version,
-            python_version=platform.python_version(),
+            python_version=_platform.python_version(),
         ),
         "toolchain": {
             "lean": lean_version,
             "lake": toolchain["lake"] is not None,
-            "python": platform.python_version(),
+            "python": _platform.python_version(),
         },
         "axioms": list(axioms),
         "diagnostics": [diagnostic.to_json() for diagnostic in diagnostics],
@@ -437,14 +437,14 @@ def check_axioms(lean_src: str, filename: str = "<lean>") -> AxiomReport:
     return audit_lean_source(lean_src, filename=filename)
 
 
-def propose(path: str | Path, *, write: bool = False):
+def propose(path: str | _Path, *, write: bool = False):
     """Propose `@law` decorators as a diff; never silently rewrites a test body."""
     from testme.propose import propose_file
 
     return propose_file(path, write=write)
 
 
-def mine(target: str | Path, *, timeout_s: int = 120):
+def mine(target: str | _Path, *, timeout_s: int = 120):
     """Mine a ReadMenator graph (or a directory through the CLI) into law candidates."""
     from testme.mine import mine as mine_target
 
@@ -469,8 +469,8 @@ def ground(builtin: str, n: int = 1000, seed: int = 0) -> GroundingReport:
 
 
 class _Cache:
-    def root(self) -> Path:
-        return Path(os.environ.get("TESTME_CACHE_DIR", Path.home() / ".cache" / "testme"))
+    def root(self) -> _Path:
+        return _Path(_os.environ.get("TESTME_CACHE_DIR", _Path.home() / ".cache" / "testme"))
 
     def stats(self) -> dict[str, Any]:
         root = self.root()
@@ -531,7 +531,7 @@ def export(name: str) -> str:
     )
 
 
-def mark_tested(project_path: str | Path) -> bool:
+def mark_tested(project_path: str | _Path) -> bool:
     """Leave the anchored TestMe footer in the project README."""
     from testme.badge import ensure_tested_footer
 
@@ -613,7 +613,7 @@ def help(topic: str | None = None) -> dict[str, Any]:
     if topic is None:
         return {
             "sdk": sorted(_HELP),
-            "protocol": "Scripts run in the MCP sandbox with `import testme.api as tm`; call tm.emit(value) to return canonical JSON.",
+            "protocol": "Scripts run in code mode under an AST preflight and rlimits (not a security sandbox) with `import testme.api as tm`; call tm.emit(value) to return canonical JSON.",
             "entrypoint": "mcp tool `run` or `testme run -f script.py`",
         }
     if topic not in _HELP:

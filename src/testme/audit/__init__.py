@@ -8,6 +8,8 @@ from testme.api import Diagnostic, Location
 
 ALLOWED_AXIOMS = frozenset({"propext", "Classical.choice", "Quot.sound"})
 
+PROOF_EXEC = re.compile(r"\b(?:run_tac|run_cmd|run_term_elab|elab)\b")
+
 PROOF_ESCAPE = re.compile(
     r"^\s*(?:#|(?:import|namespace|section|end|theorem|lemma|axiom|def|instance|"
     r"macro|syntax|elab|notation|attribute|open|set_option|mutual)\b)",
@@ -18,7 +20,8 @@ PROOF_ESCAPE = re.compile(
 def audit_proof(proof: str, filename: str = "<proof>") -> tuple[Diagnostic, ...]:
     """Reject command-level escapes in a proof: it may only contain tactics."""
     findings: list[Diagnostic] = []
-    for match in PROOF_ESCAPE.finditer(proof):
+    matches = list(PROOF_ESCAPE.finditer(proof)) + list(PROOF_EXEC.finditer(proof))
+    for match in sorted(matches, key=lambda item: item.start()):
         line = proof.count("\n", 0, match.start()) + 1
         column = match.start() - proof.rfind("\n", 0, match.start())
         findings.append(
@@ -34,7 +37,8 @@ def audit_proof(proof: str, filename: str = "<proof>") -> tuple[Diagnostic, ...]
 FORBIDDEN_PATTERNS: tuple[tuple[re.Pattern[str], str, str], ...] = (
     (re.compile(r"\bsorry\b"), "TM5001", "`sorry` is forbidden"),
     (re.compile(r"\bnative_decide\b"), "TM5002", "`native_decide` is forbidden"),
-    (re.compile(r"^\s*axiom\b", re.MULTILINE), "TM5003", "new axioms are forbidden"),
+    (re.compile(r"(?:^|;)\s*(?:axiom|constant)\b", re.MULTILINE), "TM5003",
+     "new axioms are forbidden"),
     (re.compile(r"@\[implemented_by\]"), "TM5004", "`implemented_by` is forbidden"),
     (re.compile(r"@\[extern"), "TM5005", "`extern` is forbidden"),
     (re.compile(r"#eval\b"), "TM5006", "`#eval` is forbidden"),

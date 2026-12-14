@@ -14,7 +14,7 @@
 - Language: py
 - Symbols:
   - `build_server` (function, line 10) `def build_server()`
-  - `main` (function, line 35) `def main()`
-  - `run` (function, line 28) `def run(code, timeout_s)`
+  - `main` (function, line 36) `def main()`
+  - `run` (function, line 29) `def run(code, timeout_s)`
 - Depends on: `src/testme/determinism.py`, `src/testme/sandbox.py`
-- Imported by: `src/testme/cli.py`, `src/testme/mcp/__main__.py`, `tests/test_mcp.py`
+- Imported by: `scripts/release_gate.py`, `src/testme/cli.py`, `src/testme/mcp/__main__.py`, `tests/test_mcp.py`

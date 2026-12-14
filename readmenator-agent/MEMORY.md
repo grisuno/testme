@@ -2,15 +2,15 @@
 
 > Cross-session context for agents. Sections 1-6 are regenerated from the source tree with zero LLM tokens: declared rules are quoted verbatim with `file:line`, measured baselines come from the scan. Section 7 is written by agents and humans and is preserved across rebuilds.
 
-Generated from 27 files at commit `446e019acdd1`. Read this first, then `readmenator-wiki/index.md`, then `readmenator . ask "<question>"` for anything specific.
+Generated from 44 files at commit `f9028bb7ab6f`. Read this first, then `readmenator-wiki/index.md`, then `readmenator . ask "<question>"` for anything specific.
 
 ## 1. Purpose and domain
 
-- What it is: Formal verification for pure Python functions with pytest and Lean 4: write `requires`/`ensures` laws, run `pytest --testme`, and Lean's kernel checks the universal theorem. (`README.md:3`)
-- Domain vocabulary (term, files): `testme` (15), `json` (7), `lean` (6), `cache` (6), `run` (5), `verify` (5), `ground` (5), `translate` (5), `mcp` (5), `audit` (4), `law` (4), `axioms` (4), `help` (4), `api` (3), `canonical` (3)
-- Subsystem `src/testme/grounding`: 6 files, core `src/testme/api.py`
-- Subsystem `src/testme: cli`: 5 files, core `src/testme/cli.py`
-- Subsystem `src/testme/mcp`: 4 files, core `src/testme/determinism.py`
+- What it is: Formal verification for pure Python functions with pytest and Lean 4: write `requires`/`ensures` laws, run `pytest --testme`, and Lean's kernel checks the universal theorem for the closed subset that has a Lean model. (`README.md:3`)
+- Domain vocabulary (term, files): `testme` (21), `lean` (13), `law` (12), `json` (11), `rejected` (8), `source` (8), `without` (8), `report` (8), `audit` (7), `verify` (7), `not` (7), `run` (7), `axioms` (6), `proof` (6), `canonical` (6)
+- Subsystem `src/testme: __init__`: 12 files, core `src/testme/cfront/__init__.py`: The C front end: a pure subset of C into the same TIR as Python.
+- Subsystem `src/testme: cli`: 10 files, core `src/testme/cli.py`
+- Subsystem `src/testme/grounding`: 7 files, core `src/testme/kernel.py`: Run generated Lean through the kernel and audit the axioms it used.
 - Subsystem `src/testme: law`: 3 files, core `src/testme/law.py`
 - Business rules that the code cannot show live in section 7: record them there.
 
@@ -65,7 +65,7 @@ Declared:
 
 Measured baseline:
 - Security findings at medium or above: 0 (see `readmenator-agent/SECURITY.md`); do not add new ones.
-- Dependency cycles: 0; layer violations: 5 (see `readmenator-agent/GOTCHAS.md`).
+- Dependency cycles: 1; layer violations: 12 (see `readmenator-agent/GOTCHAS.md`).
 
 ## 4. Style norms
 
@@ -81,8 +81,8 @@ Declared:
 - **Headers / interface definitions:** document the contract — inputs, outputs, (`CLAUDE.md:83`)
 
 Measured baseline:
-- py: 27 files, 153 symbols; docstrings on 0% of symbols; functions snake_case (100%); types PascalCase (100%); median file 39 lines, max 484.
-- Tests: 9 files under tests; follow the existing naming (e.g. `test_api.py`).
+- py: 44 files, 443 symbols; docstrings on 5% of symbols; functions snake_case (100%); types PascalCase (100%); median file 87 lines, max 877.
+- Tests: 19 files under tests; follow the existing naming (e.g. `test_api.py`).
 
 ## 5. Minimum deliverables
 
@@ -91,16 +91,17 @@ Declared:
 
 Measured baseline:
 - Tests pass: `python -m pytest -q`.
-- Docstring coverage stays at or above 0%.
+- Docstring coverage stays at or above 5%.
 - No new security findings at medium or above (current: 0).
-- No new dependency cycles (current: 0).
+- No new dependency cycles (current: 1).
 - Files stay under 300 lines where possible (`readmenator . lint`).
 - Docs refreshed: `readmenator . --rebuild`, and decisions recorded in section 7.
 
 ## 6. Risks to respect
 
-- God nodes (changes ripple widely): `src/testme/api.py`, `src/testme/mcp/server.py`, `src/testme/cli.py`, `src/testme/sandbox.py`, `src/testme/law.py`
-- Hotspots (complex and central): `src/testme/api.py`, `src/testme/sandbox.py`, `src/testme/cli.py`, `src/testme/law.py`, `src/testme/mcp/server.py`
+- God nodes (changes ripple widely): `src/testme/api.py`, `src/testme/kernel.py`, `src/testme/mcp/server.py`, `src/testme/cli.py`, `src/testme/sandbox.py`
+- Hotspots (complex and central): `src/testme/api.py`, `src/testme/kernel.py`, `src/testme/cfront/__init__.py`, `src/testme/cli.py`, `src/testme/sandbox.py`
+- Cycle: `src/testme/api.py` -> `src/testme/kernel.py` -> `src/testme/api.py`
 - Full blast radius: `readmenator-agent/GOTCHAS.md`; findings: `readmenator-agent/SECURITY.md`.
 
 ## 7. Session log (preserved across rebuilds)

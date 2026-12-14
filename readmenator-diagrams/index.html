@@ -65,113 +65,145 @@ footer{color:var(--cb-muted);font-size:12px;margin:24px 0}
 <button type="button" id="cb-theme" title="Toggle light and dark theme">Theme</button></div>
 <main>
 <h1>Component Diagrams</h1>
-<div class="chips"><span>4 components</span><span>7 relations</span><span>27 files</span></div>
+<div class="chips"><span>4 components</span><span>7 relations</span><span>44 files</span></div>
 <div class="legend"><span class="legend-title">Layer</span><span><i style="background:#fb923c"></i>testing</span></div>
 <div class="diagram-controls"><button type="button" id="cb-reset" title="Reset pan and zoom">Reset Layout</button><button type="button" id="cb-fit" title="Fit the diagram to the view">Fit to View</button><button type="button" id="cb-png" title="Export the diagram as PNG">Export PNG</button></div>
-<div class="cb-wrap"><svg id="cb-diagram" class="cb-diagram" viewBox="0 0 5630 412" role="img" aria-label="Component diagram"><defs><marker id="cb-diagram-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="cb-arrow"/></marker></defs><path d="M5110.0 107.0 C5215.0 107.0 5215.0 206.0 5320.0 206.0" class="cb-edge" marker-end="url(#cb-diagram-arrow)" style="stroke-width:3.1"/><text x="5215.0" y="148.5" class="cb-edge-label">calls into</text><text x="5215.0" y="162.5" class="cb-edge-sub">2 calls · 0 imports</text><path d="M5110.0 107.0 C5160.0 107.0 4790.0 305.0 4840.0 305.0" class="cb-edge" marker-end="url(#cb-diagram-arrow)" style="stroke-width:4.8"/><text x="4975.0" y="198.0" class="cb-edge-label">calls into</text><text x="4975.0" y="212.0" class="cb-edge-sub">9 calls · 0 imports</text><path d="M5590.0 206.0 C5640.0 206.0 4790.0 107.0 4840.0 107.0" class="cb-edge" marker-end="url(#cb-diagram-arrow)" style="stroke-width:5.0"/><text x="5215.0" y="148.5" class="cb-edge-label">calls into</text><text x="5215.0" y="162.5" class="cb-edge-sub">12 calls · 1 imports</text><path d="M5590.0 206.0 C5640.0 206.0 4790.0 305.0 4840.0 305.0" class="cb-edge" marker-end="url(#cb-diagram-arrow)" style="stroke-width:5.0"/><text x="5215.0" y="247.5" class="cb-edge-label">calls into</text><text x="5215.0" y="261.5" class="cb-edge-sub">10 calls · 1 imports</text><path d="M5110.0 305.0 C5215.0 305.0 5215.0 206.0 5320.0 206.0" class="cb-edge" marker-end="url(#cb-diagram-arrow)" style="stroke-width:3.5"/><text x="5215.0" y="247.5" class="cb-edge-label">calls into</text><text x="5215.0" y="261.5" class="cb-edge-sub">2 calls · 1 imports</text><path d="M310.0 206.0 C2575.0 206.0 2575.0 107.0 4840.0 107.0" class="cb-edge" marker-end="url(#cb-diagram-arrow)" style="stroke-width:2.5"/><text x="2575.0" y="148.5" class="cb-edge-label">calls into</text><text x="2575.0" y="162.5" class="cb-edge-sub">1 calls · 0 imports</text><path d="M310.0 206.0 C2575.0 206.0 2575.0 305.0 4840.0 305.0" class="cb-edge" marker-end="url(#cb-diagram-arrow)" style="stroke-width:2.5"/><text x="2575.0" y="247.5" class="cb-edge-label">calls into</text><text x="2575.0" y="261.5" class="cb-edge-sub">1 calls · 0 imports</text><g class="cb-node linked hub" data-desc="src/testme/grounding groups 6 files (py) around TestmeError, __init__, to_json, Location, to_json."><a href="#comp-1"><rect x="4840.0" y="40.0" width="270" height="134" rx="10" stroke="#fb923c" stroke-width="3"/><text x="4854.0" y="64.0" class="cb-node-label">src/testme/grounding</text><text x="4854.0" y="80.0" class="cb-node-sub">6 files · 58 symbols</text><circle cx="4860.0" cy="92.0" r="4" fill="#fb923c"/><text x="4870.0" y="96.0" class="cb-node-layer">testing</text><text x="4854.0" y="112.0" class="cb-node-sym">TestmeError</text><text x="4854.0" y="126.0" class="cb-node-sym">__init__</text><text x="4854.0" y="140.0" class="cb-node-sym">to_json</text><text x="4854.0" y="154.0" class="cb-node-sub">+43 more</text><text x="5096.0" y="60.0" class="cb-node-hub">HUB</text></a></g><g class="cb-node" data-desc="src/testme: cli groups 5 files (py) around RunResult, to_json, preflight, add, _environment."><a href="#comp-2"><rect x="5320.0" y="139.0" width="270" height="134" rx="10" stroke="#fb923c" stroke-width="2.5"/><text x="5334.0" y="163.0" class="cb-node-label">src/testme: cli</text><text x="5334.0" y="179.0" class="cb-node-sub">5 files · 35 symbols</text><circle cx="5340.0" cy="191.0" r="4" fill="#fb923c"/><text x="5350.0" y="195.0" class="cb-node-layer">testing</text><text x="5334.0" y="211.0" class="cb-node-sym">RunResult</text><text x="5334.0" y="225.0" class="cb-node-sym">to_json</text><text x="5334.0" y="239.0" class="cb-node-sym">preflight</text><text x="5334.0" y="253.0" class="cb-node-sub">+32 more</text></a></g><g class="cb-node" data-desc="src/testme/mcp groups 4 files (py) around build_server, run, main, nfc, _normalize."><a href="#comp-3"><rect x="4840.0" y="238.0" width="270" height="134" rx="10" stroke="#fb923c" stroke-width="2.5"/><text x="4854.0" y="262.0" class="cb-node-label">src/testme/mcp</text><text x="4854.0" y="278.0" class="cb-node-sub">4 files · 16 symbols</text><circle cx="4860.0" cy="290.0" r="4" fill="#fb923c"/><text x="4870.0" y="294.0" class="cb-node-layer">testing</text><text x="4854.0" y="310.0" class="cb-node-sym">build_server</text><text x="4854.0" y="324.0" class="cb-node-sym">run</text><text x="4854.0" y="338.0" class="cb-node-sym">main</text><text x="4854.0" y="352.0" class="cb-node-sub">+13 more</text></a></g><g class="cb-node" data-desc="src/testme: law groups 3 files (py) around Law, to_api, law, decorate, wrapper."><a href="#comp-4"><rect x="40.0" y="139.0" width="270" height="134" rx="10" stroke="#fb923c" stroke-width="2.5"/><text x="54.0" y="163.0" class="cb-node-label">src/testme: law</text><text x="54.0" y="179.0" class="cb-node-sub">3 files · 9 symbols</text><circle cx="60.0" cy="191.0" r="4" fill="#fb923c"/><text x="70.0" y="195.0" class="cb-node-layer">testing</text><text x="54.0" y="211.0" class="cb-node-sym">Law</text><text x="54.0" y="225.0" class="cb-node-sym">to_api</text><text x="54.0" y="239.0" class="cb-node-sym">law</text><text x="54.0" y="253.0" class="cb-node-sub">+6 more</text></a></g></svg></div>
+<div class="cb-wrap"><svg id="cb-diagram" class="cb-diagram" viewBox="0 0 5150 412" role="img" aria-label="Component diagram"><defs><marker id="cb-diagram-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="cb-arrow"/></marker></defs><path d="M5110.0 107.0 C5160.0 107.0 4790.0 305.0 4840.0 305.0" class="cb-edge" marker-end="url(#cb-diagram-arrow)" style="stroke-width:5.0"/><text x="4975.0" y="198.0" class="cb-edge-label">calls into</text><text x="4975.0" y="212.0" class="cb-edge-sub">22 calls · 0 imports</text><path d="M5110.0 107.0 C5160.0 107.0 4310.0 206.0 4360.0 206.0" class="cb-edge" marker-end="url(#cb-diagram-arrow)" style="stroke-width:4.7"/><text x="4735.0" y="148.5" class="cb-edge-label">calls into</text><text x="4735.0" y="162.5" class="cb-edge-sub">5 calls · 3 imports</text><path d="M5110.0 305.0 C5160.0 305.0 4790.0 107.0 4840.0 107.0" class="cb-edge" marker-end="url(#cb-diagram-arrow)" style="stroke-width:5.0"/><text x="4975.0" y="198.0" class="cb-edge-label">calls into</text><text x="4975.0" y="212.0" class="cb-edge-sub">16 calls · 1 imports</text><path d="M4630.0 206.0 C4735.0 206.0 4735.0 107.0 4840.0 107.0" class="cb-edge" marker-end="url(#cb-diagram-arrow)" style="stroke-width:5.0"/><text x="4735.0" y="148.5" class="cb-edge-label">calls into</text><text x="4735.0" y="162.5" class="cb-edge-sub">41 calls · 3 imports</text><path d="M4630.0 206.0 C4735.0 206.0 4735.0 305.0 4840.0 305.0" class="cb-edge" marker-end="url(#cb-diagram-arrow)" style="stroke-width:3.1"/><text x="4735.0" y="247.5" class="cb-edge-label">calls into</text><text x="4735.0" y="261.5" class="cb-edge-sub">2 calls · 0 imports</text><path d="M310.0 206.0 C2575.0 206.0 2575.0 107.0 4840.0 107.0" class="cb-edge" marker-end="url(#cb-diagram-arrow)" style="stroke-width:2.5"/><text x="2575.0" y="148.5" class="cb-edge-label">calls into</text><text x="2575.0" y="162.5" class="cb-edge-sub">1 calls · 0 imports</text><path d="M310.0 206.0 C2575.0 206.0 2575.0 305.0 4840.0 305.0" class="cb-edge" marker-end="url(#cb-diagram-arrow)" style="stroke-width:2.5"/><text x="2575.0" y="247.5" class="cb-edge-label">calls into</text><text x="2575.0" y="261.5" class="cb-edge-sub">1 calls · 0 imports</text><g class="cb-node linked hub" data-desc="src/testme: __init__ groups 12 files (py) around TestmeError, __init__, to_json, Location, to_json. translate_c: Parse pure C source into the same TIR as Python, or reject it."><a href="#comp-1"><rect x="4840.0" y="40.0" width="270" height="134" rx="10" stroke="#fb923c" stroke-width="3"/><text x="4854.0" y="64.0" class="cb-node-label">src/testme: __init__</text><text x="4854.0" y="80.0" class="cb-node-sub">12 files · 185 symbols</text><circle cx="4860.0" cy="92.0" r="4" fill="#fb923c"/><text x="4870.0" y="96.0" class="cb-node-layer">testing</text><text x="4854.0" y="112.0" class="cb-node-sym">TestmeError</text><text x="4854.0" y="126.0" class="cb-node-sym">__init__</text><text x="4854.0" y="140.0" class="cb-node-sym">to_json</text><text x="4854.0" y="154.0" class="cb-node-sub">+158 more</text><text x="5096.0" y="60.0" class="cb-node-hub">HUB</text></a></g><g class="cb-node linked" data-desc="src/testme: cli groups 10 files (py) around RunResult, to_json, preflight, add, _environment. Release gate: every front must pass before deploynator releases testme."><a href="#comp-2"><rect x="4840.0" y="238.0" width="270" height="134" rx="10" stroke="#fb923c" stroke-width="3"/><text x="4854.0" y="262.0" class="cb-node-label">src/testme: cli</text><text x="4854.0" y="278.0" class="cb-node-sub">10 files · 56 symbols</text><circle cx="4860.0" cy="290.0" r="4" fill="#fb923c"/><text x="4870.0" y="294.0" class="cb-node-layer">testing</text><text x="4854.0" y="310.0" class="cb-node-sym">RunResult</text><text x="4854.0" y="324.0" class="cb-node-sym">to_json</text><text x="4854.0" y="338.0" class="cb-node-sym">preflight</text><text x="4854.0" y="352.0" class="cb-node-sub">+51 more</text></a></g><g class="cb-node linked" data-desc="src/testme/grounding groups 7 files (py) around KernelResult, to_json, exit_code, find_lake, lean_project_dir. Run generated Lean through the kernel and audit the axioms it used."><a href="#comp-3"><rect x="4360.0" y="139.0" width="270" height="134" rx="10" stroke="#fb923c" stroke-width="3"/><text x="4374.0" y="163.0" class="cb-node-label">src/testme/grounding</text><text x="4374.0" y="179.0" class="cb-node-sub">7 files · 98 symbols</text><circle cx="4380.0" cy="191.0" r="4" fill="#fb923c"/><text x="4390.0" y="195.0" class="cb-node-layer">testing</text><text x="4374.0" y="211.0" class="cb-node-sym">KernelResult</text><text x="4374.0" y="225.0" class="cb-node-sym">to_json</text><text x="4374.0" y="239.0" class="cb-node-sym">exit_code</text><text x="4374.0" y="253.0" class="cb-node-sub">+93 more</text></a></g><g class="cb-node" data-desc="src/testme: law groups 3 files (py) around Law, to_api, law, decorate, wrapper."><a href="#comp-4"><rect x="40.0" y="139.0" width="270" height="134" rx="10" stroke="#fb923c" stroke-width="2.5"/><text x="54.0" y="163.0" class="cb-node-label">src/testme: law</text><text x="54.0" y="179.0" class="cb-node-sub">3 files · 24 symbols</text><circle cx="60.0" cy="191.0" r="4" fill="#fb923c"/><text x="70.0" y="195.0" class="cb-node-layer">testing</text><text x="54.0" y="211.0" class="cb-node-sym">Law</text><text x="54.0" y="225.0" class="cb-node-sym">to_api</text><text x="54.0" y="239.0" class="cb-node-sym">law</text><text x="54.0" y="253.0" class="cb-node-sub">+18 more</text></a></g></svg></div>
 <h2>Details</h2>
-<p>Static architecture map of 27 files (py) in 4 components: src/testme/grounding, src/testme: cli, src/testme/mcp, src/testme: law. Structure is extracted statically without LLM calls; component prose may be enriched locally.</p>
+<p>Static architecture map of 44 files (py) in 4 components: src/testme: __init__, src/testme: cli, src/testme/grounding, src/testme: law. Structure is extracted statically without LLM calls; component prose may be enriched locally.</p>
 <h2>Relations</h2>
 <ul class="rellist">
+<li><b>src/testme: __init__</b> calls into <b>src/testme: cli</b> — 0 imports, 22 calls across the boundary
+<br><code>src/testme/api.py::to_json@95 → src/testme/determinism.py::sha256_text</code> · <code>src/testme/api.py::lean_toolchain@202 → src/testme/mcp/server.py::run</code> · <code>src/testme/api.py::_law_roots@260 → src/testme/sandbox.py::add</code>
+</li>
+<li><b>src/testme: __init__</b> calls into <b>src/testme/grounding</b> — 3 imports, 5 calls across the boundary
+<br><code>src/testme/api.py::verify@386 → src/testme/kernel.py::check_source</code> · <code>src/testme/api.py::kernel_axioms@458 → src/testme/kernel.py::audit_declarations</code> · <code>src/testme/api.py::ground@466 → src/testme/kernel.py::find_lake</code>
+</li>
+<li><b>src/testme: cli</b> calls into <b>src/testme: __init__</b> — 1 imports, 16 calls across the boundary
+<br><code>scripts/release_gate.py::main@27 → src/testme/api.py::verify</code> · <code>src/testme/cli.py::_cmd_help@33 → src/testme/api.py::help</code> · <code>src/testme/cli.py::_cmd_translate@38 → src/testme/api.py::translate</code>
+</li>
+<li><b>src/testme/grounding</b> calls into <b>src/testme: __init__</b> — 3 imports, 41 calls across the boundary
+<br><code>src/testme/grounding/__init__.py::ground_builtin@213 → src/testme/api.py::Diagnostic</code> · <code>src/testme/grounding/__init__.py::ground_builtin@224 → src/testme/api.py::Diagnostic</code> · <code>src/testme/kernel.py::_parse_errors@120 → src/testme/api.py::Diagnostic</code>
+</li>
 <li><b>src/testme/grounding</b> calls into <b>src/testme: cli</b> — 0 imports, 2 calls across the boundary
-<br><code>src/testme/tir/__init__.py::_dedupe@166 → src/testme/sandbox.py::add</code> · <code>src/testme/tir/__init__.py::_check_function@231 → src/testme/sandbox.py::add</code>
+<br><code>tests/test_cfront_oracle.py::clang_outputs@57 → src/testme/mcp/server.py::run</code> · <code>tests/test_cfront_oracle.py::clang_outputs@61 → src/testme/mcp/server.py::run</code>
 </li>
-<li><b>src/testme/grounding</b> calls into <b>src/testme/mcp</b> — 0 imports, 9 calls across the boundary
-<br><code>src/testme/api.py::to_json@87 → src/testme/determinism.py::sha256_text</code> · <code>src/testme/api.py::lean_toolchain@191 → src/testme/mcp/server.py::run</code> · <code>src/testme/api.py::verify@237 → src/testme/determinism.py::relative_path</code>
+<li><b>src/testme: law</b> calls into <b>src/testme: __init__</b> — 0 imports, 1 calls across the boundary
+<br><code>src/testme/law.py::wrapper@47 → src/testme/api.py::verify</code>
 </li>
-<li><b>src/testme: cli</b> calls into <b>src/testme/grounding</b> — 1 imports, 12 calls across the boundary
-<br><code>src/testme/cli.py::_cmd_help@32 → src/testme/api.py::help</code> · <code>src/testme/cli.py::_cmd_translate@37 → src/testme/api.py::translate</code> · <code>src/testme/cli.py::_cmd_verify@58 → src/testme/api.py::verify</code>
-</li>
-<li><b>src/testme: cli</b> calls into <b>src/testme/mcp</b> — 1 imports, 10 calls across the boundary
-<br><code>src/testme/cli.py::_cmd_help@32 → src/testme/determinism.py::canonical_json</code> · <code>src/testme/cli.py::_cmd_translate@39 → src/testme/determinism.py::canonical_json</code> · <code>src/testme/cli.py::_cmd_verify@59 → src/testme/determinism.py::canonical_json</code>
-</li>
-<li><b>src/testme/mcp</b> calls into <b>src/testme: cli</b> — 1 imports, 2 calls across the boundary
-<br><code>src/testme/mcp/server.py::run@29 → src/testme/sandbox.py::run_code</code> · <code>src/testme/mcp/server.py::run@30 → src/testme/sandbox.py::to_json</code>
-</li>
-<li><b>src/testme: law</b> calls into <b>src/testme/grounding</b> — 0 imports, 1 calls across the boundary
-<br><code>src/testme/law.py::wrapper@46 → src/testme/api.py::verify</code>
-</li>
-<li><b>src/testme: law</b> calls into <b>src/testme/mcp</b> — 0 imports, 1 calls across the boundary
-<br><code>src/testme/law.py::wrapper@52 → src/testme/determinism.py::canonical_json</code>
+<li><b>src/testme: law</b> calls into <b>src/testme: cli</b> — 0 imports, 1 calls across the boundary
+<br><code>src/testme/law.py::wrapper@57 → src/testme/determinism.py::canonical_json</code>
 </li>
 </ul>
 <section class="component" id="comp-1">
-<h3>src/testme/grounding (1)
+<h3>src/testme: __init__ (1)
  <a href="#comp-1-children">[Expand]</a>
 </h3>
-<p>src/testme/grounding groups 6 files (py) around TestmeError, __init__, to_json, Location, to_json.</p>
+<p>src/testme: __init__ groups 12 files (py) around TestmeError, __init__, to_json, Location, to_json. translate_c: Parse pure C source into the same TIR as Python, or reject it.</p>
 <h4>Related Classes/Methods:</h4>
 <ul class="references">
 <li><a href="../src/testme/api.py"><code>src/testme/api.py::TestmeError</code></a></li>
-<li><a href="../src/testme/api.py#L36-L41"><code>src/testme/api.py::__init__</code></a></li>
-<li><a href="../src/testme/api.py#L42-L49"><code>src/testme/api.py::to_json</code></a></li>
-<li><a href="../src/testme/api.py#L50-L54"><code>src/testme/api.py::Location</code></a></li>
-<li><a href="../src/testme/api.py#L55-L59"><code>src/testme/api.py::to_json</code></a></li>
-<li><a href="../src/testme/api.py#L60-L65"><code>src/testme/api.py::Diagnostic</code></a></li>
-<li><a href="../src/testme/api.py#L66-L75"><code>src/testme/api.py::to_json</code></a></li>
-<li><a href="../src/testme/api.py#L76-L81"><code>src/testme/api.py::Law</code></a></li>
+<li><a href="../src/testme/api.py#L42-L47"><code>src/testme/api.py::__init__</code></a></li>
+<li><a href="../src/testme/api.py#L48-L55"><code>src/testme/api.py::to_json</code></a></li>
+<li><a href="../src/testme/api.py#L56-L60"><code>src/testme/api.py::Location</code></a></li>
+<li><a href="../src/testme/api.py#L61-L65"><code>src/testme/api.py::to_json</code></a></li>
+<li><a href="../src/testme/api.py#L66-L71"><code>src/testme/api.py::Diagnostic</code></a></li>
+<li><a href="../src/testme/api.py#L72-L81"><code>src/testme/api.py::to_json</code></a></li>
+<li><a href="../src/testme/api.py#L82-L88"><code>src/testme/api.py::Law</code></a></li>
 </ul>
 <h4 id="comp-1-children">Sub-components</h4>
-<div class="cb-wrap"><svg id="cb-sub-comp-1" class="cb-diagram" viewBox="0 0 830 214" role="img" aria-label="Component diagram"><defs><marker id="cb-sub-comp-1-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="cb-arrow"/></marker></defs><path d="M310.0 107.0 C415.0 107.0 415.0 107.0 520.0 107.0" class="cb-edge" marker-end="url(#cb-sub-comp-1-arrow)" style="stroke-width:3.8"/><text x="415.0" y="99.0" class="cb-edge-label">calls into</text><text x="415.0" y="113.0" class="cb-edge-sub">3 calls · 1 imports</text><g class="cb-node" data-desc="examples groups 1 files (py)."><a href="#comp-1-1"><rect x="40.0" y="40.0" width="270" height="134" rx="10" stroke="#94a3b8" stroke-width="2.5"/><text x="54.0" y="64.0" class="cb-node-label">examples</text><text x="54.0" y="80.0" class="cb-node-sub">1 files · 0 symbols</text><circle cx="60.0" cy="92.0" r="4" fill="#94a3b8"/><text x="70.0" y="96.0" class="cb-node-layer">utility</text></a></g><g class="cb-node" data-desc="src groups 5 files (py) around TestmeError, __init__, to_json, Location, to_json."><a href="#comp-1-2"><rect x="520.0" y="40.0" width="270" height="134" rx="10" stroke="#fb923c" stroke-width="2.5"/><text x="534.0" y="64.0" class="cb-node-label">src</text><text x="534.0" y="80.0" class="cb-node-sub">5 files · 58 symbols</text><circle cx="540.0" cy="92.0" r="4" fill="#fb923c"/><text x="550.0" y="96.0" class="cb-node-layer">testing</text><text x="534.0" y="112.0" class="cb-node-sym">TestmeError</text><text x="534.0" y="126.0" class="cb-node-sym">__init__</text><text x="534.0" y="140.0" class="cb-node-sym">to_json</text><text x="534.0" y="154.0" class="cb-node-sub">+43 more</text></a></g></svg></div>
+<div class="cb-wrap"><svg id="cb-sub-comp-1" class="cb-diagram" viewBox="0 0 830 412" role="img" aria-label="Component diagram"><defs><marker id="cb-sub-comp-1-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="cb-arrow"/></marker></defs><path d="M310.0 107.0 C415.0 107.0 415.0 206.0 520.0 206.0" class="cb-edge" marker-end="url(#cb-sub-comp-1-arrow)" style="stroke-width:3.8"/><text x="415.0" y="148.5" class="cb-edge-label">calls into</text><text x="415.0" y="162.5" class="cb-edge-sub">3 calls · 1 imports</text><path d="M310.0 305.0 C415.0 305.0 415.0 206.0 520.0 206.0" class="cb-edge" marker-end="url(#cb-sub-comp-1-arrow)" style="stroke-width:5.0"/><text x="415.0" y="247.5" class="cb-edge-label">calls into</text><text x="415.0" y="261.5" class="cb-edge-sub">29 calls · 3 imports</text><g class="cb-node" data-desc="examples groups 1 files (py)."><a href="#comp-1-1"><rect x="40.0" y="40.0" width="270" height="134" rx="10" stroke="#94a3b8" stroke-width="2.5"/><text x="54.0" y="64.0" class="cb-node-label">examples</text><text x="54.0" y="80.0" class="cb-node-sub">1 files · 0 symbols</text><circle cx="60.0" cy="92.0" r="4" fill="#94a3b8"/><text x="70.0" y="96.0" class="cb-node-layer">utility</text></a></g><g class="cb-node" data-desc="src groups 8 files (py) around TestmeError, __init__, to_json, Location, to_json. translate_c: Parse pure C source into the same TIR as Python, or reject it."><a href="#comp-1-2"><rect x="520.0" y="139.0" width="270" height="134" rx="10" stroke="#fb923c" stroke-width="2.5"/><text x="534.0" y="163.0" class="cb-node-label">src</text><text x="534.0" y="179.0" class="cb-node-sub">8 files · 161 symbols</text><circle cx="540.0" cy="191.0" r="4" fill="#fb923c"/><text x="550.0" y="195.0" class="cb-node-layer">testing</text><text x="534.0" y="211.0" class="cb-node-sym">TestmeError</text><text x="534.0" y="225.0" class="cb-node-sym">__init__</text><text x="534.0" y="239.0" class="cb-node-sym">to_json</text><text x="534.0" y="253.0" class="cb-node-sub">+134 more</text></a></g><g class="cb-node" data-desc="tests groups 3 files (py) around test_footer_line_is_english_without_emoji, test_footer_block_is_anchored, test_ensure_footer_appends_when_missing, test_ensure_footer_is_idempotent, test_ensure_footer_wraps_plain_line. Tests for the C front end and the Lean emitter."><a href="#comp-1-3"><rect x="40.0" y="238.0" width="270" height="134" rx="10" stroke="#fb923c" stroke-width="2.5"/><text x="54.0" y="262.0" class="cb-node-label">tests</text><text x="54.0" y="278.0" class="cb-node-sub">3 files · 24 symbols</text><circle cx="60.0" cy="290.0" r="4" fill="#fb923c"/><text x="70.0" y="294.0" class="cb-node-layer">testing</text><text x="54.0" y="310.0" class="cb-node-sym">test_footer_line_is_eng…</text><text x="54.0" y="324.0" class="cb-node-sym">test_footer_block_is_an…</text><text x="54.0" y="338.0" class="cb-node-sym">test_ensure_footer_appe…</text><text x="54.0" y="352.0" class="cb-node-sub">+21 more</text></a></g></svg></div>
 <h5 id="comp-1-1">examples (1.1)</h5>
 <p>examples groups 1 files (py).</p>
 <h5 id="comp-1-2">src (1.2)</h5>
-<p>src groups 5 files (py) around TestmeError, __init__, to_json, Location, to_json.</p>
+<p>src groups 8 files (py) around TestmeError, __init__, to_json, Location, to_json. translate_c: Parse pure C source into the same TIR as Python, or reject it.</p>
+<h5 id="comp-1-3">tests (1.3)</h5>
+<p>tests groups 3 files (py) around test_footer_line_is_english_without_emoji, test_footer_block_is_anchored, test_ensure_footer_appends_when_missing, test_ensure_footer_is_idempotent, test_ensure_footer_wraps_plain_line. Tests for the C front end and the Lean emitter.</p>
 <h4>Files</h4>
 <ul class="references">
 <li><code>examples/code_mode.py</code></li>
 <li><code>src/testme/api.py</code></li>
 <li><code>src/testme/audit/__init__.py</code></li>
+<li><code>src/testme/badge.py</code></li>
+<li><code>src/testme/cfront/__init__.py</code></li>
 <li><code>src/testme/emit/__init__.py</code></li>
-<li><code>src/testme/grounding/__init__.py</code></li>
+<li><code>src/testme/mine/__init__.py</code></li>
+<li><code>src/testme/propose/__init__.py</code></li>
 <li><code>src/testme/tir/__init__.py</code></li>
+<li><code>tests/test_badge.py</code></li>
+<li><code>tests/test_cfront.py</code></li>
+<li><code>tests/test_emit.py</code></li>
 </ul>
 </section>
 <section class="component" id="comp-2">
 <h3>src/testme: cli (2)
+ <a href="#comp-2-children">[Expand]</a>
 </h3>
-<p>src/testme: cli groups 5 files (py) around RunResult, to_json, preflight, add, _environment.</p>
+<p>src/testme: cli groups 10 files (py) around RunResult, to_json, preflight, add, _environment. Release gate: every front must pass before deploynator releases testme.</p>
 <h4>Related Classes/Methods:</h4>
 <ul class="references">
-<li><a href="../src/testme/sandbox.py#L80-L88"><code>src/testme/sandbox.py::RunResult</code></a></li>
-<li><a href="../src/testme/sandbox.py#L89-L100"><code>src/testme/sandbox.py::to_json</code></a></li>
-<li><a href="../src/testme/sandbox.py#L101-L114"><code>src/testme/sandbox.py::preflight</code></a></li>
-<li><a href="../src/testme/sandbox.py#L115-L146"><code>src/testme/sandbox.py::add</code></a></li>
-<li><a href="../src/testme/sandbox.py#L147-L161"><code>src/testme/sandbox.py::_environment</code></a></li>
+<li><a href="../src/testme/sandbox.py#L119-L127"><code>src/testme/sandbox.py::RunResult</code></a></li>
+<li><a href="../src/testme/sandbox.py#L128-L139"><code>src/testme/sandbox.py::to_json</code></a></li>
+<li><a href="../src/testme/sandbox.py#L140-L153"><code>src/testme/sandbox.py::preflight</code></a></li>
+<li><a href="../src/testme/sandbox.py#L154-L192"><code>src/testme/sandbox.py::add</code></a></li>
+<li><a href="../src/testme/sandbox.py#L193-L207"><code>src/testme/sandbox.py::_environment</code></a></li>
 <li><a href="../src/testme/sandbox.py"><code>src/testme/sandbox.py::_limits</code></a></li>
-<li><a href="../src/testme/sandbox.py#L163-L174"><code>src/testme/sandbox.py::apply</code></a></li>
-<li><a href="../src/testme/sandbox.py#L175-L182"><code>src/testme/sandbox.py::_decode</code></a></li>
+<li><a href="../src/testme/sandbox.py#L209-L220"><code>src/testme/sandbox.py::apply</code></a></li>
+<li><a href="../src/testme/sandbox.py#L221-L228"><code>src/testme/sandbox.py::_decode</code></a></li>
 </ul>
+<h4 id="comp-2-children">Sub-components</h4>
+<div class="cb-wrap"><svg id="cb-sub-comp-2" class="cb-diagram" viewBox="0 0 830 412" role="img" aria-label="Component diagram"><defs><marker id="cb-sub-comp-2-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="cb-arrow"/></marker></defs><path d="M310.0 107.0 C415.0 107.0 415.0 206.0 520.0 206.0" class="cb-edge" marker-end="url(#cb-sub-comp-2-arrow)" style="stroke-width:3.8"/><text x="415.0" y="148.5" class="cb-edge-label">calls into</text><text x="415.0" y="162.5" class="cb-edge-sub">2 calls · 2 imports</text><path d="M310.0 305.0 C415.0 305.0 415.0 206.0 520.0 206.0" class="cb-edge" marker-end="url(#cb-sub-comp-2-arrow)" style="stroke-width:5.0"/><text x="415.0" y="247.5" class="cb-edge-label">calls into</text><text x="415.0" y="261.5" class="cb-edge-sub">23 calls · 3 imports</text><g class="cb-node" data-desc="scripts groups 1 files (py) around main. Release gate: every front must pass before deploynator releases testme."><a href="#comp-2-1"><rect x="40.0" y="40.0" width="270" height="134" rx="10" stroke="#94a3b8" stroke-width="2.5"/><text x="54.0" y="64.0" class="cb-node-label">scripts</text><text x="54.0" y="80.0" class="cb-node-sub">1 files · 1 symbols</text><circle cx="60.0" cy="92.0" r="4" fill="#94a3b8"/><text x="70.0" y="96.0" class="cb-node-layer">utility</text><text x="54.0" y="112.0" class="cb-node-sym">main</text></a></g><g class="cb-node" data-desc="src groups 6 files (py) around RunResult, to_json, preflight, add, _environment."><a href="#comp-2-2"><rect x="520.0" y="139.0" width="270" height="134" rx="10" stroke="#fb923c" stroke-width="2.5"/><text x="534.0" y="163.0" class="cb-node-label">src</text><text x="534.0" y="179.0" class="cb-node-sub">6 files · 35 symbols</text><circle cx="540.0" cy="191.0" r="4" fill="#fb923c"/><text x="550.0" y="195.0" class="cb-node-layer">testing</text><text x="534.0" y="211.0" class="cb-node-sym">RunResult</text><text x="534.0" y="225.0" class="cb-node-sym">to_json</text><text x="534.0" y="239.0" class="cb-node-sym">preflight</text><text x="534.0" y="253.0" class="cb-node-sub">+31 more</text></a></g><g class="cb-node" data-desc="tests groups 3 files (py) around test_version, test_help_topic, test_translate_ok, test_translate_rejected, test_verify_prints_receipt."><a href="#comp-2-3"><rect x="40.0" y="238.0" width="270" height="134" rx="10" stroke="#fb923c" stroke-width="2.5"/><text x="54.0" y="262.0" class="cb-node-label">tests</text><text x="54.0" y="278.0" class="cb-node-sub">3 files · 20 symbols</text><circle cx="60.0" cy="290.0" r="4" fill="#fb923c"/><text x="70.0" y="294.0" class="cb-node-layer">testing</text><text x="54.0" y="310.0" class="cb-node-sym">test_version</text><text x="54.0" y="324.0" class="cb-node-sym">test_help_topic</text><text x="54.0" y="338.0" class="cb-node-sym">test_translate_ok</text><text x="54.0" y="352.0" class="cb-node-sub">+17 more</text></a></g></svg></div>
+<h5 id="comp-2-1">scripts (2.1)</h5>
+<p>scripts groups 1 files (py) around main. Release gate: every front must pass before deploynator releases testme.</p>
+<h5 id="comp-2-2">src (2.2)</h5>
+<p>src groups 6 files (py) around RunResult, to_json, preflight, add, _environment.</p>
+<h5 id="comp-2-3">tests (2.3)</h5>
+<p>tests groups 3 files (py) around test_version, test_help_topic, test_translate_ok, test_translate_rejected, test_verify_prints_receipt.</p>
 <h4>Files</h4>
 <ul class="references">
+<li><code>scripts/release_gate.py</code></li>
 <li><code>src/testme/__main__.py</code></li>
 <li><code>src/testme/cli.py</code></li>
+<li><code>src/testme/determinism.py</code></li>
+<li><code>src/testme/mcp/__main__.py</code></li>
+<li><code>src/testme/mcp/server.py</code></li>
 <li><code>src/testme/sandbox.py</code></li>
 <li><code>tests/test_cli.py</code></li>
+<li><code>tests/test_mcp.py</code></li>
 <li><code>tests/test_sandbox.py</code></li>
 </ul>
 </section>
 <section class="component" id="comp-3">
-<h3>src/testme/mcp (3)
+<h3>src/testme/grounding (3)
+ <a href="#comp-3-children">[Expand]</a>
 </h3>
-<p>src/testme/mcp groups 4 files (py) around build_server, run, main, nfc, _normalize.</p>
+<p>src/testme/grounding groups 7 files (py) around KernelResult, to_json, exit_code, find_lake, lean_project_dir. Run generated Lean through the kernel and audit the axioms it used.</p>
 <h4>Related Classes/Methods:</h4>
 <ul class="references">
-<li><a href="../src/testme/mcp/server.py#L10-L27"><code>src/testme/mcp/server.py::build_server</code></a></li>
-<li><a href="../src/testme/mcp/server.py#L28-L34"><code>src/testme/mcp/server.py::run</code></a></li>
-<li><a href="../src/testme/mcp/server.py#L35-L40"><code>src/testme/mcp/server.py::main</code></a></li>
-<li><a href="../src/testme/determinism.py#L13-L16"><code>src/testme/determinism.py::nfc</code></a></li>
-<li><a href="../src/testme/determinism.py#L17-L26"><code>src/testme/determinism.py::_normalize</code></a></li>
-<li><a href="../src/testme/determinism.py#L27-L36"><code>src/testme/determinism.py::canonical_json</code></a></li>
-<li><a href="../src/testme/determinism.py#L37-L40"><code>src/testme/determinism.py::canonical_bytes</code></a></li>
-<li><a href="../src/testme/determinism.py#L41-L44"><code>src/testme/determinism.py::sha256_text</code></a></li>
+<li><a href="../src/testme/kernel.py#L48-L55"><code>src/testme/kernel.py::KernelResult</code></a></li>
+<li><a href="../src/testme/kernel.py#L56-L65"><code>src/testme/kernel.py::to_json</code></a></li>
+<li><a href="../src/testme/kernel.py#L66-L69"><code>src/testme/kernel.py::exit_code</code></a></li>
+<li><a href="../src/testme/kernel.py#L70-L77"><code>src/testme/kernel.py::find_lake</code></a></li>
+<li><a href="../src/testme/kernel.py#L78-L91"><code>src/testme/kernel.py::lean_project_dir</code></a></li>
+<li><a href="../src/testme/kernel.py#L92-L103"><code>src/testme/kernel.py::parse_axioms</code></a></li>
+<li><a href="../src/testme/kernel.py#L104-L112"><code>src/testme/kernel.py::_with_strict_options</code></a></li>
+<li><a href="../src/testme/kernel.py#L113-L130"><code>src/testme/kernel.py::_parse_errors</code></a></li>
 </ul>
+<h4 id="comp-3-children">Sub-components</h4>
+<div class="cb-wrap"><svg id="cb-sub-comp-3" class="cb-diagram" viewBox="0 0 830 214" role="img" aria-label="Component diagram"><defs><marker id="cb-sub-comp-3-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="cb-arrow"/></marker></defs><path d="M310.0 107.0 C415.0 107.0 415.0 107.0 520.0 107.0" class="cb-edge" marker-end="url(#cb-sub-comp-3-arrow)" style="stroke-width:5.0"/><text x="415.0" y="99.0" class="cb-edge-label">calls into</text><text x="415.0" y="113.0" class="cb-edge-sub">54 calls · 9 imports</text><g class="cb-node" data-desc="src groups 2 files (py) around KernelResult, to_json, exit_code, find_lake, lean_project_dir. Run generated Lean through the kernel and audit the axioms it used."><a href="#comp-3-1"><rect x="520.0" y="40.0" width="270" height="134" rx="10" stroke="#fb923c" stroke-width="2.5"/><text x="534.0" y="64.0" class="cb-node-label">src</text><text x="534.0" y="80.0" class="cb-node-sub">2 files · 35 symbols</text><circle cx="540.0" cy="92.0" r="4" fill="#fb923c"/><text x="550.0" y="96.0" class="cb-node-layer">testing</text><text x="534.0" y="112.0" class="cb-node-sym">KernelResult</text><text x="534.0" y="126.0" class="cb-node-sym">to_json</text><text x="534.0" y="140.0" class="cb-node-sym">exit_code</text><text x="534.0" y="154.0" class="cb-node-sub">+30 more</text></a></g><g class="cb-node" data-desc="tests groups 5 files (py) around clang_outputs, lean_outputs, test_clamp_matches_clang, test_unsigned_char_wraps_like_clang, test_signed_char_wraps_like_clang. Differential oracle: the Lean model of C must agree with clang&#x27;s output.  clang is..."><a href="#comp-3-2"><rect x="40.0" y="40.0" width="270" height="134" rx="10" stroke="#fb923c" stroke-width="2.5"/><text x="54.0" y="64.0" class="cb-node-label">tests</text><text x="54.0" y="80.0" class="cb-node-sub">5 files · 63 symbols</text><circle cx="60.0" cy="92.0" r="4" fill="#fb923c"/><text x="70.0" y="96.0" class="cb-node-layer">testing</text><text x="54.0" y="112.0" class="cb-node-sym">clang_outputs</text><text x="54.0" y="126.0" class="cb-node-sym">lean_outputs</text><text x="54.0" y="140.0" class="cb-node-sym">test_clamp_matches_clang</text><text x="54.0" y="154.0" class="cb-node-sub">+60 more</text></a></g></svg></div>
+<h5 id="comp-3-1">src (3.1)</h5>
+<p>src groups 2 files (py) around KernelResult, to_json, exit_code, find_lake, lean_project_dir. Run generated Lean through the kernel and audit the axioms it used.</p>
+<h5 id="comp-3-2">tests (3.2)</h5>
+<p>tests groups 5 files (py) around clang_outputs, lean_outputs, test_clamp_matches_clang, test_unsigned_char_wraps_like_clang, test_signed_char_wraps_like_clang. Differential oracle: the Lean model of C must agree with clang&#x27;s output.  clang is...</p>
 <h4>Files</h4>
 <ul class="references">
-<li><code>src/testme/determinism.py</code></li>
-<li><code>src/testme/mcp/__main__.py</code></li>
-<li><code>src/testme/mcp/server.py</code></li>
-<li><code>tests/test_mcp.py</code></li>
+<li><code>src/testme/grounding/__init__.py</code></li>
+<li><code>src/testme/kernel.py</code></li>
+<li><code>tests/test_cfront_oracle.py</code></li>
+<li><code>tests/test_examples.py</code></li>
+<li><code>tests/test_grounding.py</code></li>
+<li><code>tests/test_kernel.py</code></li>
+<li><code>tests/test_redteam.py</code></li>
 </ul>
 </section>
 <section class="component" id="comp-4">
@@ -181,10 +213,10 @@ footer{color:var(--cb-muted);font-size:12px;margin:24px 0}
 <h4>Related Classes/Methods:</h4>
 <ul class="references">
 <li><a href="../src/testme/law.py#L17-L23"><code>src/testme/law.py::Law</code></a></li>
-<li><a href="../src/testme/law.py#L24-L32"><code>src/testme/law.py::to_api</code></a></li>
+<li><a href="../src/testme/law.py#L24-L33"><code>src/testme/law.py::to_api</code></a></li>
 <li><a href="../src/testme/law.py"><code>src/testme/law.py::law</code></a></li>
-<li><a href="../src/testme/law.py#L34-L43"><code>src/testme/law.py::decorate</code></a></li>
-<li><a href="../src/testme/law.py#L44-L71"><code>src/testme/law.py::wrapper</code></a></li>
+<li><a href="../src/testme/law.py#L35-L44"><code>src/testme/law.py::decorate</code></a></li>
+<li><a href="../src/testme/law.py#L45-L76"><code>src/testme/law.py::wrapper</code></a></li>
 <li><a href="../tests/test_plugin.py#L7-L10"><code>tests/test_plugin.py::sample_law</code></a></li>
 <li><a href="../tests/test_plugin.py#L11-L18"><code>tests/test_plugin.py::test_metadata</code></a></li>
 <li><a href="../tests/test_plugin.py#L19-L24"><code>tests/test_plugin.py::test_skips_without_verify</code></a></li>
@@ -196,7 +228,7 @@ footer{color:var(--cb-muted);font-size:12px;margin:24px 0}
 <li><code>tests/test_plugin.py</code></li>
 </ul>
 </section>
-<footer>Generated offline from static analysis &middot; 555eec4c4eb2</footer>
+<footer>Generated offline from static analysis &middot; 3d4d4cd769e9</footer>
 </main>
 <div id="cb-tip" role="tooltip"></div>
 <script>

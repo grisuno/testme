@@ -3,44 +3,78 @@
 ## Internal Dependencies
 
 - `examples/code_mode.py` -> `src/testme/api.py`
+- `scripts/release_gate.py` -> `src/testme/cli.py`
+- `scripts/release_gate.py` -> `src/testme/mcp/server.py`
 - `src/testme/__init__.py` -> `src/testme/law.py`
 - `src/testme/__main__.py` -> `src/testme/cli.py`
+- `src/testme/api.py` -> `src/testme/badge.py`
+- `src/testme/api.py` -> `src/testme/kernel.py`
 - `src/testme/audit/__init__.py` -> `src/testme/api.py`
+- `src/testme/cfront/__init__.py` -> `src/testme/api.py`
 - `src/testme/cli.py` -> `src/testme/mcp/server.py`
 - `src/testme/cli.py` -> `src/testme/sandbox.py`
 - `src/testme/emit/__init__.py` -> `src/testme/api.py`
 - `src/testme/grounding/__init__.py` -> `src/testme/api.py`
+- `src/testme/grounding/__init__.py` -> `src/testme/kernel.py`
+- `src/testme/kernel.py` -> `src/testme/api.py`
 - `src/testme/mcp/__main__.py` -> `src/testme/mcp/server.py`
 - `src/testme/mcp/server.py` -> `src/testme/determinism.py`
 - `src/testme/mcp/server.py` -> `src/testme/sandbox.py`
+- `src/testme/mine/__init__.py` -> `src/testme/api.py`
+- `src/testme/propose/__init__.py` -> `src/testme/api.py`
 - `src/testme/sandbox.py` -> `src/testme/api.py`
 - `src/testme/tir/__init__.py` -> `src/testme/api.py`
+- `tests/test_badge.py` -> `src/testme/badge.py`
+- `tests/test_cfront.py` -> `src/testme/api.py`
+- `tests/test_cfront_oracle.py` -> `src/testme/api.py`
+- `tests/test_cfront_oracle.py` -> `src/testme/kernel.py`
 - `tests/test_cli.py` -> `src/testme/cli.py`
+- `tests/test_emit.py` -> `src/testme/api.py`
+- `tests/test_examples.py` -> `src/testme/kernel.py`
+- `tests/test_grounding.py` -> `src/testme/kernel.py`
+- `tests/test_kernel.py` -> `src/testme/kernel.py`
 - `tests/test_mcp.py` -> `src/testme/mcp/server.py`
 - `tests/test_plugin.py` -> `src/testme/law.py`
+- `tests/test_redteam.py` -> `src/testme/kernel.py`
 - `tests/test_sandbox.py` -> `src/testme/sandbox.py`
 
 ## External Imports
 
 - `conftest.py` -> pathlib, sys
 - `examples/suma.py` -> testme
-- `src/testme/__init__.py` -> testme
-- `src/testme/api.py` -> __future__, dataclasses, functools, os, pathlib, platform, shutil, subprocess, testme, testme.audit, testme.grounding, testme.tir, typing
+- `examples/total.py` -> testme
+- `scripts/release_gate.py` -> asyncio, pathlib, sys, testme
+- `src/testme/__init__.py` -> importlib.metadata, testme
+- `src/testme/api.py` -> __future__, ast, dataclasses, functools, os, pathlib, platform, shutil, subprocess, testme, testme.audit, testme.cfront, testme.emit, testme.grounding, testme.mine, testme.propose, testme.tir, typing
 - `src/testme/audit/__init__.py` -> __future__, dataclasses, re, typing
+- `src/testme/badge.py` -> __future__, pathlib
+- `src/testme/cfront/__init__.py` -> __future__, dataclasses, typing
 - `src/testme/cli.py` -> __future__, argparse, json, pathlib, testme, typing
 - `src/testme/determinism.py` -> __future__, hashlib, json, pathlib, platform, typing, unicodedata
-- `src/testme/emit/__init__.py` -> __future__, dataclasses, typing
-- `src/testme/grounding/__init__.py` -> __future__, builtins, dataclasses, random, typing
+- `src/testme/emit/__init__.py` -> __future__, dataclasses, testme.audit, testme.tir, typing
+- `src/testme/grounding/__init__.py` -> __future__, builtins, dataclasses, operator, random, re, typing
+- `src/testme/kernel.py` -> __future__, dataclasses, os, pathlib, re, resource, shutil, signal, subprocess, tempfile, testme.audit, typing
 - `src/testme/law.py` -> __future__, dataclasses, inspect, os, pytest, testme, typing
 - `src/testme/mcp/server.py` -> __future__, mcp.server.mcpserver, testme, typing
-- `src/testme/plugin.py` -> __future__, os, pytest
+- `src/testme/mine/__init__.py` -> __future__, dataclasses, json, pathlib, shutil, subprocess, testme.tir, typing
+- `src/testme/plugin.py` -> __future__, os, pytest, testme
+- `src/testme/propose/__init__.py` -> __future__, ast, dataclasses, difflib, pathlib, testme, typing
 - `src/testme/sandbox.py` -> __future__, ast, dataclasses, json, os, pathlib, resource, subprocess, sys, tempfile, testme, typing
 - `src/testme/tir/__init__.py` -> __future__, ast, typing
 - `tests/test_api.py` -> testme
 - `tests/test_audit.py` -> testme
-- `tests/test_cli.py` -> json
+- `tests/test_cfront.py` -> pytest, testme.emit
+- `tests/test_cfront_oracle.py` -> pytest, shutil, subprocess, testme.emit
+- `tests/test_cli.py` -> json, testme
 - `tests/test_determinism.py` -> pytest, testme
-- `tests/test_grounding.py` -> testme.grounding
+- `tests/test_emit.py` -> testme.emit
+- `tests/test_examples.py` -> pathlib, pytest, testme
+- `tests/test_grounding.py` -> pytest, testme.grounding
+- `tests/test_kernel.py` -> pytest, testme
 - `tests/test_lean_build.py` -> pathlib, pytest, shutil, subprocess
+- `tests/test_loops.py` -> testme.emit, testme.tir
 - `tests/test_mcp.py` -> asyncio, json
-- `tests/test_plugin.py` -> pytest
+- `tests/test_mine.py` -> json, pathlib, pytest, shutil, testme, testme.mine
+- `tests/test_plugin.py` -> pytest, testme
+- `tests/test_propose.py` -> testme.propose
+- `tests/test_redteam.py` -> pytest, testme, testme.audit

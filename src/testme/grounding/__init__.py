@@ -67,6 +67,18 @@ def _int_lists(rng: random.Random, n: int) -> list[list[int]]:
     return cases[:n]
 
 
+def _len_values(rng: random.Random, n: int) -> list[Any]:
+    cases: list[Any] = [[], [0], [1, 2, 3], {}, {"a": 1}, {0: 0, 1: 1, 2: 2},
+                        {"x": [1], "y": {"z": 0}}]
+    while len(cases) < n:
+        if rng.random() < 0.5:
+            cases.append([rng.randint(-(10**6), 10**6) for _ in range(rng.choice([0, 1, 3, 5]))])
+        else:
+            cases.append({i: rng.randint(-(10**6), 10**6)
+                          for i in range(rng.choice([0, 1, 2, 5]))})
+    return cases[:n]
+
+
 def _ints(rng: random.Random, n: int) -> list[int]:
     cases = [0, 1, -1, 2**70, -(2**70)]
     while len(cases) < n:
@@ -79,7 +91,7 @@ GENERATORS: dict[str, Callable[[random.Random, int], list[Any]]] = {
     "all": _int_lists,
     "any": _int_lists,
     "bool": _int_lists,
-    "len": _int_lists,
+    "len": _len_values,
     "list": _int_lists,
     "max": _int_lists,
     "min": _int_lists,
@@ -119,6 +131,11 @@ def _encode(value: Any) -> str:
         return f"Value.list [{', '.join(_encode(item) for item in value)}]"
     if isinstance(value, tuple):
         return f"Value.tuple [{', '.join(_encode(item) for item in value)}]"
+    if isinstance(value, dict):
+        flat = []
+        for key, item in value.items():
+            flat.extend((_encode(key), _encode(item)))
+        return f"Value.dict [{', '.join(flat)}]"
     raise TypeError(f"cannot encode {type(value).__name__}")
 
 

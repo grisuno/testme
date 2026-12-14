@@ -41,3 +41,21 @@ def test_timeout_is_bounded():
     result = run_code("while True:\n    pass\n", timeout_s=1)
     assert not result.ok
     assert result.status in {"timeout", "error"}
+
+
+def test_blocks_module_escape_through_api():
+    for code in (
+        "import testme.api as tm\ntm.subprocess.run(['sh', '-c', 'id'])\n",
+        "import testme.api as tm\ntm.shutil.rmtree('/')\n",
+        "import testme.api as tm\ngetattr(tm, 'subprocess')\n",
+        "import testme.api as tm\ntm.os.posix_spawn('/bin/true', [], {})\n",
+        "import testme.api as tm\ntm.Path('/tmp/x').write_text('pwned')\n",
+        "import testme.api as tm\ntm._os.system('id')\n",
+        "from testme.api import _os\n",
+        "import testme.api as tm\ntm.verify.__globals__\n",
+        "x = '{0.__class__}'\ny = x.format(1)\n",
+        "import testme.api as tm\nx = tm.verify\nx.__module__\n",
+    ):
+        result = run_code(code)
+        assert not result.ok, code
+        assert result.status == "sandbox_violation", code

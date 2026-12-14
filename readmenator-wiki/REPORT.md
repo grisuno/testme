@@ -1,6 +1,6 @@
 # Audit Report
 
-*Project: testme | 2026-12-09 | offline, deterministic*
+*Project: testme | 2026-12-14 | offline, deterministic*
 
 ## Confidence Trail
 
@@ -8,16 +8,16 @@ Every edge is tagged. Extracted means parsed from source; inferred means derived
 
 | Confidence | Count | Meaning |
 |------------|-------|---------|
-| EXTRACTED | 17 | Resolved import edges parsed from source |
-| EXTRACTED | 108 | Raw import statements (may include externals) |
+| EXTRACTED | 41 | Resolved import edges parsed from source |
+| EXTRACTED | 211 | Raw import statements (may include externals) |
 | INFERRED | 5 | Surprising cross-community bridges |
 | AMBIGUOUS | 0 | No uncertain edges are emitted by the static scanner |
 
 ## Coverage
 
-- Files: 27, communities: 5
-- File doc coverage: 0/27
-- Orphans (no docs at any level): 27
+- Files: 44, communities: 5
+- File doc coverage: 15/44
+- Orphans (no docs at any level): 25
 - Layers detected: 3
 - Security findings: 0
 - Large files (>256KB, maybe generated): 0
@@ -31,7 +31,7 @@ Every edge is tagged. Extracted means parsed from source; inferred means derived
 
 ## Token Benchmark
 
-- Wiki index plus community pages estimate: ~1203 tokens (chars/4).
+- Wiki index plus community pages estimate: ~4335 tokens (chars/4).
 - Full re-read of every source file would cost strictly more on any non-trivial project; this wiki is the cheaper entry point.
 - Generation cost: $0, offline, no network calls.
 
