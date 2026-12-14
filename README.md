@@ -9,6 +9,12 @@ Formal verification for pure Python functions with pytest and Lean 4: write `req
 
 The full specification lives in [PLAN.md](PLAN.md).
 
+to install 
+
+```bash
+pip install testme-lean   # import testme
+```
+
 A project courtesy of **LazyOwn Redteam**.
 
 <!-- deploynator-footer -->
