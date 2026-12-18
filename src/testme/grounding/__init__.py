@@ -86,6 +86,22 @@ def _ints(rng: random.Random, n: int) -> list[int]:
     return cases[:n]
 
 
+def _scalars(rng: random.Random, n: int) -> list[Any]:
+    cases: list[Any] = [0, 1, -1, True, False, None, "", "a", "abc", "-5", "True"]
+    alphabet = "abcXYZ019 _-<>:{}[]'\"\\\n\t"
+    while len(cases) < n:
+        kind = rng.choice(["int", "str", "bool", "none"])
+        if kind == "int":
+            cases.append(rng.randint(-(10**6), 10**6))
+        elif kind == "str":
+            cases.append("".join(rng.choice(alphabet) for _ in range(rng.choice([0, 1, 2, 5, 8]))))
+        elif kind == "bool":
+            cases.append(rng.random() < 0.5)
+        else:
+            cases.append(None)
+    return cases[:n]
+
+
 GENERATORS: dict[str, Callable[[random.Random, int], list[Any]]] = {
     "abs": _ints,
     "all": _int_lists,
@@ -98,6 +114,7 @@ GENERATORS: dict[str, Callable[[random.Random, int], list[Any]]] = {
     "neg": _ints,
     "reversed": _int_lists,
     "sorted": _int_lists,
+    "str": _scalars,
     "sum": _int_lists,
     "tuple": _int_lists,
 }
@@ -142,11 +159,11 @@ def _encode(value: Any) -> str:
 def _eval_source(lean: str, inputs: list[Any]) -> str:
     lines = ["import Testme", "", "open Testme", ""]
     for index, value in enumerate(inputs):
-        lines.append(f'#eval "{index}:" ++ Value.pyRepr ({lean} ({_encode(value)}))')
+        lines.append(f'#eval IO.print ("{index}:" ++ Value.pyRepr ({lean} ({_encode(value)})))')
     return "\n".join(lines) + "\n"
 
 
-_RESULT_LINE = re.compile(r'^"(?P<index>\d+):(?P<value>.*)"$')
+_RESULT_LINE = re.compile(r"^(?P<index>\d+):(?P<value>.*)$")
 
 
 @dataclass(frozen=True)
@@ -187,6 +204,7 @@ LEAN_EVALUATORS.update(
         "list": LeanEvaluator("Value.toList"),
         "neg": LeanEvaluator("Value.neg"),
         "reversed": LeanEvaluator("Value.reversed"),
+        "str": LeanEvaluator("Value.strOf"),
         "sum": LeanEvaluator("Value.sum"),
         "tuple": LeanEvaluator("Value.toTuple"),
     }

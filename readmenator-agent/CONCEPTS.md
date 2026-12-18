@@ -2,119 +2,119 @@
 
 Nouns map atomically to file sets (EXTRACTED); verbs aggregate structural edges (INFERRED).
 
-- `testme` | files=21 | mentions=24 | `scripts/release_gate.py`, `src/testme/__init__.py`, `src/testme/__main__.py`, `src/testme/api.py`, `src/testme/audit/__init__.py`, `src/testme/badge.py`, `src/testme/cfront/__init__.py`, `src/testme/cli.py`, `src/testme/determinism.py`, `src/testme/emit/__init__.py`
-- `lean` | files=14 | mentions=31 | `scripts/release_gate.py`, `src/testme/api.py`, `src/testme/audit/__init__.py`, `src/testme/emit/__init__.py`, `src/testme/grounding/__init__.py`, `src/testme/kernel.py`, `src/testme/tir/__init__.py`, `tests/test_audit.py`, `tests/test_cfront.py`, `tests/test_cfront_oracle.py`
-- `law` | files=12 | mentions=31 | `src/testme/api.py`, `src/testme/emit/__init__.py`, `src/testme/law.py`, `src/testme/mine/__init__.py`, `src/testme/plugin.py`, `src/testme/propose/__init__.py`, `src/testme/tir/__init__.py`, `tests/test_examples.py`, `tests/test_kernel.py`, `tests/test_mine.py`
-- `json` | files=11 | mentions=24 | `src/testme/api.py`, `src/testme/audit/__init__.py`, `src/testme/determinism.py`, `src/testme/emit/__init__.py`, `src/testme/grounding/__init__.py`, `src/testme/kernel.py`, `src/testme/mine/__init__.py`, `src/testme/propose/__init__.py`, `src/testme/sandbox.py`, `tests/test_determinism.py`
-- `source` | files=9 | mentions=13 | `src/testme/api.py`, `src/testme/audit/__init__.py`, `src/testme/cfront/__init__.py`, `src/testme/grounding/__init__.py`, `src/testme/kernel.py`, `src/testme/propose/__init__.py`, `src/testme/tir/__init__.py`, `tests/test_api.py`, `tests/test_audit.py`
-- `only` | files=9 | mentions=11 | `src/testme/api.py`, `src/testme/audit/__init__.py`, `src/testme/cfront/__init__.py`, `src/testme/emit/__init__.py`, `src/testme/kernel.py`, `src/testme/propose/__init__.py`, `tests/test_audit.py`, `tests/test_cfront_oracle.py`, `tests/test_propose.py`
-- `rejected` | files=8 | mentions=17 | `src/testme/cfront/__init__.py`, `src/testme/emit/__init__.py`, `src/testme/tir/__init__.py`, `tests/test_cli.py`, `tests/test_emit.py`, `tests/test_loops.py`, `tests/test_mine.py`, `tests/test_redteam.py`
-- `without` | files=8 | mentions=12 | `src/testme/emit/__init__.py`, `src/testme/propose/__init__.py`, `tests/test_badge.py`, `tests/test_examples.py`, `tests/test_grounding.py`, `tests/test_kernel.py`, `tests/test_plugin.py`, `tests/test_propose.py`
+- `testme` | files=22 | mentions=27 | `scripts/release_gate.py`, `src/testme/__init__.py`, `src/testme/__main__.py`, `src/testme/api.py`, `src/testme/audit/__init__.py`, `src/testme/badge.py`, `src/testme/cfront/__init__.py`, `src/testme/cli.py`, `src/testme/determinism.py`, `src/testme/emit/__init__.py`
+- `law` | files=15 | mentions=38 | `src/testme/api.py`, `src/testme/emit/__init__.py`, `src/testme/law.py`, `src/testme/mine/__init__.py`, `src/testme/plugin.py`, `src/testme/propose/__init__.py`, `src/testme/resolve.py`, `src/testme/tir/__init__.py`, `tests/test_examples.py`, `tests/test_kernel.py`
+- `lean` | files=14 | mentions=34 | `scripts/release_gate.py`, `src/testme/api.py`, `src/testme/audit/__init__.py`, `src/testme/emit/__init__.py`, `src/testme/grounding/__init__.py`, `src/testme/kernel.py`, `src/testme/tir/__init__.py`, `tests/test_audit.py`, `tests/test_cfront.py`, `tests/test_cfront_oracle.py`
+- `kernel` | files=13 | mentions=29 | `src/testme/api.py`, `src/testme/kernel.py`, `tests/test_cfront_oracle.py`, `tests/test_exceptions.py`, `tests/test_floats.py`, `tests/test_items.py`, `tests/test_json.py`, `tests/test_kernel.py`, `tests/test_loops.py`, `tests/test_nested.py`
+- `json` | files=12 | mentions=37 | `src/testme/api.py`, `src/testme/audit/__init__.py`, `src/testme/determinism.py`, `src/testme/emit/__init__.py`, `src/testme/grounding/__init__.py`, `src/testme/kernel.py`, `src/testme/mine/__init__.py`, `src/testme/propose/__init__.py`, `src/testme/sandbox.py`, `tests/test_determinism.py`
+- `source` | files=11 | mentions=22 | `src/testme/api.py`, `src/testme/audit/__init__.py`, `src/testme/cfront/__init__.py`, `src/testme/grounding/__init__.py`, `src/testme/kernel.py`, `src/testme/propose/__init__.py`, `src/testme/resolve.py`, `src/testme/tir/__init__.py`, `tests/test_api.py`, `tests/test_audit.py`
+- `not` | files=11 | mentions=19 | `src/testme/cfront/__init__.py`, `src/testme/emit/__init__.py`, `src/testme/kernel.py`, `src/testme/mine/__init__.py`, `src/testme/resolve.py`, `src/testme/tir/__init__.py`, `tests/test_api.py`, `tests/test_emit.py`, `tests/test_floats.py`, `tests/test_mine.py`
+- `verify` | files=11 | mentions=19 | `src/testme/api.py`, `src/testme/cli.py`, `tests/test_api.py`, `tests/test_cli.py`, `tests/test_examples.py`, `tests/test_floats.py`, `tests/test_kernel.py`, `tests/test_loops.py`, `tests/test_objects.py`, `tests/test_plugin.py`
+- `only` | files=11 | mentions=16 | `src/testme/api.py`, `src/testme/audit/__init__.py`, `src/testme/cfront/__init__.py`, `src/testme/emit/__init__.py`, `src/testme/kernel.py`, `src/testme/propose/__init__.py`, `src/testme/tir/__init__.py`, `tests/test_api.py`, `tests/test_audit.py`, `tests/test_cfront_oracle.py`
+- `without` | files=11 | mentions=15 | `src/testme/api.py`, `src/testme/emit/__init__.py`, `src/testme/propose/__init__.py`, `src/testme/resolve.py`, `src/testme/tir/__init__.py`, `tests/test_badge.py`, `tests/test_examples.py`, `tests/test_grounding.py`, `tests/test_kernel.py`, `tests/test_plugin.py`
+- `module` | files=10 | mentions=41 | `src/testme/api.py`, `src/testme/emit/__init__.py`, `src/testme/mine/__init__.py`, `src/testme/resolve.py`, `src/testme/tir/__init__.py`, `tests/test_items.py`, `tests/test_kernel.py`, `tests/test_propose.py`, `tests/test_resolve.py`, `tests/test_sandbox.py`
+- `function` | files=10 | mentions=29 | `src/testme/api.py`, `src/testme/cfront/__init__.py`, `src/testme/emit/__init__.py`, `src/testme/mine/__init__.py`, `src/testme/resolve.py`, `src/testme/tir/__init__.py`, `tests/test_api.py`, `tests/test_mine.py`, `tests/test_nested.py`, `tests/test_resolve.py`
+- `translate` | files=10 | mentions=23 | `src/testme/api.py`, `src/testme/cfront/__init__.py`, `src/testme/cli.py`, `src/testme/tir/__init__.py`, `tests/test_api.py`, `tests/test_cli.py`, `tests/test_exceptions.py`, `tests/test_floats.py`, `tests/test_objects.py`, `tests/test_resolve.py`
+- `rejected` | files=10 | mentions=22 | `src/testme/cfront/__init__.py`, `src/testme/emit/__init__.py`, `src/testme/tir/__init__.py`, `tests/test_api.py`, `tests/test_cli.py`, `tests/test_emit.py`, `tests/test_loops.py`, `tests/test_mine.py`, `tests/test_objects.py`, `tests/test_redteam.py`
+- `file` | files=9 | mentions=19 | `src/testme/api.py`, `src/testme/cfront/__init__.py`, `src/testme/determinism.py`, `src/testme/kernel.py`, `src/testme/propose/__init__.py`, `src/testme/resolve.py`, `src/testme/tir/__init__.py`, `tests/test_determinism.py`, `tests/test_propose.py`
+- `its` | files=9 | mentions=18 | `src/testme/emit/__init__.py`, `src/testme/kernel.py`, `src/testme/mine/__init__.py`, `src/testme/propose/__init__.py`, `src/testme/resolve.py`, `src/testme/tir/__init__.py`, `tests/test_exceptions.py`, `tests/test_loops.py`, `tests/test_mine.py`
+- `functions` | files=9 | mentions=16 | `src/testme/api.py`, `src/testme/cfront/__init__.py`, `src/testme/emit/__init__.py`, `src/testme/mine/__init__.py`, `src/testme/propose/__init__.py`, `src/testme/tir/__init__.py`, `tests/test_nested.py`, `tests/test_objects.py`, `tests/test_propose.py`
+- `when` | files=9 | mentions=13 | `src/testme/api.py`, `src/testme/badge.py`, `src/testme/emit/__init__.py`, `src/testme/kernel.py`, `src/testme/resolve.py`, `src/testme/tir/__init__.py`, `tests/test_badge.py`, `tests/test_plugin.py`, `tests/test_propose.py`
+- `verifies` | files=8 | mentions=25 | `src/testme/api.py`, `tests/test_examples.py`, `tests/test_items.py`, `tests/test_json.py`, `tests/test_kernel.py`, `tests/test_loops.py`, `tests/test_nested.py`, `tests/test_strings.py`
+- `name` | files=8 | mentions=23 | `src/testme/api.py`, `src/testme/cfront/__init__.py`, `src/testme/emit/__init__.py`, `src/testme/kernel.py`, `src/testme/resolve.py`, `src/testme/tir/__init__.py`, `tests/test_mine.py`, `tests/test_resolve.py`
+- `every` | files=8 | mentions=13 | `scripts/release_gate.py`, `src/testme/api.py`, `src/testme/emit/__init__.py`, `src/testme/kernel.py`, `src/testme/mine/__init__.py`, `src/testme/propose/__init__.py`, `src/testme/resolve.py`, `tests/test_plugin.py`
+- `body` | files=8 | mentions=10 | `src/testme/api.py`, `src/testme/cfront/__init__.py`, `src/testme/emit/__init__.py`, `src/testme/propose/__init__.py`, `src/testme/tir/__init__.py`, `tests/test_exceptions.py`, `tests/test_loops.py`, `tests/test_propose.py`
+- `read` | files=8 | mentions=10 | `src/testme/api.py`, `src/testme/kernel.py`, `src/testme/mine/__init__.py`, `src/testme/resolve.py`, `src/testme/tir/__init__.py`, `tests/test_items.py`, `tests/test_mine.py`, `tests/test_objects.py`
 - `report` | files=8 | mentions=10 | `src/testme/api.py`, `src/testme/audit/__init__.py`, `src/testme/grounding/__init__.py`, `src/testme/kernel.py`, `src/testme/mine/__init__.py`, `src/testme/propose/__init__.py`, `tests/test_mine.py`, `tests/test_plugin.py`
+- `import` | files=7 | mentions=27 | `src/testme/propose/__init__.py`, `src/testme/resolve.py`, `src/testme/tir/__init__.py`, `tests/test_api.py`, `tests/test_propose.py`, `tests/test_resolve.py`, `tests/test_sandbox.py`
+- `reject` | files=7 | mentions=26 | `src/testme/api.py`, `src/testme/audit/__init__.py`, `src/testme/cfront/__init__.py`, `src/testme/tir/__init__.py`, `tests/test_api.py`, `tests/test_exceptions.py`, `tests/test_json.py`
+- `call` | files=7 | mentions=19 | `src/testme/cfront/__init__.py`, `src/testme/emit/__init__.py`, `src/testme/grounding/__init__.py`, `src/testme/mine/__init__.py`, `src/testme/tir/__init__.py`, `tests/test_nested.py`, `tests/test_objects.py`
 - `audit` | files=7 | mentions=18 | `src/testme/api.py`, `src/testme/audit/__init__.py`, `src/testme/cli.py`, `src/testme/kernel.py`, `tests/test_audit.py`, `tests/test_cli.py`, `tests/test_kernel.py`
-- `verify` | files=7 | mentions=14 | `src/testme/api.py`, `src/testme/cli.py`, `tests/test_api.py`, `tests/test_cli.py`, `tests/test_examples.py`, `tests/test_kernel.py`, `tests/test_plugin.py`
-- `not` | files=7 | mentions=12 | `src/testme/cfront/__init__.py`, `src/testme/emit/__init__.py`, `src/testme/kernel.py`, `src/testme/mine/__init__.py`, `tests/test_emit.py`, `tests/test_mine.py`, `tests/test_propose.py`
+- `list` | files=7 | mentions=18 | `src/testme/cfront/__init__.py`, `src/testme/emit/__init__.py`, `src/testme/tir/__init__.py`, `tests/test_api.py`, `tests/test_items.py`, `tests/test_json.py`, `tests/test_loops.py`
+- `literal` | files=7 | mentions=16 | `src/testme/cfront/__init__.py`, `src/testme/emit/__init__.py`, `src/testme/propose/__init__.py`, `src/testme/tir/__init__.py`, `tests/test_api.py`, `tests/test_loops.py`, `tests/test_propose.py`
 - `run` | files=7 | mentions=12 | `src/testme/cli.py`, `src/testme/kernel.py`, `src/testme/mcp/server.py`, `src/testme/sandbox.py`, `tests/test_cfront_oracle.py`, `tests/test_mcp.py`, `tests/test_sandbox.py`
-- `every` | files=7 | mentions=9 | `scripts/release_gate.py`, `src/testme/api.py`, `src/testme/emit/__init__.py`, `src/testme/kernel.py`, `src/testme/mine/__init__.py`, `src/testme/propose/__init__.py`, `tests/test_plugin.py`
-- `when` | files=7 | mentions=9 | `src/testme/api.py`, `src/testme/badge.py`, `src/testme/emit/__init__.py`, `src/testme/kernel.py`, `tests/test_badge.py`, `tests/test_plugin.py`, `tests/test_propose.py`
+- `canonical` | files=7 | mentions=11 | `src/testme/cfront/__init__.py`, `src/testme/determinism.py`, `src/testme/mine/__init__.py`, `tests/test_determinism.py`, `tests/test_floats.py`, `tests/test_mine.py`, `tests/test_sandbox.py`
+- `over` | files=7 | mentions=11 | `src/testme/emit/__init__.py`, `src/testme/mine/__init__.py`, `tests/test_api.py`, `tests/test_items.py`, `tests/test_json.py`, `tests/test_loops.py`, `tests/test_objects.py`
+- `pure` | files=7 | mentions=10 | `src/testme/api.py`, `src/testme/cfront/__init__.py`, `src/testme/mine/__init__.py`, `src/testme/resolve.py`, `src/testme/tir/__init__.py`, `tests/test_api.py`, `tests/test_mine.py`
+- `unknown` | files=7 | mentions=7 | `src/testme/emit/__init__.py`, `src/testme/tir/__init__.py`, `tests/test_api.py`, `tests/test_cli.py`, `tests/test_grounding.py`, `tests/test_kernel.py`, `tests/test_redteam.py`
 - `axioms` | files=6 | mentions=17 | `src/testme/api.py`, `src/testme/audit/__init__.py`, `src/testme/kernel.py`, `tests/test_api.py`, `tests/test_audit.py`, `tests/test_kernel.py`
+- `return` | files=6 | mentions=15 | `src/testme/cfront/__init__.py`, `src/testme/emit/__init__.py`, `src/testme/resolve.py`, `src/testme/tir/__init__.py`, `tests/test_emit.py`, `tests/test_loops.py`
+- `emit` | files=6 | mentions=14 | `src/testme/api.py`, `src/testme/emit/__init__.py`, `tests/test_cfront.py`, `tests/test_emit.py`, `tests/test_loops.py`, `tests/test_objects.py`
 - `proof` | files=6 | mentions=13 | `src/testme/audit/__init__.py`, `src/testme/emit/__init__.py`, `tests/test_api.py`, `tests/test_audit.py`, `tests/test_determinism.py`, `tests/test_redteam.py`
-- `canonical` | files=6 | mentions=10 | `src/testme/cfront/__init__.py`, `src/testme/determinism.py`, `src/testme/mine/__init__.py`, `tests/test_determinism.py`, `tests/test_mine.py`, `tests/test_sandbox.py`
-- `function` | files=6 | mentions=10 | `src/testme/cfront/__init__.py`, `src/testme/emit/__init__.py`, `src/testme/mine/__init__.py`, `src/testme/tir/__init__.py`, `tests/test_api.py`, `tests/test_mine.py`
-- `translate` | files=6 | mentions=10 | `src/testme/api.py`, `src/testme/cfront/__init__.py`, `src/testme/cli.py`, `src/testme/tir/__init__.py`, `tests/test_api.py`, `tests/test_cli.py`
+- `expression` | files=6 | mentions=12 | `src/testme/cfront/__init__.py`, `src/testme/emit/__init__.py`, `src/testme/tir/__init__.py`, `tests/test_api.py`, `tests/test_emit.py`, `tests/test_loops.py`
 - `axiom` | files=6 | mentions=9 | `src/testme/api.py`, `src/testme/audit/__init__.py`, `src/testme/kernel.py`, `tests/test_audit.py`, `tests/test_kernel.py`, `tests/test_redteam.py`
-- `module` | files=6 | mentions=8 | `src/testme/emit/__init__.py`, `src/testme/mine/__init__.py`, `src/testme/tir/__init__.py`, `tests/test_kernel.py`, `tests/test_propose.py`, `tests/test_sandbox.py`
+- `imports` | files=6 | mentions=9 | `src/testme/api.py`, `src/testme/kernel.py`, `src/testme/mine/__init__.py`, `src/testme/resolve.py`, `src/testme/tir/__init__.py`, `tests/test_resolve.py`
+- `int` | files=6 | mentions=9 | `src/testme/cfront/__init__.py`, `src/testme/emit/__init__.py`, `src/testme/grounding/__init__.py`, `tests/test_cfront_oracle.py`, `tests/test_floats.py`, `tests/test_strings.py`
+- `same` | files=6 | mentions=9 | `src/testme/api.py`, `src/testme/cfront/__init__.py`, `src/testme/emit/__init__.py`, `src/testme/resolve.py`, `tests/test_floats.py`, `tests/test_loops.py`
+- `calls` | files=6 | mentions=8 | `src/testme/api.py`, `src/testme/cfront/__init__.py`, `src/testme/emit/__init__.py`, `src/testme/mine/__init__.py`, `src/testme/tir/__init__.py`, `tests/test_mine.py`
+- `first` | files=6 | mentions=8 | `src/testme/emit/__init__.py`, `src/testme/kernel.py`, `src/testme/resolve.py`, `src/testme/tir/__init__.py`, `tests/test_loops.py`, `tests/test_resolve.py`
+- `modeled` | files=6 | mentions=8 | `src/testme/cfront/__init__.py`, `src/testme/tir/__init__.py`, `tests/test_emit.py`, `tests/test_items.py`, `tests/test_json.py`, `tests/test_objects.py`
+- `never` | files=6 | mentions=8 | `src/testme/api.py`, `src/testme/cfront/__init__.py`, `src/testme/emit/__init__.py`, `src/testme/propose/__init__.py`, `src/testme/resolve.py`, `tests/test_cfront_oracle.py`
 - `cache` | files=6 | mentions=7 | `src/testme/api.py`, `src/testme/cli.py`, `src/testme/determinism.py`, `tests/test_api.py`, `tests/test_cli.py`, `tests/test_determinism.py`
-- `file` | files=6 | mentions=7 | `src/testme/cfront/__init__.py`, `src/testme/determinism.py`, `src/testme/kernel.py`, `src/testme/propose/__init__.py`, `tests/test_determinism.py`, `tests/test_propose.py`
-- `unknown` | files=6 | mentions=6 | `src/testme/tir/__init__.py`, `tests/test_api.py`, `tests/test_cli.py`, `tests/test_grounding.py`, `tests/test_kernel.py`, `tests/test_redteam.py`
-- `kernel` | files=5 | mentions=20 | `src/testme/api.py`, `src/testme/kernel.py`, `tests/test_cfront_oracle.py`, `tests/test_kernel.py`, `tests/test_redteam.py`
-- `emit` | files=5 | mentions=11 | `src/testme/api.py`, `src/testme/emit/__init__.py`, `tests/test_cfront.py`, `tests/test_emit.py`, `tests/test_loops.py`
-- `ground` | files=5 | mentions=10 | `src/testme/api.py`, `src/testme/cli.py`, `src/testme/grounding/__init__.py`, `tests/test_cli.py`, `tests/test_grounding.py`
-- `reject` | files=5 | mentions=10 | `src/testme/api.py`, `src/testme/audit/__init__.py`, `src/testme/cfront/__init__.py`, `src/testme/tir/__init__.py`, `tests/test_api.py`
-- `builtin` | files=5 | mentions=9 | `src/testme/emit/__init__.py`, `src/testme/grounding/__init__.py`, `tests/test_api.py`, `tests/test_emit.py`, `tests/test_grounding.py`
-- `call` | files=5 | mentions=9 | `src/testme/cfront/__init__.py`, `src/testme/emit/__init__.py`, `src/testme/grounding/__init__.py`, `src/testme/mine/__init__.py`, `src/testme/tir/__init__.py`
-- `functions` | files=5 | mentions=8 | `src/testme/api.py`, `src/testme/cfront/__init__.py`, `src/testme/mine/__init__.py`, `src/testme/propose/__init__.py`, `tests/test_propose.py`
-- `api` | files=5 | mentions=7 | `src/testme/api.py`, `src/testme/law.py`, `tests/test_api.py`, `tests/test_cli.py`, `tests/test_sandbox.py`
-- `literal` | files=5 | mentions=7 | `src/testme/cfront/__init__.py`, `src/testme/emit/__init__.py`, `src/testme/propose/__init__.py`, `tests/test_loops.py`, `tests/test_propose.py`
-- `pure` | files=5 | mentions=7 | `src/testme/api.py`, `src/testme/cfront/__init__.py`, `src/testme/mine/__init__.py`, `tests/test_api.py`, `tests/test_mine.py`
-- `body` | files=5 | mentions=6 | `src/testme/api.py`, `src/testme/cfront/__init__.py`, `src/testme/propose/__init__.py`, `tests/test_loops.py`, `tests/test_propose.py`
-- `code` | files=5 | mentions=6 | `examples/code_mode.py`, `src/testme/api.py`, `src/testme/kernel.py`, `src/testme/sandbox.py`, `tests/test_mcp.py`
-- `its` | files=5 | mentions=6 | `src/testme/emit/__init__.py`, `src/testme/kernel.py`, `src/testme/mine/__init__.py`, `src/testme/propose/__init__.py`, `tests/test_mine.py`
-- `mcp` | files=5 | mentions=6 | `src/testme/cli.py`, `src/testme/mcp/__init__.py`, `src/testme/mcp/__main__.py`, `src/testme/mcp/server.py`, `tests/test_mcp.py`
-- `never` | files=5 | mentions=6 | `src/testme/api.py`, `src/testme/cfront/__init__.py`, `src/testme/emit/__init__.py`, `src/testme/propose/__init__.py`, `tests/test_cfront_oracle.py`
-- `python` | files=5 | mentions=5 | `src/testme/api.py`, `src/testme/cfront/__init__.py`, `src/testme/emit/__init__.py`, `src/testme/tir/__init__.py`, `tests/test_cfront.py`
-- `requires` | files=5 | mentions=5 | `src/testme/emit/__init__.py`, `src/testme/propose/__init__.py`, `tests/test_api.py`, `tests/test_propose.py`, `tests/test_redteam.py`
-- `propose` | files=4 | mentions=11 | `src/testme/api.py`, `src/testme/cli.py`, `src/testme/propose/__init__.py`, `tests/test_propose.py`
-- `rejects` | files=4 | mentions=11 | `tests/test_api.py`, `tests/test_cfront.py`, `tests/test_determinism.py`, `tests/test_kernel.py`
-- `mine` | files=4 | mentions=10 | `src/testme/api.py`, `src/testme/cli.py`, `src/testme/mine/__init__.py`, `tests/test_mine.py`
-- `parse` | files=4 | mentions=9 | `src/testme/api.py`, `src/testme/kernel.py`, `src/testme/tir/__init__.py`, `tests/test_kernel.py`
-- `model` | files=4 | mentions=8 | `src/testme/cfront/__init__.py`, `src/testme/emit/__init__.py`, `tests/test_cfront_oracle.py`, `tests/test_grounding.py`
-- `theorem` | files=4 | mentions=8 | `src/testme/api.py`, `src/testme/emit/__init__.py`, `src/testme/kernel.py`, `tests/test_kernel.py`
-- `int` | files=4 | mentions=7 | `src/testme/cfront/__init__.py`, `src/testme/emit/__init__.py`, `src/testme/grounding/__init__.py`, `tests/test_cfront_oracle.py`
-- `char` | files=4 | mentions=6 | `src/testme/cfront/__init__.py`, `src/testme/emit/__init__.py`, `src/testme/grounding/__init__.py`, `tests/test_cfront_oracle.py`
+- `checked` | files=6 | mentions=6 | `src/testme/kernel.py`, `tests/test_floats.py`, `tests/test_items.py`, `tests/test_json.py`, `tests/test_nested.py`, `tests/test_objects.py`
 
 ## Verb Edges
 
 - `lean` --depends_on--> `testme` (strength 1.00)
+- `kernel` --depends_on--> `testme` (strength 0.94)
+- `kernel` --depends_on--> `when` (strength 0.94)
+- `kernel` --depends_on--> `audit` (strength 0.88)
+- `kernel` --depends_on--> `axiom` (strength 0.88)
+- `kernel` --depends_on--> `axioms` (strength 0.88)
+- `kernel` --depends_on--> `every` (strength 0.88)
+- `kernel` --depends_on--> `file` (strength 0.88)
+- `kernel` --depends_on--> `imports` (strength 0.88)
+- `kernel` --depends_on--> `json` (strength 0.88)
+- `kernel` --depends_on--> `lean` (strength 0.88)
+- `kernel` --depends_on--> `name` (strength 0.88)
+- `kernel` --depends_on--> `only` (strength 0.88)
+- `kernel` --depends_on--> `read` (strength 0.88)
+- `kernel` --depends_on--> `report` (strength 0.88)
+- `kernel` --depends_on--> `source` (strength 0.88)
 - `lean` --depends_on--> `audit` (strength 0.88)
 - `testme` --depends_on--> `json` (strength 0.88)
 - `lean` --depends_on--> `when` (strength 0.81)
 - `testme` --depends_on--> `audit` (strength 0.81)
-- `testme` --depends_on--> `code` (strength 0.81)
+- `kernel` --depends_on--> `checked` (strength 0.75)
+- `kernel` --depends_on--> `first` (strength 0.75)
+- `kernel` --depends_on--> `its` (strength 0.75)
+- `kernel` --depends_on--> `not` (strength 0.75)
+- `kernel` --depends_on--> `run` (strength 0.75)
 - `lean` --depends_on--> `axiom` (strength 0.75)
 - `lean` --depends_on--> `axioms` (strength 0.75)
-- `lean` --depends_on--> `code` (strength 0.75)
 - `lean` --depends_on--> `every` (strength 0.75)
+- `lean` --depends_on--> `file` (strength 0.75)
+- `lean` --depends_on--> `imports` (strength 0.75)
 - `lean` --depends_on--> `json` (strength 0.75)
 - `lean` --depends_on--> `kernel` (strength 0.75)
+- `lean` --depends_on--> `name` (strength 0.75)
 - `lean` --depends_on--> `only` (strength 0.75)
-- `lean` --depends_on--> `parse` (strength 0.75)
+- `lean` --depends_on--> `read` (strength 0.75)
 - `lean` --depends_on--> `report` (strength 0.75)
 - `lean` --depends_on--> `source` (strength 0.75)
-- `lean` --depends_on--> `theorem` (strength 0.75)
 - `testme` --depends_on--> `cache` (strength 0.75)
+- `testme` --depends_on--> `file` (strength 0.75)
 - `testme` --depends_on--> `when` (strength 0.75)
+- `verify` --depends_on--> `testme` (strength 0.75)
+- `json` --depends_on--> `testme` (strength 0.69)
+- `json` --depends_on--> `when` (strength 0.69)
+- `law` --depends_on--> `testme` (strength 0.69)
 - `testme` --depends_on--> `axiom` (strength 0.69)
 - `testme` --depends_on--> `axioms` (strength 0.69)
 - `testme` --depends_on--> `every` (strength 0.69)
-- `testme` --depends_on--> `ground` (strength 0.69)
+- `testme` --depends_on--> `imports` (strength 0.69)
 - `testme` --depends_on--> `kernel` (strength 0.69)
 - `testme` --depends_on--> `lean` (strength 0.69)
-- `testme` --depends_on--> `mine` (strength 0.69)
-- `testme` --depends_on--> `only` (strength 0.69)
-- `testme` --depends_on--> `parse` (strength 0.69)
-- `testme` --depends_on--> `propose` (strength 0.69)
-- `testme` --depends_on--> `report` (strength 0.69)
-- `testme` --depends_on--> `source` (strength 0.69)
-- `testme` --depends_on--> `theorem` (strength 0.69)
-- `testme` --depends_on--> `translate` (strength 0.69)
-- `testme` --depends_on--> `verify` (strength 0.69)
-- `json` --depends_on--> `testme` (strength 0.62)
-- `json` --depends_on--> `when` (strength 0.62)
-- `lean` --depends_on--> `cache` (strength 0.62)
-- `lean` --depends_on--> `ground` (strength 0.62)
-- `lean` --depends_on--> `mine` (strength 0.62)
-- `lean` --depends_on--> `propose` (strength 0.62)
-- `lean` --depends_on--> `translate` (strength 0.62)
-- `lean` --depends_on--> `verify` (strength 0.62)
-- `run` --depends_on--> `testme` (strength 0.62)
-- `testme` --depends_on--> `api` (strength 0.62)
-- `testme` --depends_on--> `law` (strength 0.62)
-- `every` --depends_on--> `testme` (strength 0.56)
-- `json` --depends_on--> `audit` (strength 0.56)
-- `json` --depends_on--> `axiom` (strength 0.56)
-- `json` --depends_on--> `axioms` (strength 0.56)
-- `json` --depends_on--> `code` (strength 0.56)
 
 ## Dialectic
 
-- Thesis: `api` centralizes 5 files; Antithesis: `cache` pulls 6 files with 3 shared (Jaccard 0.38); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
-- Thesis: `api` centralizes 5 files; Antithesis: `translate` pulls 6 files with 3 shared (Jaccard 0.38); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
-- Thesis: `api` centralizes 5 files; Antithesis: `verify` pulls 7 files with 3 shared (Jaccard 0.33); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
 - Thesis: `audit` centralizes 7 files; Antithesis: `axiom` pulls 6 files with 5 shared (Jaccard 0.62); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
 - Thesis: `audit` centralizes 7 files; Antithesis: `axioms` pulls 6 files with 5 shared (Jaccard 0.62); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
 - Thesis: `audit` centralizes 7 files; Antithesis: `cache` pulls 6 files with 3 shared (Jaccard 0.30); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
-- Thesis: `audit` centralizes 7 files; Antithesis: `ground` pulls 5 files with 3 shared (Jaccard 0.33); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
-- Thesis: `audit` centralizes 7 files; Antithesis: `kernel` pulls 5 files with 3 shared (Jaccard 0.33); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
 - Thesis: `audit` centralizes 7 files; Antithesis: `lean` pulls 14 files with 5 shared (Jaccard 0.31); Synthesis: should they merge, split by layer, or keep `depends_on` explicit?
-- Thesis: `audit` centralizes 7 files; Antithesis: `only` pulls 9 files with 4 shared (Jaccard 0.33); Synthesis: should they merge, split by layer, or keep `depends_on` explicit?
+- Thesis: `axiom` centralizes 6 files; Antithesis: `axioms` pulls 6 files with 5 shared (Jaccard 0.71); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
+- Thesis: `axiom` centralizes 6 files; Antithesis: `only` pulls 11 files with 4 shared (Jaccard 0.31); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
+- Thesis: `axiom` centralizes 6 files; Antithesis: `proof` pulls 6 files with 3 shared (Jaccard 0.33); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
+- Thesis: `axiom` centralizes 6 files; Antithesis: `source` pulls 11 files with 4 shared (Jaccard 0.31); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
+- Thesis: `axioms` centralizes 6 files; Antithesis: `only` pulls 11 files with 5 shared (Jaccard 0.42); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
+- Thesis: `axioms` centralizes 6 files; Antithesis: `proof` pulls 6 files with 3 shared (Jaccard 0.33); Synthesis: should they merge, split by layer, or keep `bridges` explicit?

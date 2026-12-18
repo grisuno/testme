@@ -12,6 +12,10 @@ inductive Value where
   | list (xs : List Value)
   | dict (kvs : List Value)
   | fset (xs : List Value)
+  | float (m e : Int)
+  | finf (positive : Bool)
+  | fnan
+  | object (cls : String) (fields : List Value)
 deriving Repr, Inhabited, BEq
 
 inductive PyExc where
@@ -21,6 +25,7 @@ inductive PyExc where
   | keyError (msg : String)
   | zeroDivisionError (msg : String)
   | recursionError (msg : String)
+  | attributeError (msg : String)
 deriving Repr, Inhabited, BEq
 
 inductive Outcome where

@@ -19,44 +19,44 @@
   - `Location` (class, line 56) `class Location`
   - `Diagnostic` (class, line 66) `class Diagnostic`
   - `Law` (class, line 82) `class Law`
-  - `AxiomReport` (class, line 100) `class AxiomReport`
-  - `GroundingReport` (class, line 116) `class GroundingReport`
-  - `TranslationResult` (class, line 138) `class TranslationResult`
-  - `VerifyResult` (class, line 156) `class VerifyResult`
-  - `lean_toolchain` (function, line 179) `def lean_toolchain()`
-  - `translate` (function, line 217) `def translate(source, module)`
-  - `translate_c` (function, line 234) `def translate_c(source, module)`
-  - `_law_roots` (function, line 251) `def _law_roots(law)`
-  - `_law_closure` (function, line 264) `def _law_closure(text, law)`
-  - `verify` (function, line 305) `def verify(law)`
-  - `check_axioms` (function, line 433) `def check_axioms(lean_src, filename)`
-  - `propose` (function, line 439) `def propose(path)`
-  - `mine` (function, line 446) `def mine(target)`
-  - `kernel_axioms` (function, line 453) `def kernel_axioms(lean_src)`
-  - `ground` (function, line 460) `def ground(builtin, n, seed)`
-  - `_Cache` (class, line 470) `class _Cache`
-  - `_set_emitter` (function, line 513) `def _set_emitter(emitter)`
-  - `emit` (function, line 518) `def emit(value)`
-  - `export` (function, line 525) `def export(name)`
-  - `mark_tested` (function, line 533) `def mark_tested(project_path)`
-  - `report` (function, line 540) `def report(receipt)`
-  - `help` (function, line 611) `def help(topic)`
+  - `AxiomReport` (class, line 101) `class AxiomReport`
+  - `GroundingReport` (class, line 117) `class GroundingReport`
+  - `TranslationResult` (class, line 139) `class TranslationResult`
+  - `VerifyResult` (class, line 157) `class VerifyResult`
+  - `lean_toolchain` (function, line 180) `def lean_toolchain()`
+  - `translate` (function, line 218) `def translate(source, module)`
+  - `translate_c` (function, line 235) `def translate_c(source, module)`
+  - `_law_roots` (function, line 252) `def _law_roots(law)`
+  - `_law_closure` (function, line 265) `def _law_closure(text, law, origin)`
+  - `verify` (function, line 373) `def verify(law)`
+  - `check_axioms` (function, line 501) `def check_axioms(lean_src, filename)`
+  - `propose` (function, line 507) `def propose(path)`
+  - `mine` (function, line 514) `def mine(target)`
+  - `kernel_axioms` (function, line 521) `def kernel_axioms(lean_src)`
+  - `ground` (function, line 528) `def ground(builtin, n, seed)`
+  - `_Cache` (class, line 538) `class _Cache`
+  - `_set_emitter` (function, line 581) `def _set_emitter(emitter)`
+  - `emit` (function, line 586) `def emit(value)`
+  - `export` (function, line 593) `def export(name)`
+  - `mark_tested` (function, line 601) `def mark_tested(project_path)`
+  - `report` (function, line 608) `def report(receipt)`
+  - `help` (function, line 679) `def help(topic)`
   - `__init__` (method, line 42) `def __init__(self, code, message, hint)`
   - `to_json` (method, line 48) `def to_json(self)`
   - `to_json` (method, line 61) `def to_json(self)`
   - `to_json` (method, line 72) `def to_json(self)`
-  - `to_json` (method, line 89) `def to_json(self)`
-  - `to_json` (method, line 106) `def to_json(self)`
-  - `to_json` (method, line 125) `def to_json(self)`
-  - `to_json` (method, line 145) `def to_json(self)`
-  - `to_json` (method, line 163) `def to_json(self)`
-  - `format` (method, line 172) `def format(self)`
-  - `find` (function, line 180) `def find(name)`
-  - `project_dir` (function, line 187) `def project_dir()`
-  - `root` (method, line 471) `def root(self)`
-  - `stats` (method, line 474) `def stats(self)`
-  - `invalidate` (method, line 481) `def invalidate(self)`
-  - `key` (method, line 490) `def key(self)`
+  - `to_json` (method, line 90) `def to_json(self)`
+  - `to_json` (method, line 107) `def to_json(self)`
+  - `to_json` (method, line 126) `def to_json(self)`
+  - `to_json` (method, line 146) `def to_json(self)`
+  - `to_json` (method, line 164) `def to_json(self)`
+  - `format` (method, line 173) `def format(self)`
+  - `find` (function, line 181) `def find(name)`
+  - `project_dir` (function, line 188) `def project_dir()`
+  - `root` (method, line 539) `def root(self)`
+  - `stats` (method, line 542) `def stats(self)`
+  - `invalidate` (method, line 549) `def invalidate(self)`
+  - `key` (method, line 558) `def key(self)`
 - Depends on: `src/testme/badge.py`, `src/testme/kernel.py`
 - Imported by: `examples/code_mode.py`, `src/testme/audit/__init__.py`, `src/testme/cfront/__init__.py`, `src/testme/emit/__init__.py`, `src/testme/grounding/__init__.py`, `src/testme/kernel.py`, `src/testme/mine/__init__.py`, `src/testme/propose/__init__.py`, `src/testme/sandbox.py`, `src/testme/tir/__init__.py`, `tests/test_cfront.py`, `tests/test_cfront_oracle.py`, `tests/test_emit.py`
 
@@ -135,7 +135,7 @@
   - `apply` (function, line 132) `def apply()`
   - `to_json` (method, line 441) `def to_json(self)`
 - Depends on: `src/testme/api.py`
-- Imported by: `src/testme/api.py`, `src/testme/grounding/__init__.py`, `tests/test_cfront_oracle.py`, `tests/test_examples.py`, `tests/test_grounding.py`, `tests/test_kernel.py`, `tests/test_redteam.py`
+- Imported by: `src/testme/api.py`, `src/testme/grounding/__init__.py`, `tests/test_cfront_oracle.py`, `tests/test_examples.py`, `tests/test_exceptions.py`, `tests/test_floats.py`, `tests/test_grounding.py`, `tests/test_items.py`, `tests/test_json.py`, `tests/test_kernel.py`, `tests/test_loops.py`, `tests/test_nested.py`, `tests/test_objects.py`, `tests/test_redteam.py`, `tests/test_resolve.py`, `tests/test_strings.py`
 
 ## src/testme/law.py
 - Layer: testing
@@ -159,6 +159,22 @@
   - `_verified_law_this_session` (function, line 44) `def _verified_law_this_session(session)`
   - `pytest_sessionfinish` (function, line 54) `def pytest_sessionfinish(session, exitstatus)`
   - `pytest_collection_modifyitems` (function, line 66) `def pytest_collection_modifyitems(config, items)`
+
+## src/testme/resolve.py
+- Doc: Resolve imported names in a law's closure to their module source.
+- Layer: testing
+- Language: py
+- Symbols:
+  - `ImportedName` (class, line 22) `class ImportedName`
+  - `_package_parts` (function, line 36) `def _package_parts(origin)`
+  - `absolute_module` (function, line 46) `def absolute_module(module, level, origin)`
+  - `import_table` (function, line 69) `def import_table(tree, origin)`
+  - `search_roots` (function, line 97) `def search_roots(origin)`
+  - `find_module` (function, line 118) `def find_module(dotted, origin)`
+  - `_definitions` (function, line 139) `def _definitions(tree)`
+  - `_closure_order` (function, line 143) `def _closure_order(name, table)`
+  - `function_source` (function, line 162) `def function_source(path, name)`
+  - `visit` (function, line 148) `def visit(current)`
 
 ## src/testme/sandbox.py
 - Layer: testing

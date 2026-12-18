@@ -49,6 +49,27 @@ The proof file cannot redeclare the goal or change the allowlist.
 - Never weaken a law to make it pass, and never tighten `requires` to exclude a
   failing input. Fix the code or the model.
 
+## Laws over imported code
+
+A law may name a function the test file imports instead of defining it:
+
+```python
+from testme import law
+from modules.chain_registry import render_text
+
+
+@law(requires="True", ensures="render_text(t, {}) == t", proof="...")
+def test_render_identity(t):
+    ...
+```
+
+The closure resolves the import by path from the test file's directory (then
+its ancestors and `sys.path`) and translates the imported function together
+with its same-module callees, so the law pins the shipped source instead of a
+copy. The module is never imported, which keeps resolution deterministic and
+side-effect free. Only top-level functions are resolved: a name bound to a
+class, a constant or a re-export is rejected as an unknown callable.
+
 ## Common proof patterns
 
 - `rfl` when `ensures` reduces definitionally.

@@ -25,29 +25,29 @@ Imported by: `examples/code_mode.py`, `src/testme/audit/__init__.py`, `src/testm
 - `TestmeError.to_json` (method) `src/testme/api.py:48` `def to_json(self)`
 - `Location.to_json` (method) `src/testme/api.py:61` `def to_json(self)`
 - `Diagnostic.to_json` (method) `src/testme/api.py:72` `def to_json(self)`
-- `Law.to_json` (method) `src/testme/api.py:89` `def to_json(self)`
-- `AxiomReport.to_json` (method) `src/testme/api.py:106` `def to_json(self)`
-- `GroundingReport.to_json` (method) `src/testme/api.py:125` `def to_json(self)`
-- `TranslationResult.to_json` (method) `src/testme/api.py:145` `def to_json(self)`
-- `VerifyResult.to_json` (method) `src/testme/api.py:163` `def to_json(self)`
-- `VerifyResult.format` (method) `src/testme/api.py:172` `def format(self)`
-- `lean_toolchain` (function) `src/testme/api.py:179` `def lean_toolchain()`
-- `find` (function) `src/testme/api.py:180` `def find(name)`
-- `project_dir` (function) `src/testme/api.py:187` `def project_dir()`
-- `translate` (function) `src/testme/api.py:217` `def translate(source, module)`
-- `translate_c` (function) `src/testme/api.py:234` `def translate_c(source, module)` -- Parse pure C source into the same TIR as Python, or reject it.
-- `verify` (function) `src/testme/api.py:305` `def verify(law)`
-- `check_axioms` (function) `src/testme/api.py:433` `def check_axioms(lean_src, filename)`
-- `propose` (function) `src/testme/api.py:439` `def propose(path)` -- Propose `@law` decorators as a diff; never silently rewrites a test body.
-- `mine` (function) `src/testme/api.py:446` `def mine(target)` -- Mine a ReadMenator graph (or a directory through the CLI) into law candidates.
-- `kernel_axioms` (function) `src/testme/api.py:453` `def kernel_axioms(lean_src)` -- Audit the axioms of every theorem with the kernel, per declaration.
-- `ground` (function) `src/testme/api.py:460` `def ground(builtin, n, seed)`
-- `_Cache.root` (method) `src/testme/api.py:471` `def root(self)`
-- `_Cache.stats` (method) `src/testme/api.py:474` `def stats(self)`
-- `_Cache.invalidate` (method) `src/testme/api.py:481` `def invalidate(self)`
-- `_Cache.key` (method) `src/testme/api.py:490` `def key(self)`
-- `emit` (function) `src/testme/api.py:518` `def emit(value)`
-- `export` (function) `src/testme/api.py:525` `def export(name)`
-- `mark_tested` (function) `src/testme/api.py:533` `def mark_tested(project_path)` -- Leave the anchored TestMe footer in the project README.
-- `report` (function) `src/testme/api.py:540` `def report(receipt)`
-- `help` (function) `src/testme/api.py:611` `def help(topic)`
+- `Law.to_json` (method) `src/testme/api.py:90` `def to_json(self)`
+- `AxiomReport.to_json` (method) `src/testme/api.py:107` `def to_json(self)`
+- `GroundingReport.to_json` (method) `src/testme/api.py:126` `def to_json(self)`
+- `TranslationResult.to_json` (method) `src/testme/api.py:146` `def to_json(self)`
+- `VerifyResult.to_json` (method) `src/testme/api.py:164` `def to_json(self)`
+- `VerifyResult.format` (method) `src/testme/api.py:173` `def format(self)`
+- `lean_toolchain` (function) `src/testme/api.py:180` `def lean_toolchain()`
+- `find` (function) `src/testme/api.py:181` `def find(name)`
+- `project_dir` (function) `src/testme/api.py:188` `def project_dir()`
+- `translate` (function) `src/testme/api.py:218` `def translate(source, module)`
+- `translate_c` (function) `src/testme/api.py:235` `def translate_c(source, module)` -- Parse pure C source into the same TIR as Python, or reject it.
+- `verify` (function) `src/testme/api.py:373` `def verify(law)`
+- `check_axioms` (function) `src/testme/api.py:501` `def check_axioms(lean_src, filename)`
+- `propose` (function) `src/testme/api.py:507` `def propose(path)` -- Propose `@law` decorators as a diff; never silently rewrites a test body.
+- `mine` (function) `src/testme/api.py:514` `def mine(target)` -- Mine a ReadMenator graph (or a directory through the CLI) into law candidates.
+- `kernel_axioms` (function) `src/testme/api.py:521` `def kernel_axioms(lean_src)` -- Audit the axioms of every theorem with the kernel, per declaration.
+- `ground` (function) `src/testme/api.py:528` `def ground(builtin, n, seed)`
+- `_Cache.root` (method) `src/testme/api.py:539` `def root(self)`
+- `_Cache.stats` (method) `src/testme/api.py:542` `def stats(self)`
+- `_Cache.invalidate` (method) `src/testme/api.py:549` `def invalidate(self)`
+- `_Cache.key` (method) `src/testme/api.py:558` `def key(self)`
+- `emit` (function) `src/testme/api.py:586` `def emit(value)`
+- `export` (function) `src/testme/api.py:593` `def export(name)`
+- `mark_tested` (function) `src/testme/api.py:601` `def mark_tested(project_path)` -- Leave the anchored TestMe footer in the project README.
+- `report` (function) `src/testme/api.py:608` `def report(receipt)`
+- `help` (function) `src/testme/api.py:679` `def help(topic)`

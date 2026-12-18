@@ -85,6 +85,7 @@ class Law:
     ensures: str
     proof: str | None = None
     params: tuple[str, ...] = ()
+    max_heartbeats: int | None = None
 
     def to_json(self) -> dict[str, Any]:
         return {
@@ -261,11 +262,14 @@ def _law_roots(law: Law) -> set[str]:
     return roots
 
 
-def _law_closure(text: str, law: Law) -> str | None:
+def _law_closure(text: str, law: Law, origin: _Path | None = None) -> str | None:
     """Keep only the functions the law reaches; None when it needs none.
 
     This is the PLAN's dependency cutoff: unrelated imports and test helpers
-    never enter the translation, so a law verifies the code it names.
+    never enter the translation, so a law verifies the code it names. A name
+    the law calls but the file imports is resolved to the imported module's
+    source (see :mod:`testme.resolve`), so a law can pin a function that
+    lives outside the test file without duplicating it.
     """
     roots = _law_roots(law)
     if not roots:
@@ -277,10 +281,34 @@ def _law_closure(text: str, law: Law) -> str | None:
     definitions = {
         node.name: node for node in tree.body if isinstance(node, ast.FunctionDef)
     }
+    chunks: list[str] = []
+    from testme.emit import LAW_PREDICATES
+
+    remote = sorted(roots - set(definitions) - LAW_PREDICATES)
+    if remote:
+        if origin is None:
+            return None
+        from testme import resolve
+
+        imports = resolve.import_table(tree, origin)
+        resolved: set[tuple[str, str]] = set()
+        for name in remote:
+            imported = imports.get(name)
+            if imported is None:
+                return None
+            path = resolve.find_module(imported.module, origin)
+            if path is None:
+                return None
+            key = (str(path), imported.attribute or imported.local)
+            if key in resolved:
+                continue
+            resolved.add(key)
+            source = resolve.function_source(path, imported.attribute or imported.local)
+            if source is None:
+                return None
+            chunks.extend(source)
     selected: set[str] = set()
     stack = [name for name in roots if name in definitions]
-    if not stack:
-        return None
     while stack:
         name = stack.pop()
         if name in selected:
@@ -293,13 +321,53 @@ def _law_closure(text: str, law: Law) -> str | None:
                 and node.func.id in definitions
             ):
                 stack.append(node.func.id)
-    lines = text.splitlines(keepends=True)
-    chunks = [
-        "".join(lines[node.lineno - 1:node.end_lineno])
+    constants = {
+        (node.targets[0].id if isinstance(node, ast.Assign) else node.target.id): node
         for node in tree.body
-        if isinstance(node, ast.FunctionDef) and node.name in selected
-    ]
-    return "\n\n".join(chunk.rstrip("\n") for chunk in chunks) + "\n"
+        if (
+            isinstance(node, ast.Assign)
+            and len(node.targets) == 1
+            and isinstance(node.targets[0], ast.Name)
+        ) or (
+            isinstance(node, ast.AnnAssign)
+            and isinstance(node.target, ast.Name)
+            and node.value is not None
+        )
+    }
+    used: set[str] = set()
+    for name in selected:
+        for node in ast.walk(definitions[name]):
+            if isinstance(node, ast.Name) and isinstance(node.ctx, ast.Load):
+                used.add(node.id)
+    stack = sorted(used & set(constants))
+    while stack:
+        name = stack.pop()
+        if name in selected:
+            continue
+        selected.add(name)
+        for node in ast.walk(constants[name]):
+            if isinstance(node, ast.Name) and isinstance(node.ctx, ast.Load) and node.id in constants:
+                stack.append(node.id)
+    lines = text.splitlines(keepends=True)
+    chunks.extend(
+        "".join(lines[node.lineno - 1:node.end_lineno]).rstrip("\n")
+        for node in tree.body
+        if (isinstance(node, ast.FunctionDef) and node.name in selected)
+        or (
+            isinstance(node, ast.Assign)
+            and len(node.targets) == 1
+            and isinstance(node.targets[0], ast.Name)
+            and node.targets[0].id in selected
+        )
+        or (
+            isinstance(node, ast.AnnAssign)
+            and isinstance(node.target, ast.Name)
+            and node.target.id in selected
+        )
+    )
+    if not chunks:
+        return None
+    return "\n\n".join(chunks) + "\n"
 
 
 def verify(law: Law, *, proof: str | None = None, source: str | _Path | None = None) -> VerifyResult:
@@ -349,7 +417,7 @@ def verify(law: Law, *, proof: str | None = None, source: str | _Path | None = N
         if source is not None:
             path = _Path(source)
             if source_is_file:
-                filtered = _law_closure(path.read_text(encoding="utf-8"), law)
+                filtered = _law_closure(path.read_text(encoding="utf-8"), law, origin=path)
                 translated = (
                     translate(filtered, module=path.stem)
                     if filtered is not None

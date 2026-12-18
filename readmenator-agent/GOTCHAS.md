@@ -10,7 +10,7 @@ These files have the most connections. Changes here have high blast radius.
 
 Editing these files can break the listed number of dependents. Run their tests after any change.
 
-- `src/testme/api.py` -- 13 direct, 25 total dependents
+- `src/testme/api.py` -- 13 direct, 34 total dependents
 
 ## Hotspots (complexity + centrality)
 
@@ -18,7 +18,7 @@ Editing these files can break the listed number of dependents. Run their tests a
 - `scripts/release_gate.py` -- complexity: 0.0, centrality: 0.2, combined: 0.2
 - `examples/total.py` -- complexity: 0.1, centrality: 0.0, combined: 0.1
 - `examples/suma.py` -- complexity: 0.1, centrality: 0.0, combined: 0.0
-- `examples/code_mode.py` -- complexity: 0.0, centrality: 0.1, combined: 0.0
+- `examples/code_mode.py` -- complexity: 0.0, centrality: 0.0, combined: 0.0
 
 ## Dependency Cycles
 

@@ -83,32 +83,46 @@
 - Layer: testing
 - Language: py
 - Symbols:
-  - `_Unsupported` (class, line 43) `class _Unsupported(Exception)`
-  - `EmitResult` (class, line 51) `class EmitResult`
-  - `_char` (function, line 64) `def _char(c)`
-  - `_chars` (function, line 82) `def _chars(text)`
-  - `_int` (function, line 88) `def _int(text)`
-  - `_name` (function, line 92) `def _name(name)`
-  - `_prefix_name` (function, line 96) `def _prefix_name(tir, name)`
-  - `_is_call` (function, line 100) `def _is_call(node)`
-  - `_expr` (function, line 104) `def _expr(node, tir)`
-  - `_builtin` (function, line 229) `def _builtin(node, tir)`
-  - `_call` (function, line 240) `def _call(node, tir)`
-  - `_rewrite_calls` (function, line 251) `def _rewrite_calls(node, counter, bindings, strict)`
-  - `_outcome_expr` (function, line 283) `def _outcome_expr(node, tir)`
-  - `_references` (function, line 293) `def _references(body)`
-  - `_stmts` (function, line 310) `def _stmts(body, tir, cont, owner, loops, bound)`
-  - `_loop_writes` (function, line 437) `def _loop_writes(body, writes)`
-  - `_unroll` (function, line 460) `def _unroll(node)`
-  - `_function` (function, line 478) `def _function(fn, tir)`
-  - `law_ident` (function, line 486) `def law_ident(name)`
-  - `_law_def` (function, line 490) `def _law_def(ident, kind, arity, expr, params, context)`
-  - `_proof_block` (function, line 499) `def _proof_block(proof)`
-  - `emit_law` (function, line 504) `def emit_law(law)`
-  - `emit_module` (function, line 584) `def emit_module(tir)`
-  - `__init__` (method, line 44) `def __init__(self, message, hint)`
-  - `to_json` (method, line 56) `def to_json(self)`
-  - `walk` (function, line 296) `def walk(node)`
+  - `_Unsupported` (class, line 45) `class _Unsupported(Exception)`
+  - `EmitResult` (class, line 53) `class EmitResult`
+  - `_char` (function, line 66) `def _char(c)`
+  - `_chars` (function, line 84) `def _chars(text)`
+  - `_int` (function, line 90) `def _int(text)`
+  - `_float` (function, line 94) `def _float(value)`
+  - `_name` (function, line 100) `def _name(name)`
+  - `_prefix_name` (function, line 104) `def _prefix_name(tir, name)`
+  - `_method_dispatch` (function, line 114) `def _method_dispatch(tir, target, name, args)`
+  - `_is_call` (function, line 137) `def _is_call(node)`
+  - `_expr` (function, line 141) `def _expr(node, tir)`
+  - `_builtin` (function, line 275) `def _builtin(node, tir)`
+  - `_has_call` (function, line 286) `def _has_call(node)`
+  - `_call` (function, line 297) `def _call(node, tir)`
+  - `_call_plain` (function, line 308) `def _call_plain(node, tir)`
+  - `_rewrite_calls` (function, line 355) `def _rewrite_calls(node, counter, bindings, strict)`
+  - `_outcome_expr` (function, line 387) `def _outcome_expr(node, tir)`
+  - `_references` (function, line 397) `def _references(body)`
+  - `_stmts` (function, line 414) `def _stmts(body, tir, cont, owner, loops, bound, brk, cont_loop)`
+  - `_lean_string` (function, line 666) `def _lean_string(text)`
+  - `_exception_message` (function, line 677) `def _exception_message(node)`
+  - `_has_early_exit` (function, line 684) `def _has_early_exit(body)`
+  - `_handlers` (function, line 702) `def _handlers(handlers, tir, rest)`
+  - `_returns` (function, line 728) `def _returns(body)`
+  - `_literal_falsy` (function, line 749) `def _literal_falsy(expr)`
+  - `_exit_may_suppress` (function, line 757) `def _exit_may_suppress(tir, context)`
+  - `_try_writes` (function, line 774) `def _try_writes(body, writes)`
+  - `_loop_writes` (function, line 789) `def _loop_writes(body, writes)`
+  - `_unroll` (function, line 816) `def _unroll(node)`
+  - `_function` (function, line 834) `def _function(fn, tir)`
+  - `law_ident` (function, line 845) `def law_ident(name)`
+  - `_law_def` (function, line 849) `def _law_def(ident, kind, arity, expr, params, context)`
+  - `_proof_block` (function, line 858) `def _proof_block(proof)`
+  - `emit_law` (function, line 863) `def emit_law(law)`
+  - `_call_dependencies` (function, line 947) `def _call_dependencies(function)`
+  - `_order_functions` (function, line 963) `def _order_functions(functions)`
+  - `emit_module` (function, line 986) `def emit_module(tir)`
+  - `__init__` (method, line 46) `def __init__(self, message, hint)`
+  - `to_json` (method, line 58) `def to_json(self)`
+  - `walk` (function, line 400) `def walk(node)`
 - Depends on: `src/testme/api.py`
 
 ## src/testme/grounding/__init__.py
@@ -121,13 +135,14 @@
   - `_int_lists` (function, line 62) `def _int_lists(rng, n)`
   - `_len_values` (function, line 70) `def _len_values(rng, n)`
   - `_ints` (function, line 82) `def _ints(rng, n)`
-  - `_char` (function, line 111) `def _char(c)`
-  - `_encode` (function, line 121) `def _encode(value)`
-  - `_eval_source` (function, line 142) `def _eval_source(lean, inputs)`
-  - `LeanEvaluator` (class, line 153) `class LeanEvaluator`
-  - `ground_builtin` (function, line 196) `def ground_builtin(builtin)`
+  - `_scalars` (function, line 89) `def _scalars(rng, n)`
+  - `_char` (function, line 128) `def _char(c)`
+  - `_encode` (function, line 138) `def _encode(value)`
+  - `_eval_source` (function, line 159) `def _eval_source(lean, inputs)`
+  - `LeanEvaluator` (class, line 170) `class LeanEvaluator`
+  - `ground_builtin` (function, line 214) `def ground_builtin(builtin)`
   - `to_json` (method, line 27) `def to_json(self)`
-  - `__call__` (method, line 157) `def __call__(self, inputs)`
+  - `__call__` (method, line 174) `def __call__(self, inputs)`
 - Depends on: `src/testme/api.py`, `src/testme/kernel.py`
 
 ## src/testme/mine/__init__.py
@@ -175,16 +190,40 @@
 - Layer: testing
 - Language: py
 - Symbols:
-  - `_location` (function, line 147) `def _location(filename, node)`
-  - `_diagnostic` (function, line 155) `def _diagnostic(filename, node, code, message, hint)`
-  - `_dedupe` (function, line 159) `def _dedupe(diagnostics)`
-  - `_is_law_decorator` (function, line 170) `def _is_law_decorator(node)`
-  - `_check_function` (function, line 178) `def _check_function(node, defined, filename)`
-  - `_check_call` (function, line 240) `def _check_call(node, defined, local_names, filename)`
-  - `_expr` (function, line 281) `def _expr(node)`
-  - `_statement` (function, line 363) `def _statement(node)`
-  - `_function` (function, line 415) `def _function(node)`
-  - `_rewrite_builtins` (function, line 429) `def _rewrite_builtins(node, names)`
-  - `translate_expression` (function, line 451) `def translate_expression(source)`
-  - `translate_source` (function, line 491) `def translate_source(source, module, filename)`
+  - `_Unsupported` (class, line 26) `class _Unsupported(Exception)`
+  - `_location` (function, line 171) `def _location(filename, node)`
+  - `_diagnostic` (function, line 179) `def _diagnostic(filename, node, code, message, hint)`
+  - `_dedupe` (function, line 183) `def _dedupe(diagnostics)`
+  - `_is_law_decorator` (function, line 194) `def _is_law_decorator(node)`
+  - `_check_function` (function, line 202) `def _check_function(node, defined, filename, methods)`
+  - `_check_local_imports` (function, line 289) `def _check_local_imports(node, filename)`
+  - `_check_local_mutation` (function, line 320) `def _check_local_mutation(node, filename)`
+  - `_check_call` (function, line 380) `def _check_call(node, defined, local_names, filename, methods)`
+  - `_expr` (function, line 430) `def _expr(node)`
+  - `_statement` (function, line 555) `def _statement(node)`
+  - `_handler` (function, line 698) `def _handler(node)`
+  - `_rename_loads` (function, line 727) `def _rename_loads(node, old, new)`
+  - `_HoistFirstListComp` (class, line 742) `class _HoistFirstListComp(NodeTransformer)`
+  - `_hoist_comprehensions` (function, line 800) `def _hoist_comprehensions(statements, counter)`
+  - `_is_static_default` (function, line 820) `def _is_static_default(node)`
+  - `_InjectDefaults` (class, line 831) `class _InjectDefaults(NodeTransformer)`
+  - `_function` (function, line 858) `def _function(node)`
+  - `_rewrite_builtins` (function, line 873) `def _rewrite_builtins(node, names)`
+  - `translate_expression` (function, line 895) `def translate_expression(source)`
+  - `_pairs` (function, line 938) `def _pairs(node)`
+  - `_argument_names` (function, line 944) `def _argument_names(function)`
+  - `_stored_names` (function, line 949) `def _stored_names(node)`
+  - `_hoist_nested_functions` (function, line 957) `def _hoist_nested_functions(root, filename, taken)`
+  - `translate_source` (function, line 1077) `def translate_source(source, module, filename)`
+  - `_Rename` (class, line 730) `class _Rename(NodeTransformer)`
+  - `__init__` (method, line 749) `def __init__(self, counter)`
+  - `visit_If` (method, line 753) `def visit_If(self, node)`
+  - `visit_For` (method, line 756) `def visit_For(self, node)`
+  - `visit_While` (method, line 759) `def visit_While(self, node)`
+  - `visit_ListComp` (method, line 762) `def visit_ListComp(self, node)`
+  - `__init__` (method, line 834) `def __init__(self, defaults, arity)`
+  - `visit_Call` (method, line 838) `def visit_Call(self, node)`
+  - `visit` (function, line 979) `def visit(parent, prefix, ancestors)`
+  - `visit_Name` (method, line 731) `def visit_Name(self, name)`
+  - `visit_ListComp` (method, line 736) `def visit_ListComp(self, comp)`
 - Depends on: `src/testme/api.py`

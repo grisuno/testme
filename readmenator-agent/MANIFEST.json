@@ -1,29 +1,29 @@
 {
   "tool": "readmenator",
   "schema_version": 2,
-  "generated_at": "2026-12-14T14:28:24Z",
+  "generated_at": "2026-12-18T03:31:04Z",
   "project_root": ".",
   "project_name": "testme",
-  "git_commit": "bc0a0b3f4a8e142d95468d7e22314164bc3eb0cd",
+  "git_commit": "85d022e21dbebef85329c56ba8fab2aaa61fd015",
   "git_branch": "main",
-  "source_fingerprint": "bd1db65c291c62d6dc5e945820ba9d04415b8cf36feb050f6220863bf566f4a6",
+  "source_fingerprint": "590f25addbbb17942abef1993f3b6e259cf02625e9f32bca57cd4582d39ebb4e",
   "freshness_check": "readmenator . fresh  # exit 0 = docs match sources, exit 1 = run: readmenator . --rebuild",
-  "files": 44,
-  "symbols": 445,
-  "imports": 214,
-  "calls": 2206,
-  "inherits": 3,
-  "resolved_imports": 41,
+  "files": 53,
+  "symbols": 586,
+  "imports": 269,
+  "calls": 3001,
+  "inherits": 7,
+  "resolved_imports": 50,
   "security_findings": 0,
   "languages": {
-    "py": 44
+    "py": 53
   },
   "subsystems": {
     "examples": 3,
     "mcp": 3,
     "misc": 9,
-    "testme": 10,
-    "tests": 19
+    "testme": 11,
+    "tests": 27
   },
   "entrypoints": [],
   "start_here": "INDEX.md",
@@ -49,13 +49,13 @@
     },
     {
       "path": "ARCHITECTURE.md",
-      "lines": 80,
-      "approx_tokens": 1136
+      "lines": 98,
+      "approx_tokens": 1411
     },
     {
       "path": "CONCEPTS.md",
       "lines": 120,
-      "approx_tokens": 3551
+      "approx_tokens": 4133
     },
     {
       "path": "GOTCHAS.md",
@@ -64,8 +64,8 @@
     },
     {
       "path": "INDEX.md",
-      "lines": 48,
-      "approx_tokens": 886
+      "lines": 57,
+      "approx_tokens": 1142
     },
     {
       "path": "KB_examples.md",
@@ -79,23 +79,23 @@
     },
     {
       "path": "KB_misc.md",
-      "lines": 190,
-      "approx_tokens": 2425
+      "lines": 229,
+      "approx_tokens": 3142
     },
     {
       "path": "KB_testme.md",
-      "lines": 177,
-      "approx_tokens": 2263
+      "lines": 193,
+      "approx_tokens": 2530
     },
     {
       "path": "KB_tests.md",
-      "lines": 308,
-      "approx_tokens": 5397
+      "lines": 457,
+      "approx_tokens": 8244
     },
     {
       "path": "MEMORY.md",
-      "lines": 112,
-      "approx_tokens": 1947
+      "lines": 113,
+      "approx_tokens": 1918
     },
     {
       "path": "SECURITY.md",
@@ -104,8 +104,13 @@
     },
     {
       "path": "SYMBOLS.md",
-      "lines": 449,
-      "approx_tokens": 11344
+      "lines": 500,
+      "approx_tokens": 12695
+    },
+    {
+      "path": "SYMBOLS_p2.md",
+      "lines": 99,
+      "approx_tokens": 2876
     },
     {
       "path": "recipes/add-function.md",

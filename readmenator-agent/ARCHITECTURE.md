@@ -31,12 +31,21 @@
 - `tests/test_cli.py` -> `src/testme/cli.py`
 - `tests/test_emit.py` -> `src/testme/api.py`
 - `tests/test_examples.py` -> `src/testme/kernel.py`
+- `tests/test_exceptions.py` -> `src/testme/kernel.py`
+- `tests/test_floats.py` -> `src/testme/kernel.py`
 - `tests/test_grounding.py` -> `src/testme/kernel.py`
+- `tests/test_items.py` -> `src/testme/kernel.py`
+- `tests/test_json.py` -> `src/testme/kernel.py`
 - `tests/test_kernel.py` -> `src/testme/kernel.py`
+- `tests/test_loops.py` -> `src/testme/kernel.py`
 - `tests/test_mcp.py` -> `src/testme/mcp/server.py`
+- `tests/test_nested.py` -> `src/testme/kernel.py`
+- `tests/test_objects.py` -> `src/testme/kernel.py`
 - `tests/test_plugin.py` -> `src/testme/law.py`
 - `tests/test_redteam.py` -> `src/testme/kernel.py`
+- `tests/test_resolve.py` -> `src/testme/kernel.py`
 - `tests/test_sandbox.py` -> `src/testme/sandbox.py`
+- `tests/test_strings.py` -> `src/testme/kernel.py`
 
 ## External Imports
 
@@ -59,8 +68,9 @@
 - `src/testme/mine/__init__.py` -> __future__, dataclasses, json, pathlib, shutil, subprocess, testme.tir, typing
 - `src/testme/plugin.py` -> __future__, os, pytest, testme
 - `src/testme/propose/__init__.py` -> __future__, ast, dataclasses, difflib, pathlib, testme, typing
+- `src/testme/resolve.py` -> __future__, ast, dataclasses, pathlib, sys
 - `src/testme/sandbox.py` -> __future__, ast, dataclasses, json, os, pathlib, resource, subprocess, sys, tempfile, testme, typing
-- `src/testme/tir/__init__.py` -> __future__, ast, typing
+- `src/testme/tir/__init__.py` -> __future__, ast, copy, typing
 - `tests/test_api.py` -> testme
 - `tests/test_audit.py` -> testme
 - `tests/test_cfront.py` -> pytest, testme.emit
@@ -69,12 +79,20 @@
 - `tests/test_determinism.py` -> pytest, testme
 - `tests/test_emit.py` -> testme.emit
 - `tests/test_examples.py` -> pathlib, pytest, testme
+- `tests/test_exceptions.py` -> __future__, pathlib, pytest, testme
+- `tests/test_floats.py` -> __future__, pathlib, pytest, testme
 - `tests/test_grounding.py` -> pytest, testme.grounding
+- `tests/test_items.py` -> __future__, pathlib, pytest, testme
+- `tests/test_json.py` -> __future__, pathlib, pytest, testme, testme.emit
 - `tests/test_kernel.py` -> pytest, testme
 - `tests/test_lean_build.py` -> pathlib, pytest, shutil, subprocess
-- `tests/test_loops.py` -> testme.emit, testme.tir
+- `tests/test_loops.py` -> pathlib, pytest, testme, testme.emit, testme.tir
 - `tests/test_mcp.py` -> asyncio, json
 - `tests/test_mine.py` -> json, pathlib, pytest, shutil, testme, testme.mine
+- `tests/test_nested.py` -> __future__, pathlib, pytest, testme
+- `tests/test_objects.py` -> __future__, pathlib, pytest, testme, testme.emit
 - `tests/test_plugin.py` -> pytest, testme
 - `tests/test_propose.py` -> testme.propose
 - `tests/test_redteam.py` -> pytest, testme, testme.audit
+- `tests/test_resolve.py` -> __future__, ast, pathlib, pytest, testme
+- `tests/test_strings.py` -> pathlib, pytest, testme

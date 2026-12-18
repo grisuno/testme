@@ -8,18 +8,40 @@
   - `test_translate_from_path` (function, line 14) `def test_translate_from_path(tmp_path)`
   - `test_reject_impure_builtin` (function, line 22) `def test_reject_impure_builtin()`
   - `test_reject_foreign_import` (function, line 29) `def test_reject_foreign_import()`
-  - `test_reject_mutation` (function, line 35) `def test_reject_mutation()`
-  - `test_reject_class` (function, line 41) `def test_reject_class()`
-  - `test_reject_syntax_error` (function, line 46) `def test_reject_syntax_error()`
-  - `test_reject_unknown_callable` (function, line 52) `def test_reject_unknown_callable()`
-  - `test_verify_accepts_source_text` (function, line 58) `def test_verify_accepts_source_text()`
-  - `test_verify_is_structured_and_deterministic` (function, line 65) `def test_verify_is_structured_and_deterministic()`
-  - `test_receipt_shape_matches_schema_contract` (function, line 76) `def test_receipt_shape_matches_schema_contract()`
-  - `test_verify_reports_missing_proof` (function, line 92) `def test_verify_reports_missing_proof()`
-  - `test_check_axioms` (function, line 97) `def test_check_axioms()`
-  - `test_cache_stats` (function, line 102) `def test_cache_stats(tmp_path, monkeypatch)`
-  - `test_help_topics` (function, line 111) `def test_help_topics()`
-  - `test_verify_rejects_vacuous_requires` (function, line 117) `def test_verify_rejects_vacuous_requires()`
+  - `test_reject_nested_item_mutation` (function, line 35) `def test_reject_nested_item_mutation()`
+  - `test_class_with_only_pass_translates` (function, line 41) `def test_class_with_only_pass_translates()`
+  - `test_reject_class_level_names` (function, line 47) `def test_reject_class_level_names()`
+  - `test_reject_syntax_error` (function, line 52) `def test_reject_syntax_error()`
+  - `test_reject_unknown_callable` (function, line 58) `def test_reject_unknown_callable()`
+  - `test_verify_accepts_source_text` (function, line 64) `def test_verify_accepts_source_text()`
+  - `test_verify_is_structured_and_deterministic` (function, line 71) `def test_verify_is_structured_and_deterministic()`
+  - `test_receipt_shape_matches_schema_contract` (function, line 82) `def test_receipt_shape_matches_schema_contract()`
+  - `test_verify_reports_missing_proof` (function, line 98) `def test_verify_reports_missing_proof()`
+  - `test_check_axioms` (function, line 103) `def test_check_axioms()`
+  - `test_cache_stats` (function, line 108) `def test_cache_stats(tmp_path, monkeypatch)`
+  - `test_help_topics` (function, line 117) `def test_help_topics()`
+  - `test_verify_rejects_vacuous_requires` (function, line 123) `def test_verify_rejects_vacuous_requires()`
+  - `test_translate_list_comprehension_hoists_to_a_loop` (function, line 128) `def test_translate_list_comprehension_hoists_to_a_loop()`
+  - `test_translate_list_comprehension_with_a_filter` (function, line 136) `def test_translate_list_comprehension_with_a_filter()`
+  - `test_comprehension_target_does_not_leak` (function, line 141) `def test_comprehension_target_does_not_leak()`
+  - `test_reject_multi_generator_comprehension` (function, line 148) `def test_reject_multi_generator_comprehension()`
+  - `test_reject_multi_generator_expression` (function, line 154) `def test_reject_multi_generator_expression()`
+  - `test_translate_fills_default_arguments` (function, line 159) `def test_translate_fills_default_arguments()`
+  - `test_explicit_argument_wins_over_the_default` (function, line 169) `def test_explicit_argument_wins_over_the_default()`
+  - `test_reject_non_literal_default` (function, line 175) `def test_reject_non_literal_default()`
+  - `test_reject_keyword_only_default` (function, line 181) `def test_reject_keyword_only_default()`
+  - `test_translate_fstring_concatenates_parts` (function, line 187) `def test_translate_fstring_concatenates_parts()`
+  - `test_reject_fstring_format_spec` (function, line 201) `def test_reject_fstring_format_spec()`
+  - `test_reject_fstring_conversion` (function, line 207) `def test_reject_fstring_conversion()`
+  - `test_local_import_unused_is_dropped` (function, line 213) `def test_local_import_unused_is_dropped()`
+  - `test_local_import_used_is_rejected` (function, line 218) `def test_local_import_used_is_rejected()`
+  - `test_translate_generator_expression_materializes` (function, line 224) `def test_translate_generator_expression_materializes()`
+  - `test_translate_item_assignment` (function, line 231) `def test_translate_item_assignment()`
+  - `test_attribute_assignment_translates` (function, line 242) `def test_attribute_assignment_translates()`
+  - `test_reject_item_mutation_of_an_aliased_container` (function, line 253) `def test_reject_item_mutation_of_an_aliased_container()`
+  - `test_hoist_nested_function` (function, line 259) `def test_hoist_nested_function()`
+  - `test_reject_nested_function_capture` (function, line 273) `def test_reject_nested_function_capture()`
+  - `test_reject_conditional_nested_function` (function, line 281) `def test_reject_conditional_nested_function()`
 
 ## tests/test_audit.py
 - Layer: testing
@@ -58,9 +80,9 @@
   - `test_clamp_lowers_identically` (function, line 70) `def test_clamp_lowers_identically()`
   - `test_has_at_lowers_identically` (function, line 77) `def test_has_at_lowers_identically()`
   - `test_wide_unsigned_is_typed_and_wrapped` (function, line 84) `def test_wide_unsigned_is_typed_and_wrapped()`
-  - `test_emit_rejects_floats` (function, line 92) `def test_emit_rejects_floats()`
-  - `test_emit_rejects_loops_for_now` (function, line 100) `def test_emit_rejects_loops_for_now()`
-  - `test_prefix_separates_the_two_sides` (function, line 108) `def test_prefix_separates_the_two_sides()`
+  - `test_emit_floats` (function, line 92) `def test_emit_floats()`
+  - `test_emit_rejects_loops_for_now` (function, line 99) `def test_emit_rejects_loops_for_now()`
+  - `test_prefix_separates_the_two_sides` (function, line 107) `def test_prefix_separates_the_two_sides()`
 - Depends on: `src/testme/api.py`
 
 ## tests/test_cfront_oracle.py
@@ -136,6 +158,37 @@
   - `test_countdown_while_loop_verifies` (function, line 81) `def test_countdown_while_loop_verifies()`
 - Depends on: `src/testme/kernel.py`
 
+## tests/test_exceptions.py
+- Doc: try/except/raise lowering and its kernel semantics.
+- Layer: testing
+- Language: py
+- Symbols:
+  - `test_translate_try_except_records_handlers` (function, line 31) `def test_translate_try_except_records_handlers()`
+  - `test_translate_bare_except_is_a_catch_all` (function, line 41) `def test_translate_bare_except_is_a_catch_all()`
+  - `test_translate_except_tuple_and_binding` (function, line 49) `def test_translate_except_tuple_and_binding()`
+  - `test_reject_try_finally` (function, line 59) `def test_reject_try_finally()`
+  - `test_reject_unmodeled_exception_type` (function, line 65) `def test_reject_unmodeled_exception_type()`
+  - `test_raised_exception_is_caught_with_state` (function, line 73) `def test_raised_exception_is_caught_with_state()`
+  - `test_normal_path_keeps_body_rebindings` (function, line 85) `def test_normal_path_keeps_body_rebindings()`
+- Depends on: `src/testme/kernel.py`
+
+## tests/test_floats.py
+- Doc: binary64 floats as canonical dyadics with explicit rounding, kernel checked.
+- Layer: testing
+- Language: py
+- Symbols:
+  - `_verify` (function, line 19) `def _verify(name, ensures, proof)`
+  - `test_translate_float_constant` (function, line 25) `def test_translate_float_constant()`
+  - `test_exact_sum` (function, line 36) `def test_exact_sum()`
+  - `test_classic_rounding` (function, line 41) `def test_classic_rounding()`
+  - `test_addition_is_not_associative_left` (function, line 47) `def test_addition_is_not_associative_left()`
+  - `test_addition_is_not_associative_right` (function, line 53) `def test_addition_is_not_associative_right()`
+  - `test_ties_to_even` (function, line 59) `def test_ties_to_even()`
+  - `test_mixed_int_float` (function, line 65) `def test_mixed_int_float()`
+  - `test_overflow_saturates_to_infinity` (function, line 70) `def test_overflow_saturates_to_infinity()`
+  - `test_subnormal_product_is_exact` (function, line 75) `def test_subnormal_product_is_exact()`
+- Depends on: `src/testme/kernel.py`
+
 ## tests/test_grounding.py
 - Layer: testing
 - Language: py
@@ -150,6 +203,39 @@
   - `test_ground_reversed_against_the_lean_model` (function, line 56) `def test_ground_reversed_against_the_lean_model()`
   - `test_a_wrong_model_diverges` (function, line 62) `def test_a_wrong_model_diverges()`
   - `test_grounding_scale_acceptance` (function, line 69) `def test_grounding_scale_acceptance()`
+- Depends on: `src/testme/kernel.py`
+
+## tests/test_items.py
+- Doc: Item read/assignment over the modeled values, checked by the kernel.
+- Layer: testing
+- Language: py
+- Symbols:
+  - `test_list_item_update_verifies` (function, line 20) `def test_list_item_update_verifies()`
+  - `test_dict_item_update_verifies` (function, line 28) `def test_dict_item_update_verifies()`
+  - `test_tuple_membership_verifies` (function, line 37) `def test_tuple_membership_verifies()`
+  - `test_dict_membership_verifies` (function, line 46) `def test_dict_membership_verifies()`
+  - `test_module_constant_verifies` (function, line 55) `def test_module_constant_verifies()`
+- Depends on: `src/testme/kernel.py`
+
+## tests/test_json.py
+- Doc: json.dumps over modeled values and print discarding, kernel checked.
+- Layer: testing
+- Language: py
+- Symbols:
+  - `test_print_is_discarded` (function, line 36) `def test_print_is_discarded()`
+  - `test_reject_print_keywords` (function, line 48) `def test_reject_print_keywords()`
+  - `test_json_list_verifies` (function, line 55) `def test_json_list_verifies()`
+  - `test_json_dict_verifies` (function, line 64) `def test_json_dict_verifies()`
+  - `test_print_verifies` (function, line 78) `def test_print_verifies()`
+  - `test_json_loads_translates` (function, line 86) `def test_json_loads_translates()`
+  - `test_json_loads_emits` (function, line 93) `def test_json_loads_emits()`
+  - `test_reject_loads_kwargs` (function, line 101) `def test_reject_loads_kwargs()`
+  - `test_json_loads_list_verifies` (function, line 109) `def test_json_loads_list_verifies()`
+  - `test_json_loads_dict_duplicate_keys_verifies` (function, line 118) `def test_json_loads_dict_duplicate_keys_verifies()`
+  - `test_json_dumps_float_verifies` (function, line 132) `def test_json_dumps_float_verifies()`
+  - `test_json_loads_float_roundtrip_verifies` (function, line 141) `def test_json_loads_float_roundtrip_verifies()`
+  - `test_json_roundtrip_list_verifies` (function, line 155) `def test_json_roundtrip_list_verifies()`
+  - `test_json_roundtrip_str_verifies` (function, line 169) `def test_json_roundtrip_str_verifies()`
 - Depends on: `src/testme/kernel.py`
 
 ## tests/test_kernel.py
@@ -189,19 +275,29 @@
 - Layer: testing
 - Language: py
 - Symbols:
-  - `emit` (function, line 7) `def emit(source)`
-  - `test_for_over_a_list_literal_unrolls` (function, line 13) `def test_for_over_a_list_literal_unrolls()`
-  - `test_for_over_a_tuple_literal_unrolls` (function, line 19) `def test_for_over_a_tuple_literal_unrolls()`
-  - `test_for_over_range_unrolls` (function, line 25) `def test_for_over_range_unrolls()`
-  - `test_for_over_a_dynamic_iterable_recurses_structurally` (function, line 31) `def test_for_over_a_dynamic_iterable_recurses_structurally()`
-  - `test_return_inside_a_loop_body_is_rejected` (function, line 38) `def test_return_inside_a_loop_body_is_rejected()`
-  - `test_nested_loops_are_rejected` (function, line 44) `def test_nested_loops_are_rejected()`
-  - `test_range_over_the_unroll_cap_is_rejected` (function, line 50) `def test_range_over_the_unroll_cap_is_rejected()`
-  - `test_for_else_is_rejected` (function, line 56) `def test_for_else_is_rejected()`
-  - `test_while_emits_a_fuel_recursor` (function, line 64) `def test_while_emits_a_fuel_recursor()`
-  - `test_while_state_must_be_bound_before_the_loop` (function, line 72) `def test_while_state_must_be_bound_before_the_loop()`
-  - `test_while_else_is_rejected` (function, line 78) `def test_while_else_is_rejected()`
-  - `test_break_is_rejected` (function, line 85) `def test_break_is_rejected()`
+  - `emit` (function, line 19) `def emit(source)`
+  - `test_for_over_a_list_literal_unrolls` (function, line 25) `def test_for_over_a_list_literal_unrolls()`
+  - `test_for_over_a_tuple_literal_unrolls` (function, line 31) `def test_for_over_a_tuple_literal_unrolls()`
+  - `test_for_over_range_unrolls` (function, line 37) `def test_for_over_range_unrolls()`
+  - `test_for_over_a_dynamic_iterable_recurses_structurally` (function, line 43) `def test_for_over_a_dynamic_iterable_recurses_structurally()`
+  - `test_return_inside_a_loop_body_is_rejected` (function, line 50) `def test_return_inside_a_loop_body_is_rejected()`
+  - `test_nested_loops_are_rejected` (function, line 56) `def test_nested_loops_are_rejected()`
+  - `test_range_over_the_unroll_cap_is_rejected` (function, line 62) `def test_range_over_the_unroll_cap_is_rejected()`
+  - `test_for_else_is_rejected` (function, line 68) `def test_for_else_is_rejected()`
+  - `test_while_emits_a_fuel_recursor` (function, line 76) `def test_while_emits_a_fuel_recursor()`
+  - `test_while_state_must_be_bound_before_the_loop` (function, line 84) `def test_while_state_must_be_bound_before_the_loop()`
+  - `test_while_else_is_rejected` (function, line 90) `def test_while_else_is_rejected()`
+  - `test_break_exits_the_while_with_its_state` (function, line 97) `def test_break_exits_the_while_with_its_state()`
+  - `test_continue_reenters_the_while_test` (function, line 103) `def test_continue_reenters_the_while_test()`
+  - `test_break_exits_the_for_with_its_state` (function, line 109) `def test_break_exits_the_for_with_its_state()`
+  - `test_break_in_an_unrolled_loop_skips_later_iterations` (function, line 115) `def test_break_in_an_unrolled_loop_skips_later_iterations()`
+  - `test_append_is_a_local_rebinding` (function, line 120) `def test_append_is_a_local_rebinding()`
+  - `test_append_on_an_aliased_list_is_rejected` (function, line 132) `def test_append_on_an_aliased_list_is_rejected()`
+  - `test_append_while_iterating_the_same_list_is_rejected` (function, line 138) `def test_append_while_iterating_the_same_list_is_rejected()`
+  - `test_append_in_an_expression_is_rejected` (function, line 144) `def test_append_in_an_expression_is_rejected()`
+  - `test_append_break_and_continue_verify_with_the_kernel` (function, line 151) `def test_append_break_and_continue_verify_with_the_kernel()`
+  - `test_list_comprehension_verifies_with_the_kernel` (function, line 173) `def test_list_comprehension_verifies_with_the_kernel()`
+- Depends on: `src/testme/kernel.py`
 
 ## tests/test_mcp.py
 - Layer: testing
@@ -227,6 +323,29 @@
   - `test_report_is_canonical_json_stable` (function, line 91) `def test_report_is_canonical_json_stable()`
   - `test_non_graph_json_is_rejected` (function, line 98) `def test_non_graph_json_is_rejected()`
   - `test_mine_runs_readmenator_on_a_directory` (function, line 105) `def test_mine_runs_readmenator_on_a_directory(tmp_path)`
+
+## tests/test_nested.py
+- Doc: Nested functions (hoisted, no capture), checked by the kernel.
+- Layer: testing
+- Language: py
+- Symbols:
+  - `test_nested_function_verifies` (function, line 31) `def test_nested_function_verifies()`
+  - `test_forward_call_orders_definitions` (function, line 38) `def test_forward_call_orders_definitions()`
+- Depends on: `src/testme/kernel.py`
+
+## tests/test_objects.py
+- Doc: Classes, attributes, Path and with over the modeled values, kernel checked.
+- Layer: testing
+- Language: py
+- Symbols:
+  - `test_class_translates_to_method_functions` (function, line 98) `def test_class_translates_to_method_functions()`
+  - `test_constructor_and_method_dispatch_emit` (function, line 122) `def test_constructor_and_method_dispatch_emit()`
+  - `test_attribute_mutation_outside_init_rejected` (function, line 145) `def test_attribute_mutation_outside_init_rejected()`
+  - `test_attribute_read_translates` (function, line 160) `def test_attribute_read_translates()`
+  - `test_path_call_and_division_translate` (function, line 168) `def test_path_call_and_division_translate()`
+  - `test_with_translates` (function, line 175) `def test_with_translates()`
+  - `test_object_laws_verify` (function, line 197) `def test_object_laws_verify()`
+- Depends on: `src/testme/kernel.py`
 
 ## tests/test_plugin.py
 - Layer: testing
@@ -293,6 +412,27 @@
   - `test_attack_14_new_axiom_at_kernel_level` (function, line 96) `def test_attack_14_new_axiom_at_kernel_level()`
 - Depends on: `src/testme/kernel.py`
 
+## tests/test_resolve.py
+- Doc: Import resolution and diagnostic robustness of the law closure.
+- Layer: testing
+- Language: py
+- Symbols:
+  - `_write` (function, line 20) `def _write(path, text)`
+  - `test_import_table_maps_from_import` (function, line 26) `def test_import_table_maps_from_import(tmp_path)`
+  - `test_import_table_resolves_relative_imports` (function, line 34) `def test_import_table_resolves_relative_imports(tmp_path)`
+  - `test_relative_import_above_root_is_ignored` (function, line 44) `def test_relative_import_above_root_is_ignored(tmp_path)`
+  - `test_find_module_prefers_origin_tree` (function, line 50) `def test_find_module_prefers_origin_tree(tmp_path)`
+  - `test_find_module_supports_packages` (function, line 56) `def test_find_module_supports_packages(tmp_path)`
+  - `test_find_module_missing` (function, line 62) `def test_find_module_missing(tmp_path)`
+  - `test_function_source_includes_closure_callees_first` (function, line 67) `def test_function_source_includes_closure_callees_first(tmp_path)`
+  - `test_function_source_missing_name` (function, line 78) `def test_function_source_missing_name(tmp_path)`
+  - `test_function_source_unparsable_module` (function, line 83) `def test_function_source_unparsable_module(tmp_path)`
+  - `test_translate_unsupported_operator_is_a_diagnostic` (function, line 88) `def test_translate_unsupported_operator_is_a_diagnostic()`
+  - `test_translate_unsupported_loop_target_is_a_diagnostic` (function, line 95) `def test_translate_unsupported_loop_target_is_a_diagnostic()`
+  - `test_verify_resolves_an_imported_function` (function, line 103) `def test_verify_resolves_an_imported_function(tmp_path)`
+  - `test_verify_reports_an_unresolved_import` (function, line 119) `def test_verify_reports_an_unresolved_import(tmp_path)`
+- Depends on: `src/testme/kernel.py`
+
 ## tests/test_sandbox.py
 - Layer: testing
 - Language: py
@@ -306,3 +446,12 @@
   - `test_timeout_is_bounded` (function, line 40) `def test_timeout_is_bounded()`
   - `test_blocks_module_escape_through_api` (function, line 46) `def test_blocks_module_escape_through_api()`
 - Depends on: `src/testme/sandbox.py`
+
+## tests/test_strings.py
+- Doc: String builtins: `str()` grounding and f-string laws through the kernel.
+- Layer: testing
+- Language: py
+- Symbols:
+  - `test_fstring_law_verifies_for_an_int` (function, line 18) `def test_fstring_law_verifies_for_an_int()`
+  - `test_fstring_law_verifies_for_a_string` (function, line 26) `def test_fstring_law_verifies_for_a_string()`
+- Depends on: `src/testme/kernel.py`

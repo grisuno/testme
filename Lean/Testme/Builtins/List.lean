@@ -49,12 +49,37 @@ def toList : Value → Value
   | tuple xs => list xs
   | _ => none
 
+/-- Python's `str()` over the modeled values. Kinds without a model answer
+`none` (the documented default), never a made-up rendering. -/
+def strOf : Value → Value
+  | str cs => str cs
+  | int i => str (toString i).toList
+  | bool true => str "True".toList
+  | bool false => str "False".toList
+  | none => str "None".toList
+  | _ => none
+
+theorem strOf_int (i : Int) : strOf (int i) = str (toString i).toList := rfl
+
+theorem strOf_str (cs : List Char) : strOf (str cs) = str cs := rfl
+
+/-- Python's `repr` for a string of characters (ASCII escapes). -/
+def pyStrRepr (cs : List Char) : String :=
+  let quote : Char := if cs.contains '\'' && !cs.contains '"' then '"' else '\''
+  String.ofList <| quote :: (cs.flatMap fun c =>
+    if c == '\\' then ['\\', '\\']
+    else if c == quote then ['\\', quote]
+    else if c == '\n' then ['\\', 'n']
+    else if c == '\r' then ['\\', 'r']
+    else if c == '\t' then ['\\', 't']
+    else [c]) ++ [quote]
+
 /-- Render a value the way Python's `repr` does, for differential grounding. -/
 partial def pyRepr : Value → String
   | none => "None"
   | bool b => if b then "True" else "False"
   | int i => toString i
-  | str _ => "?"
+  | str cs => pyStrRepr cs
   | bytes _ => "?"
   | tuple xs => match xs with
     | [x] => "(" ++ pyRepr x ++ ",)"
@@ -62,6 +87,10 @@ partial def pyRepr : Value → String
   | list xs => "[" ++ pyList xs ++ "]"
   | dict kvs => "{" ++ pyList kvs ++ "}"
   | fset xs => "fset(" ++ pyList xs ++ ")"
+  | object cls _ => "<" ++ cls ++ " object>"
+  | float _ _ => "?"
+  | finf positive => if positive then "inf" else "-inf"
+  | fnan => "nan"
 where
   pyList : List Value → String
     | [] => ""

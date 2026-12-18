@@ -17,6 +17,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from testme.api import Diagnostic
+from testme.tir import PATH_METHOD_NAMES
 
 DEFAULT_END = ".ok .none"
 
@@ -28,6 +29,7 @@ BINOPS = {
     "mod": "mod",
     "cdiv": "truncdiv",
     "cmod": "truncmod",
+    "div": "trueDiv",
 }
 
 CMPOPS = {
@@ -89,6 +91,12 @@ def _int(text: int) -> str:
     return f"({text})" if text < 0 else str(text)
 
 
+def _float(value: float) -> str:
+    """A binary64 literal as its exact dyadic: `m * 2^e` with `m` an integer."""
+    numerator, denominator = value.as_integer_ratio()
+    return f"(Value.mkFloat ({_int(numerator)}) (-{denominator.bit_length() - 1}))"
+
+
 def _name(name: str) -> str:
     return "".join(c if c.isalnum() or c == "_" else "_" for c in name)
 
@@ -97,8 +105,37 @@ def _prefix_name(tir: dict, name: str) -> str:
     return _name(tir.get("prefix", "")) + _name(name)
 
 
+PATH_METHODS = {
+    name: "path" + "".join(part.capitalize() for part in name.split("_"))
+    for name in PATH_METHOD_NAMES
+}
+
+
+def _method_dispatch(tir: dict, target: str, name: str, args: list[str]) -> str:
+    """The runtime dispatch of a method call by the receiver's class."""
+    classes = tir.get("classes") or []
+    receivers = [
+        (entry["name"], _prefix_name(tir, method["function"]))
+        for entry in classes
+        for method in entry["methods"]
+        if method["name"] == name
+    ]
+    path_fn = PATH_METHODS.get(name)
+    if not receivers and path_fn is None:
+        raise _Unsupported(f"the method {name!r} is not modeled")
+    rendered = (" " + " ".join(args)) if args else ""
+    arms = [
+        f'| .object "{cls}" _ => {function} {target}{rendered}'
+        for cls, function in receivers
+    ]
+    if path_fn is not None:
+        arms.append(f'| .object "Path" _ => Value.{path_fn} {target}{rendered}')
+    joined = "\n  ".join(arms)
+    return f'(match {target} with\n  {joined}\n  | _ => .exc (.attributeError "{name}"))'
+
+
 def _is_call(node: dict) -> bool:
-    return node.get("k") == "call" and node.get("fn", {}).get("k") == "var"
+    return node.get("k") == "call" and node.get("fn", {}).get("k") in ("var", "attr")
 
 
 def _expr(node: dict, tir: dict) -> str:
@@ -114,10 +151,15 @@ def _expr(node: dict, tir: dict) -> str:
             return f"Value.str {_chars(value)}"
         if pytype == "NoneType":
             return "Value.none"
+        if pytype == "float":
+            return _float(value)
         raise _Unsupported(f"a {pytype} constant is not in the Lean value model yet",
-                           hint="PLAN.md v1 leaves floats out; use int, str, bool or None")
+                           hint="use int, float, str, bool or None")
     if k == "var":
         return _name(node["name"])
+    if k == "getattr":
+        return f'(Value.getAttr {_expr(node["value"], tir)} "{node["attr"]}")'
+
     if k == "binop":
         op = BINOPS.get(node["op"])
         if op is None:
@@ -193,6 +235,8 @@ def _expr(node: dict, tir: dict) -> str:
             pairs.append(_expr(item["key"], tir))
             pairs.append(_expr(item["value"], tir))
         return f"Value.dict [{', '.join(pairs)}]"
+    if k == "subscript":
+        return f"(Value.getItem ({_expr(node['value'], tir)}) ({_expr(node['index'], tir)}))"
     if k == "builtin":
         return _builtin(node, tir)
     if k == "cast":
@@ -220,10 +264,12 @@ BUILTINS = {
     "is_int_list": "isIntList",
     "str_eq": "eq",
     "len": "len",
+    "str": "strOf",
     "sum": "sum",
+    "is_int": "isInt",
 }
 
-LAW_PREDICATES = frozenset({"is_int_list"})
+LAW_PREDICATES = frozenset({"is_int", "is_int_list"})
 
 
 def _builtin(node: dict, tir: dict) -> str:
@@ -237,10 +283,68 @@ def _builtin(node: dict, tir: dict) -> str:
     return f"(Value.{mapped}{' ' + args if args else ''})"
 
 
+def _has_call(node: Any) -> bool:
+    """Whether an expression contains a call anywhere inside it."""
+    if isinstance(node, list):
+        return any(_has_call(item) for item in node)
+    if not isinstance(node, dict):
+        return False
+    if node.get("k") == "call":
+        return True
+    return any(_has_call(value) for value in node.values())
+
+
 def _call(node: dict, tir: dict) -> str:
+    """Emit a call statement, hoisting calls nested in its arguments."""
+    counter = [0]
+    bindings: list[tuple[str, dict]] = []
+    args = [_rewrite_calls(arg, counter, bindings) for arg in node.get("args") or []]
+    inner = _call_plain({**node, "args": args}, tir)
+    for name, call in reversed(bindings):
+        inner = f"(match {_call_plain(call, tir)} with\n  | .ok {name} => {inner}\n  | e => e)"
+    return inner
+
+
+def _call_plain(node: dict, tir: dict) -> str:
     fn = node["fn"]
+    classes = tir.get("classes") or []
+    if fn.get("k") == "var":
+        for entry in classes:
+            if entry["name"] == fn["name"]:
+                if node.get("kwargs"):
+                    raise _Unsupported("keyword arguments are not modeled yet")
+                args = " ".join(f"({_expr(arg, tir)})" for arg in node.get("args") or [])
+                init = next((m for m in entry["methods"] if m["name"] == "__init__"), None)
+                if init is None:
+                    if args:
+                        raise _Unsupported(
+                            f"the class {entry['name']!r} takes no arguments without __init__"
+                        )
+                    return f'(.ok (.object "{entry["name"]}" []))'
+                call = f'{_prefix_name(tir, init["function"])} (.object "{entry["name"]}" [])'
+                return f'({call} {args})' if args else f'({call})'
+        if fn["name"] == "Path":
+            if node.get("kwargs"):
+                raise _Unsupported("keyword arguments are not modeled yet")
+            args = node.get("args") or []
+            if len(args) != 1:
+                raise _Unsupported("Path(...) takes exactly one argument")
+            return f'(Value.pathNew ({_expr(args[0], tir)}))'
+    if fn.get("k") == "attr":
+        if node.get("kwargs"):
+            raise _Unsupported("keyword arguments are not modeled yet")
+        args = [f"({_expr(arg, tir)})" for arg in node.get("args") or []]
+        return _method_dispatch(tir, _expr(fn["value"], tir), fn["name"], args)
     if fn.get("k") != "var":
         raise _Unsupported("only calls to named functions are modeled")
+    if fn["name"] in ("json.dumps", "json.loads"):
+        if node.get("kwargs"):
+            raise _Unsupported("keyword arguments are not modeled yet")
+        args = node.get("args") or []
+        if len(args) != 1:
+            raise _Unsupported(f"{fn['name']} takes exactly one argument")
+        builder = "jsonDumps" if fn["name"] == "json.dumps" else "jsonLoads"
+        return f"(Value.{builder} ({_expr(args[0], tir)}))"
     name = _prefix_name(tir, fn["name"])
     if node.get("kwargs"):
         raise _Unsupported("keyword arguments are not modeled yet")
@@ -309,7 +413,8 @@ def _references(body: list) -> set[str]:
 
 def _stmts(body: list, tir: dict, cont: str = DEFAULT_END,
            owner: str = "fn", loops: list[int] | None = None,
-           bound: set[str] | None = None) -> str:
+           bound: set[str] | None = None, brk: str | None = None,
+           cont_loop: str | None = None) -> str:
     if loops is None:
         loops = [0]
     if bound is None:
@@ -323,37 +428,144 @@ def _stmts(body: list, tir: dict, cont: str = DEFAULT_END,
         if _is_call(value):
             return _call(value, tir)
         return f".ok ({_expr(value, tir)})"
+    if k == "break":
+        if brk is None:
+            raise _Unsupported("break outside a loop")
+        return f"({brk})"
+    if k == "raise":
+        message = _exception_message(first.get("message"))
+        return f'.exc (.{first["exc"]} "{message}")'
+    if k == "try":
+        if _has_early_exit(first["body"]):
+            raise _Unsupported(
+                "return, break or continue inside a try body is not modeled yet",
+                hint="move the control flow out of the try block",
+            )
+        rest = _stmts(rest, tir, cont, owner=owner, loops=loops, bound=bound, brk=brk, cont_loop=cont_loop)
+        writes: set[str] = set()
+        _try_writes(first["body"], writes)
+        state = [_name(name) for name in sorted(writes)]
+        marker = f".ok (Value.tuple [{', '.join(state)}])" if state else ".ok Value.none"
+        body = _stmts(first["body"], tir, marker, owner=owner, loops=loops, bound=set(bound))
+        index = loops[0]
+        loops[0] += 1
+        exc_name = f"«try{index}:exc»"
+        msg_name = f"«try{index}:msg»"
+        handlers = _handlers(first["handlers"], tir, rest, owner=owner, loops=loops,
+                             bound=bound, brk=brk, cont_loop=cont_loop,
+                             exc_name=exc_name, msg_name=msg_name)
+        ok_pattern = f".ok (.tuple [{', '.join(state)}])" if state else ".ok _"
+        fallback = '| .ok _ => .exc (.valueError "try state")\n' if state else ""
+        return (f"(match ({body} : Outcome) with\n"
+                f"| {ok_pattern} => {rest}\n"
+                f"{fallback}"
+                f"| .exc {exc_name} => ({handlers})\n"
+                f"| .exhausted => .exhausted)")
+    if k == "continue":
+        if cont_loop is None:
+            raise _Unsupported("continue outside a loop")
+        return f"({cont_loop})"
     if k == "let":
         value = first["value"]
         name = _name(first["name"])
         inner_bound = bound | {first["name"]}
         if _is_call(value):
-            inner = _stmts(rest, tir, cont, owner=owner, loops=loops, bound=inner_bound)
+            inner = _stmts(rest, tir, cont, owner=owner, loops=loops,
+                           bound=inner_bound, brk=brk, cont_loop=cont_loop)
             return f"(match {_call(value, tir)} with\n  | .ok {name} => {inner}\n  | e => e)"
         return (f"(let {name} := {_expr(value, tir)}; "
-                f"{_stmts(rest, tir, cont, owner=owner, loops=loops, bound=inner_bound)})")
+                f"{_stmts(rest, tir, cont, owner=owner, loops=loops, bound=inner_bound, brk=brk, cont_loop=cont_loop)})")
+    if k == "with":
+        if _has_early_exit(first["body"]):
+            raise _Unsupported(
+                "return, break or continue inside a with body is not modeled yet",
+                hint="move the control flow out of the with block",
+            )
+        index = loops[0]
+        loops[0] += 1
+        mgr = f"«with{index}:mgr»"
+        rest_code = _stmts(rest, tir, cont, owner=owner, loops=loops, bound=bound, brk=brk, cont_loop=cont_loop)
+        enter_call = _method_dispatch(tir, mgr, "__enter__", [])
+        exit_call = _method_dispatch(tir, mgr, "__exit__", ["Value.none", "Value.none", "Value.none"])
+        exc_call = _method_dispatch(
+            tir, mgr, "__exit__",
+            ["Value.none", f"(Value.str (PyExc.message «with{index}:exc»).toList)", "Value.none"],
+        )
+        verdict = f"«with{index}:verdict»"
+        may_suppress = _exit_may_suppress(tir, first["context"])
+        suppress = (f"(match {exc_call} with\n"
+                    f"| .ok {verdict} =>\n"
+                    f"  (match Value.truthy {verdict} with\n"
+                    f"  | true => (show Outcome from {rest_code})\n"
+                    f"  | false => Outcome.exc «with{index}:exc»)\n"
+                    f"| e => e)")
+        if not may_suppress:
+            suppress = (f"(match {exc_call} with"
+                        f" | .ok _ => Outcome.exc «with{index}:exc» | e => e)")
+        writes: set[str] = set()
+        _try_writes(first["body"], writes)
+        if may_suppress and writes - bound:
+            names = ", ".join(sorted(writes - bound))
+            raise _Unsupported(
+                f"names first bound inside the with body ({names}) are not "
+                "visible if __exit__ suppresses the exception",
+                hint="bind them before the with block, or make __exit__ return False",
+            )
+        state = [_name(name) for name in sorted(writes)]
+        marker = f".ok (Value.tuple [{', '.join(state)}])" if state else ".ok Value.none"
+        body = _stmts(first["body"], tir, marker, owner=owner, loops=loops,
+                      bound=set(bound), brk=brk, cont_loop=cont_loop)
+        bind = _name(first["name"]) if first.get("name") else "_"
+        context = first["context"]
+        ctx = _call(context, tir) if _is_call(context) else f".ok ({_expr(context, tir)})"
+        ok_pattern = f".ok (.tuple [{', '.join(state)}])" if state else ".ok _"
+        return (f"(match ({ctx} : Outcome) with\n"
+                f"| .ok {mgr} =>\n"
+                f"  (match {enter_call} with\n"
+                f"  | .ok {bind} =>\n"
+                f"    (match ({body} : Outcome) with\n"
+                f"    | {ok_pattern} => (match {exit_call} with | .ok _ => {rest_code} | e => e)\n"
+                + ('    | .ok _ => .exc (.valueError \"with state\")\n' if state else "")
+                + f"    | .exc «with{index}:exc» => {suppress}\n"
+                f"    | .exhausted => .exhausted)\n"
+                f"  | e => e)\n"
+                f"| e => e)")
+    if k == "setattr":
+        target = _name(first["name"])
+        rest_code = _stmts(rest, tir, cont, owner=owner, loops=loops, bound=bound, brk=brk, cont_loop=cont_loop)
+        return (f'(let {target} := Value.setAttr ({_expr(first["value"], tir)}) '
+                f'(.str "{first["attr"]}".toList) {target}; {rest_code})')
+    if k == "setitem":
+        name = _name(first["name"])
+        return (f"(let {name} := Value.setItem {name} ({_expr(first['index'], tir)}) ({_expr(first['value'], tir)}); "
+                f"{_stmts(rest, tir, cont, owner=owner, loops=loops, bound=bound, brk=brk, cont_loop=cont_loop)})")
     if k == "augassign":
         op = BINOPS.get(first["op"])
         if op is None:
             raise _Unsupported(f"the operator {first['op']!r} is not modeled yet")
         name = _name(first["name"])
-        return (f"(let {name} := Value.{op} {name} {_expr(first['value'], tir)}; "
-                f"{_stmts(rest, tir, cont, owner=owner, loops=loops, bound=bound)})")
+        return (f"(let {name} := Value.{op} {name} ({_expr(first['value'], tir)}); "
+                f"{_stmts(rest, tir, cont, owner=owner, loops=loops, bound=bound, brk=brk, cont_loop=cont_loop)})")
     if k == "if":
-        after = _stmts(rest, tir, cont, owner=owner, loops=loops, bound=bound)
+        after = _stmts(rest, tir, cont, owner=owner, loops=loops, bound=bound, brk=brk, cont_loop=cont_loop)
         return (f"(if Value.truthy ({_expr(first['test'], tir)}) then "
-                f"{_stmts(first['body'], tir, after, owner=owner, loops=loops, bound=set(bound))} else "
-                f"{_stmts(first['orelse'], tir, after, owner=owner, loops=loops, bound=set(bound))})")
+                f"{_stmts(first['body'], tir, after, owner=owner, loops=loops, bound=set(bound), brk=brk, cont_loop=cont_loop)} else "
+                f"{_stmts(first['orelse'], tir, after, owner=owner, loops=loops, bound=set(bound), brk=brk, cont_loop=cont_loop)})")
     if k == "assert":
         return (f"(if Value.truthy ({_expr(first['test'], tir)}) then "
-                f"{_stmts(rest, tir, cont, owner=owner, loops=loops, bound=bound)} "
+                f"{_stmts(rest, tir, cont, owner=owner, loops=loops, bound=bound, brk=brk, cont_loop=cont_loop)} "
                 f"else .exc (.valueError \"assertion failed\"))")
+    if k == "print":
+        rest_code = _stmts(rest, tir, cont, owner=owner, loops=loops, bound=bound, brk=brk, cont_loop=cont_loop)
+        for argument in reversed(first["args"]):
+            rest_code = f"(let _ := ({_expr(argument, tir)}); {rest_code})"
+        return rest_code
     if k == "callstmt":
         call = first["call"]
         if call.get("k") != "call":
             raise _Unsupported("only calls are allowed as expression statements")
         return (f"(match {_call(call, tir)} with | .ok _ => "
-                f"{_stmts(rest, tir, cont, owner=owner, loops=loops, bound=bound)} | e => e)")
+                f"{_stmts(rest, tir, cont, owner=owner, loops=loops, bound=bound, brk=brk, cont_loop=cont_loop)} | e => e)")
     if k == "for":
         if "iter" not in first:
             raise _Unsupported(
@@ -362,10 +574,12 @@ def _stmts(body: list, tir: dict, cont: str = DEFAULT_END,
         target = _name(first["target"])
         items = _unroll(first["iter"])
         if items is not None:
-            result = _stmts(rest, tir, cont, owner=owner, loops=loops, bound=bound)
+            after = _stmts(rest, tir, cont, owner=owner, loops=loops, bound=bound, brk=brk, cont_loop=cont_loop)
+            result = after
             for item in reversed(items):
-                result = (f"(let {target} := {_expr(item, tir)}; "
-                          f"{_stmts(first['body'], tir, result, owner=owner, loops=loops, bound=bound)})")
+                body_code = _stmts(first["body"], tir, result, owner=owner, loops=loops, bound=bound,
+                                   brk=after, cont_loop=result)
+                result = f"(let {target} := {_expr(item, tir)}; {body_code})"
             return result
         writes: set[str] = set()
         _loop_writes(first["body"], writes)
@@ -379,15 +593,17 @@ def _stmts(body: list, tir: dict, cont: str = DEFAULT_END,
         state = [_name(name) for name in sorted(writes)]
         index = loops[0]
         loops[0] += 1
-        helper = f"«{owner}:loop{index}»"
-        rest_name = f"«{owner}:loop{index}:rest»"
-        xs_name = f"«{owner}:loop{index}:xs»"
+        helper = f"\u00ab{owner}:loop{index}\u00bb"
+        rest_name = f"\u00ab{owner}:loop{index}:rest\u00bb"
+        xs_name = f"\u00ab{owner}:loop{index}:xs\u00bb"
         params = "".join(f" ({name} : Value)" for name in state)
         threaded = " ".join(state)
         packed = ", ".join(state)
         pattern = f"[{packed}]"
-        body_expr = _stmts(first["body"], tir, f"({helper} (.list {rest_name}) {threaded})",
-                           owner=owner, loops=loops, bound=set(bound))
+        next_iteration = f"({helper} (.list {rest_name}) {threaded})"
+        body_expr = _stmts(first["body"], tir, next_iteration,
+                           owner=owner, loops=loops, bound=set(bound),
+                           brk=f".ok (.tuple {pattern})", cont_loop=next_iteration)
         after = _stmts(rest, tir, cont, owner=owner, loops=loops, bound=bound | writes)
         return (
             f"(let rec {helper} ({xs_name} : Value){params} : Outcome :=\n"
@@ -410,15 +626,17 @@ def _stmts(body: list, tir: dict, cont: str = DEFAULT_END,
         state = [_name(name) for name in sorted(writes)]
         index = loops[0]
         loops[0] += 1
-        helper = f"«{owner}:loop{index}»"
-        fuel_name = f"«{owner}:loop{index}:fuel»"
-        pred_name = f"«{owner}:loop{index}:pred»"
+        helper = f"\u00ab{owner}:loop{index}\u00bb"
+        fuel_name = f"\u00ab{owner}:loop{index}:fuel\u00bb"
+        pred_name = f"\u00ab{owner}:loop{index}:pred\u00bb"
         params = "".join(f" ({name} : Value)" for name in state)
         threaded = " ".join(state)
         packed = ", ".join(state)
         pattern = f"[{packed}]"
-        body_expr = _stmts(first["body"], tir, f"({helper} {pred_name} {threaded})",
-                           owner=owner, loops=loops, bound=set(bound))
+        next_iteration = f"({helper} {pred_name} {threaded})"
+        body_expr = _stmts(first["body"], tir, next_iteration,
+                           owner=owner, loops=loops, bound=set(bound),
+                           brk=f".ok (.tuple {pattern})", cont_loop=next_iteration)
         after = _stmts(rest, tir, cont, owner=owner, loops=loops, bound=bound | writes)
         return (
             f"(let rec {helper} ({fuel_name} : Nat){params} : Outcome :=\n"
@@ -434,10 +652,144 @@ def _stmts(body: list, tir: dict, cont: str = DEFAULT_END,
     raise _Unsupported(f"{k} statements are not emitted yet")
 
 
+EXCEPTION_CONSTRUCTORS = (
+    "typeError",
+    "valueError",
+    "indexError",
+    "keyError",
+    "zeroDivisionError",
+    "recursionError",
+    "attributeError",
+)
+
+
+def _lean_string(text: str) -> str:
+    """Escape a Python string for a Lean string literal."""
+    return (
+        text.replace("\\", "\\\\")
+        .replace('"', '\\"')
+        .replace("\n", "\\n")
+        .replace("\r", "\\r")
+        .replace("\t", "\\t")
+    )
+
+
+def _exception_message(node: dict | None) -> str:
+    """Render the raised message: only a literal string survives the model."""
+    if node is not None and node.get("k") == "const" and node.get("pytype") == "str":
+        return _lean_string(str(node.get("value") or ""))
+    return ""
+
+
+def _has_early_exit(body: list) -> bool:
+    """Return whether a statement list can leave its enclosing block."""
+    for statement in body:
+        k = statement["k"]
+        if k in ("return", "break", "continue"):
+            return True
+        if k == "if" and (_has_early_exit(statement["body"]) or _has_early_exit(statement["orelse"])):
+            return True
+        if k in ("for", "while") and _has_early_exit(statement["body"]):
+            return True
+        if k == "try" and (
+            _has_early_exit(statement["body"])
+            or any(_has_early_exit(handler["body"]) for handler in statement["handlers"])
+        ):
+            return True
+    return False
+
+
+def _handlers(handlers: list, tir: dict, rest: str, *, owner: str, loops: list[int],
+              bound: set[str], brk: str | None, cont_loop: str | None,
+              exc_name: str, msg_name: str) -> str:
+    """Emit the ordered `except` arms of a try statement."""
+    arms: list[str] = []
+    covered: set[str] = set()
+    for handler in handlers:
+        body = _stmts(handler["body"], tir, rest, owner=owner, loops=loops,
+                      bound=set(bound), brk=brk, cont_loop=cont_loop)
+        name = handler.get("name")
+        if name:
+            body = f"(let {_name(name)} := Value.str {msg_name}.toList; {body})"
+        types = handler["types"]
+        targets = list(EXCEPTION_CONSTRUCTORS) if None in types else [
+            ctor for ctor in EXCEPTION_CONSTRUCTORS if ctor in types
+        ]
+        for ctor in targets:
+            if ctor in covered:
+                continue
+            covered.add(ctor)
+            arms.append(f"| .{ctor} {msg_name} => {body}")
+    if len(covered) < len(EXCEPTION_CONSTRUCTORS):
+        arms.append(f"| _ => .exc {exc_name}")
+    return (f"match {exc_name} with\n" + "\n".join(arms))
+
+
+def _returns(body: list) -> list:
+    """Every `return` value expression reachable in a statement list."""
+    found: list = []
+    for statement in body:
+        k = statement["k"]
+        if k == "return":
+            found.append(statement["value"])
+        elif k == "if":
+            found.extend(_returns(statement["body"]))
+            found.extend(_returns(statement["orelse"]))
+        elif k in ("for", "while"):
+            found.extend(_returns(statement["body"]))
+        elif k == "try":
+            found.extend(_returns(statement["body"]))
+            for handler in statement["handlers"]:
+                found.extend(_returns(handler["body"]))
+        elif k == "with":
+            found.extend(_returns(statement["body"]))
+    return found
+
+
+def _literal_falsy(expr: dict) -> bool:
+    """Whether a return expression is a literal Python-falsy constant."""
+    if expr.get("k") != "const":
+        return False
+    return (expr.get("pytype") == "NoneType"
+            or (expr.get("pytype") == "bool" and expr.get("value") is False))
+
+
+def _exit_may_suppress(tir: dict, context: dict) -> bool:
+    """Whether `__exit__` may return a truthy verdict.
+
+    Conservative: an unknown manager class, or any non-literal return,
+    counts as suppressing. Literal `False`/`None` returns never suppress.
+    """
+    classes = {entry["name"] for entry in tir.get("classes", [])}
+    callee = context.get("fn") or {}
+    if context.get("k") != "call" or callee.get("k") != "var" or callee.get("name") not in classes:
+        return True
+    for fn in tir.get("functions", []):
+        if fn["name"] == f"{callee['name']}.__exit__":
+            returns = _returns(fn["body"])
+            return not all(_literal_falsy(value) for value in returns)
+    return True
+
+
+def _try_writes(body: list, writes: set[str]) -> None:
+    """Collect every name a try body may rebind, so the marker carries state."""
+    for statement in body:
+        k = statement["k"]
+        if k in ("let", "augassign", "setitem"):
+            writes.add(statement["name"])
+        elif k == "if":
+            _try_writes(statement["body"], writes)
+            _try_writes(statement["orelse"], writes)
+        elif k in ("for", "while"):
+            _try_writes(statement["body"], writes)
+        elif k == "try":
+            _try_writes(statement["body"], writes)
+
+
 def _loop_writes(body: list, writes: set[str]) -> None:
     for statement in body:
         k = statement["k"]
-        if k in ("let", "augassign"):
+        if k in ("let", "augassign", "setitem"):
             writes.add(statement["name"])
         elif k == "if":
             _loop_writes(statement["body"], writes)
@@ -445,10 +797,14 @@ def _loop_writes(body: list, writes: set[str]) -> None:
         elif k in ("for", "while"):
             raise _Unsupported("nested loops are not modeled yet",
                                hint="they land with the fuel-based evaluator of PLAN.md")
+        elif k == "try":
+            _loop_writes(statement["body"], writes)
+            for handler in statement["handlers"]:
+                _loop_writes(handler["body"], writes)
         elif k == "return":
             raise _Unsupported("return inside a loop body is not modeled yet",
                                hint="bind the result and return after the loop")
-        elif k not in ("assert", "callstmt"):
+        elif k not in ("assert", "callstmt", "print", "break", "continue", "raise"):
             raise _Unsupported(f"{k} inside a loop body is not modeled yet")
 
 
@@ -478,7 +834,10 @@ def _unroll(node: dict) -> list[dict] | None:
 def _function(fn: dict, tir: dict) -> str:
     params = " ".join(_name(p) for p in fn["params"])
     signature = f"({params} : Value)" if params else ""
-    body = _stmts(fn["body"], tir, owner=fn["name"], bound=set(fn["params"]))
+    end = ".ok .none"
+    if fn["name"].endswith(".__init__") and fn["params"]:
+        end = f".ok {_name(fn['params'][0])}"
+    body = _stmts(fn["body"], tir, end, owner=fn["name"], bound=set(fn["params"]))
     return f"def {_prefix_name(tir, fn['name'])} {signature} : Outcome :=\n  {body}\n".replace(
         "  \n", "\n")
 
@@ -559,7 +918,11 @@ def emit_law(
         ensures_def = _law_def(ident, "ensures", arity, ensures, params, context)
     except _Unsupported as exc:
         return EmitResult(False, None, (Diagnostic("TM1003", exc.message, hint=exc.hint),))
+    options = ["set_option maxRecDepth 10000"]
+    if getattr(law, "max_heartbeats", None):
+        options.append(f"set_option maxHeartbeats {int(law.max_heartbeats)}")
     parts = [
+        *options,
         "namespace TestmeLaws",
         "",
         requires_def,
@@ -581,6 +944,45 @@ def emit_law(
     return EmitResult(True, body, ())
 
 
+def _call_dependencies(function: dict[str, Any]) -> set[str]:
+    names: set[str] = set()
+    stack: list[Any] = [function]
+    while stack:
+        node = stack.pop()
+        if isinstance(node, dict):
+            if node.get("k") == "call":
+                target = node.get("fn")
+                if isinstance(target, dict) and target.get("k") == "var":
+                    names.add(target["name"])
+            stack.extend(node.values())
+        elif isinstance(node, list):
+            stack.extend(node)
+    return names
+
+
+def _order_functions(functions: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Order functions so callees come first (Lean needs them declared)."""
+    known = {function["name"] for function in functions}
+    dependencies = {
+        function["name"]: (_call_dependencies(function) & known) - {function["name"]}
+        for function in functions
+    }
+    ordered: list[dict[str, Any]] = []
+    done: set[str] = set()
+    pending = list(functions)
+    while pending:
+        ready = next(
+            (function for function in pending if dependencies[function["name"]] <= done), None
+        )
+        if ready is None:
+            ordered.extend(pending)
+            break
+        ordered.append(ready)
+        done.add(ready["name"])
+        pending.remove(ready)
+    return ordered
+
+
 def emit_module(tir: dict[str, Any]) -> EmitResult:
     if not tir or tir.get("schema") != "testme.tir/v1":
         return EmitResult(False, None, (Diagnostic("TM1003", "not a testme.tir/v1 module"),))
@@ -589,7 +991,17 @@ def emit_module(tir: dict[str, Any]) -> EmitResult:
         return EmitResult(False, None, (Diagnostic("TM1003", "the module defines no function"),))
     parts: list[str] = []
     diagnostics: list[Diagnostic] = []
-    for fn in functions:
+    for assignment in tir.get("assignments", []):
+        try:
+            parts.append(
+                f"def {_name(assignment['name'])} : Value :=\n"
+                f"  {_expr(assignment['value'], tir)}"
+            )
+        except _Unsupported as exc:
+            diagnostics.append(Diagnostic(
+                "TM1003", f"{assignment['name']}: {exc.message}",
+                hint=exc.hint))
+    for fn in _order_functions(functions):
         if any(decorator == "law" or decorator.startswith("law(")
                for decorator in fn.get("decorators", ())):
             continue

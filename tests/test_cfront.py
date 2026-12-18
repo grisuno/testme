@@ -89,12 +89,11 @@ def test_wide_unsigned_is_typed_and_wrapped():
     assert body[1]["value"]["k"] == "cast"
 
 
-def test_emit_rejects_floats():
+def test_emit_floats():
     result = tm.translate("def f(x: float) -> float:\n    return x + 1.5\n")
     assert result.ok
     emitted = emit_module(result.tir)
-    assert not emitted.ok
-    assert any("float" in d.message for d in emitted.diagnostics)
+    assert emitted.ok, emitted.diagnostics
 
 
 def test_emit_rejects_loops_for_now():
