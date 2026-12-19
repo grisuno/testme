@@ -115,6 +115,36 @@ def search_roots(origin: Path) -> tuple[Path, ...]:
     return tuple(unique)
 
 
+def _external_roots() -> tuple[Path, ...]:
+    """Directories holding the interpreter's own modules (stdlib, site)."""
+    import sysconfig
+
+    roots: list[Path] = []
+    for key in ("stdlib", "platstdlib", "purelib", "platlib"):
+        value = sysconfig.get_paths().get(key)
+        if value:
+            roots.append(Path(value).resolve())
+    return tuple(roots)
+
+
+def is_project_module(path: Path) -> bool:
+    """Whether `path` belongs to the project instead of the interpreter.
+
+    The closure only follows project modules: pulling stdlib internals
+    (pathlib, dataclasses) would translate the whole standard library.
+
+    Args:
+        path: Candidate module file.
+
+    Returns:
+        True when the file is outside the interpreter's own directories.
+    """
+    resolved = path.resolve()
+    return not any(
+        resolved == root or root in resolved.parents for root in _external_roots()
+    )
+
+
 def find_module(dotted: str, origin: Path) -> Path | None:
     """Locate the file of a dotted module without importing it.
 
@@ -157,6 +187,179 @@ def _closure_order(name: str, table: dict[str, ast.FunctionDef]) -> list[str]:
 
     visit(name)
     return order
+
+
+@dataclass
+class _ModuleState:
+    """Parsed view of one module used by the cross-module closure."""
+
+    lines: list[str]
+    functions: dict[str, ast.FunctionDef]
+    constants: dict[str, ast.stmt]
+    imports: dict[str, ImportedName]
+    classes: dict[str, ast.ClassDef]
+
+
+def _module_state(path: Path) -> _ModuleState | None:
+    try:
+        text = path.read_text(encoding="utf-8")
+        tree = ast.parse(text)
+    except (OSError, SyntaxError, UnicodeDecodeError):
+        return None
+    constants: dict[str, ast.stmt] = {}
+    for node in tree.body:
+        if (
+            isinstance(node, ast.Assign)
+            and len(node.targets) == 1
+            and isinstance(node.targets[0], ast.Name)
+        ):
+            constants[node.targets[0].id] = node
+        elif (
+            isinstance(node, ast.AnnAssign)
+            and isinstance(node.target, ast.Name)
+            and node.value is not None
+        ):
+            constants[node.target.id] = node
+    return _ModuleState(
+        lines=text.splitlines(keepends=True),
+        functions=_definitions(tree),
+        constants=constants,
+        imports=import_table(tree, path),
+        classes={node.name: node for node in tree.body if isinstance(node, ast.ClassDef)},
+    )
+
+
+def closure_sources(origin: Path, seeds: list[str]) -> tuple[str, ...] | None:
+    """Resolve `seeds` (names bound in `origin`) across modules, verbatim.
+
+    Follows the import graph: a name imported from another project module
+    pulls in that module's function (with its own same-module callees,
+    constants and imports, recursively), so a law can pin a function whose
+    logic is spread over several files. Modules are parsed, never imported,
+    so resolution stays deterministic and side-effect free.
+
+    Args:
+        origin: File that binds the seed names (usually a test file).
+        seeds: Names to resolve, e.g. the functions a law calls.
+
+    Returns:
+        Source chunks in dependency order (definitions before uses), or
+        None when a seed resolves to nothing.
+    """
+    states: dict[Path, _ModuleState | None] = {}
+    chunks: list[str] = []
+    seen: set[tuple[Path, str]] = set()
+
+    def state(path: Path) -> _ModuleState | None:
+        if path not in states:
+            states[path] = _module_state(path)
+        return states[path]
+
+    def chunk(path: Path, node: ast.stmt, current: _ModuleState) -> str:
+        return "".join(current.lines[node.lineno - 1:node.end_lineno]).rstrip("\n")
+
+    def loaded(node: ast.AST) -> list[str]:
+        """Loaded names with annotation subtrees skipped: a type annotation
+        has no runtime effect, so it must not drag a class into the closure."""
+        names: list[str] = []
+
+        def walk(current: ast.AST | list) -> None:
+            if isinstance(current, list):
+                for item in current:
+                    walk(item)
+                return
+            if isinstance(current, ast.AnnAssign):
+                if current.value is not None:
+                    walk(current.value)
+                return
+            if isinstance(current, ast.arg) or isinstance(current, ast.FunctionDef):
+                if isinstance(current, ast.FunctionDef):
+                    walk(current.body)
+                return
+            if (
+                isinstance(current, ast.Call)
+                and isinstance(current.func, ast.Name)
+                and current.func.id in ("isinstance", "issubclass")
+                and len(current.args) == 2
+            ):
+                walk(current.args[0])
+                return
+            if isinstance(current, ast.Name) and isinstance(current.ctx, ast.Load):
+                names.append(current.id)
+            for child in ast.iter_child_nodes(current):
+                walk(child)
+
+        walk(node)
+        return names
+
+    def visit_import(module_path: Path, local: str) -> bool:
+        current = state(module_path)
+        if current is None:
+            return False
+        imported = current.imports.get(local)
+        if imported is None or not imported.attribute:
+            return False
+        target = find_module(imported.module, module_path)
+        if target is None or not is_project_module(target):
+            return False
+        return visit(target, imported.attribute)
+
+    def local_imports(node: ast.AST, module_path: Path) -> dict[str, ImportedName]:
+        """Imports declared inside a function body, resolved absolute."""
+        table: dict[str, ImportedName] = {}
+        for child in ast.walk(node):
+            if isinstance(child, ast.ImportFrom):
+                module = absolute_module(child.module, child.level, module_path)
+                if module is None:
+                    continue
+                for alias in child.names:
+                    if alias.name == "*":
+                        continue
+                    table[alias.asname or alias.name] = ImportedName(
+                        alias.asname or alias.name, module, alias.name
+                    )
+        return table
+
+    def visit_dependency(module_path: Path, dependency: str, locals_table: dict[str, ImportedName]) -> None:
+        current = state(module_path)
+        if current is None:
+            return
+        if dependency in current.functions or dependency in current.constants or dependency in current.classes:
+            visit(module_path, dependency)
+        elif dependency in current.imports:
+            visit_import(module_path, dependency)
+        elif dependency in locals_table:
+            imported = locals_table[dependency]
+            target = find_module(imported.module, module_path)
+            if target is not None and is_project_module(target):
+                visit(target, imported.attribute)
+
+    def visit(module_path: Path, name: str) -> bool:
+        key = (module_path, name)
+        if key in seen:
+            return True
+        seen.add(key)
+        current = state(module_path)
+        if current is None:
+            return False
+        if name in current.functions:
+            node: ast.stmt = current.functions[name]
+        elif name in current.constants:
+            node = current.constants[name]
+        elif name in current.classes:
+            node = current.classes[name]
+        else:
+            return visit_import(module_path, name)
+        locals_table = local_imports(node, module_path)
+        for dependency in loaded(node):
+            visit_dependency(module_path, dependency, locals_table)
+        chunks.append(chunk(module_path, node, current))
+        return True
+
+    for seed in seeds:
+        if not visit(origin, seed):
+            return None
+    return tuple(chunks)
 
 
 def function_source(path: Path, name: str) -> tuple[str, ...] | None:

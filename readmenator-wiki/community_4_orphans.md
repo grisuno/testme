@@ -4,7 +4,7 @@
 
 ## Definition
 
-This community groups 12 file(s) rooted at `tests` with dominant language py (cohesion 0.00). Central symbols: `ImportedName`, `_by_name`, `_closure_order`, `_definitions`, `_graph`, `_lake`, `_package_parts`, `_verified_law_this_session`. Core file: `tests/test_api.py` (38 symbols). Documented purpose: Resolve imported names in a law's closure to their module source.  A law lives in a test file but names the function under test through an import. The translato.
+This community groups 12 file(s) rooted at `tests` with dominant language py (cohesion 0.00). Central symbols: `ImportedName`, `_ModuleState`, `_by_name`, `_closure_order`, `_definitions`, `_external_roots`, `_graph`, `_lake`. Core file: `tests/test_api.py` (38 symbols). Documented purpose: Resolve imported names in a law's closure to their module source.  A law lives in a test file but names the function under test through an import. The translato.
 
 ## Files
 
@@ -15,7 +15,7 @@ This community groups 12 file(s) rooted at `tests` with dominant language py (co
 | `examples/total.py` | py | utility | 6 | no |
 | `src/testme/mcp/__init__.py` | py | testing | 0 | no |
 | `src/testme/plugin.py` | py | testing | 7 | no |
-| `src/testme/resolve.py` | py | testing | 10 | yes |
+| `src/testme/resolve.py` | py | testing | 23 | yes |
 | `tests/test_api.py` | py | testing | 38 | no |
 | `tests/test_audit.py` | py | testing | 7 | no |
 | `tests/test_determinism.py` | py | testing | 5 | no |
@@ -46,15 +46,15 @@ This community groups 12 file(s) rooted at `tests` with dominant language py (co
 - `absolute_module` (function, `src/testme/resolve.py:46`) `def absolute_module(module, level, origin)` - Resolve a possibly relative import to an absolute dotted module.
 - `import_table` (function, `src/testme/resolve.py:69`) `def import_table(tree, origin)` - Map every module-level import binding to where it comes from.
 - `search_roots` (function, `src/testme/resolve.py:97`) `def search_roots(origin)` - Return the directories searched for modules, in deterministic order.
-- `find_module` (function, `src/testme/resolve.py:118`) `def find_module(dotted, origin)` - Locate the file of a dotted module without importing it.
-- `_definitions` (function, `src/testme/resolve.py:139`) `def _definitions(tree)`
-- `_closure_order` (function, `src/testme/resolve.py:143`) `def _closure_order(name, table)` - Return `name` and its same-module callees, callees before callers.
-- `visit` (function, `src/testme/resolve.py:148`) `def visit(current)`
-- `function_source` (function, `src/testme/resolve.py:162`) `def function_source(path, name)` - Return the verbatim source of `name` and its same-module closure.
-- `test_translate_pure_function` (function, `tests/test_api.py:5`) `def test_translate_pure_function()`
-- `test_translate_from_path` (function, `tests/test_api.py:14`) `def test_translate_from_path(tmp_path)`
-- `test_reject_impure_builtin` (function, `tests/test_api.py:22`) `def test_reject_impure_builtin()`
-- `test_reject_foreign_import` (function, `tests/test_api.py:29`) `def test_reject_foreign_import()`
+- `_external_roots` (function, `src/testme/resolve.py:118`) `def _external_roots()` - Directories holding the interpreter's own modules (stdlib, site).
+- `is_project_module` (function, `src/testme/resolve.py:130`) `def is_project_module(path)` - Whether `path` belongs to the project instead of the interpreter.
+- `find_module` (function, `src/testme/resolve.py:148`) `def find_module(dotted, origin)` - Locate the file of a dotted module without importing it.
+- `_definitions` (function, `src/testme/resolve.py:169`) `def _definitions(tree)`
+- `_closure_order` (function, `src/testme/resolve.py:173`) `def _closure_order(name, table)` - Return `name` and its same-module callees, callees before callers.
+- `visit` (function, `src/testme/resolve.py:178`) `def visit(current)`
+- `_ModuleState` (class, `src/testme/resolve.py:193`) `class _ModuleState` - Parsed view of one module used by the cross-module closure.
+- `_module_state` (function, `src/testme/resolve.py:203`) `def _module_state(path)`
+- `closure_sources` (function, `src/testme/resolve.py:232`) `def closure_sources(origin, seeds)` - Resolve `seeds` (names bound in `origin`) across modules, verbatim.
 
 ## Internal vs External Edges
 
@@ -63,8 +63,8 @@ This community groups 12 file(s) rooted at `tests` with dominant language py (co
 
 ## Connections
 
-- [INFERRED] shares_context community 0 <-> 4 (strength 0.5): Inferred shared context (language py and layer testing) with no import path between community 0 (src/testme: __init__) and community 4 (orphans).
-- [INFERRED] shares_context community 1 <-> 4 (strength 0.5): Inferred shared context (language py and layer testing) with no import path between community 1 (src/testme: kernel) and community 4 (orphans).
+- [INFERRED] shares_context community 0 <-> 4 (strength 0.5): Inferred shared context (language py and layer testing) with no import path between community 0 (src/testme: kernel) and community 4 (orphans).
+- [INFERRED] shares_context community 1 <-> 4 (strength 0.5): Inferred shared context (language py and layer testing) with no import path between community 1 (src/testme: __init__) and community 4 (orphans).
 - [INFERRED] shares_context community 2 <-> 4 (strength 0.5): Inferred shared context (language py and layer testing) with no import path between community 2 (src/testme: cli) and community 4 (orphans).
 - [INFERRED] shares_context community 3 <-> 4 (strength 0.5): Inferred shared context (language py and layer testing) with no import path between community 3 (src/testme: law) and community 4 (orphans).
 

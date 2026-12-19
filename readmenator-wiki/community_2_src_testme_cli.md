@@ -61,12 +61,12 @@ This community groups 10 file(s) rooted at `src/testme` with dominant language p
 
 ## Connections
 
-- [EXTRACTED] depends_on community 2 <-> 0 (strength 0.9): Extracted import edge crosses communities: src/testme/sandbox.py imports src/testme/api.py.
-- [INFERRED] bridges community 2 <-> 0 (strength 0.5): Inferred cross-community bridge: scripts/release_gate.py reaches tests/test_badge.py in 5 hops.
-- [INFERRED] bridges community 2 <-> 1 (strength 0.5): Inferred cross-community bridge: scripts/release_gate.py reaches tests/test_examples.py in 5 hops.
-- [INFERRED] bridges community 2 <-> 1 (strength 0.5): Inferred cross-community bridge: scripts/release_gate.py reaches tests/test_exceptions.py in 5 hops.
-- [INFERRED] bridges community 2 <-> 1 (strength 0.5): Inferred cross-community bridge: scripts/release_gate.py reaches tests/test_floats.py in 5 hops.
-- [INFERRED] bridges community 2 <-> 1 (strength 0.5): Inferred cross-community bridge: scripts/release_gate.py reaches tests/test_grounding.py in 5 hops.
+- [EXTRACTED] depends_on community 2 <-> 1 (strength 0.9): Extracted import edge crosses communities: src/testme/sandbox.py imports src/testme/api.py.
+- [INFERRED] bridges community 2 <-> 1 (strength 0.5): Inferred cross-community bridge: scripts/release_gate.py reaches tests/test_badge.py in 5 hops.
+- [INFERRED] bridges community 2 <-> 0 (strength 0.5): Inferred cross-community bridge: scripts/release_gate.py reaches tests/test_comprehensions.py in 5 hops.
+- [INFERRED] bridges community 2 <-> 0 (strength 0.5): Inferred cross-community bridge: scripts/release_gate.py reaches tests/test_examples.py in 5 hops.
+- [INFERRED] bridges community 2 <-> 0 (strength 0.5): Inferred cross-community bridge: scripts/release_gate.py reaches tests/test_exceptions.py in 5 hops.
+- [INFERRED] bridges community 2 <-> 0 (strength 0.5): Inferred cross-community bridge: scripts/release_gate.py reaches tests/test_floats.py in 5 hops.
 - [INFERRED] shares_context community 2 <-> 3 (strength 0.5): Inferred shared context (language py and layer testing) with no import path between community 2 (src/testme: cli) and community 3 (src/testme: law).
 - [INFERRED] shares_context community 2 <-> 4 (strength 0.5): Inferred shared context (language py and layer testing) with no import path between community 2 (src/testme: cli) and community 4 (orphans).
 
@@ -75,8 +75,8 @@ This community groups 10 file(s) rooted at `src/testme` with dominant language p
 - [taint high] `scripts/release_gate.py` -> `scripts/release_gate.py` via `subprocess` (0 hops)
 - [taint high] `scripts/release_gate.py` -> `src/testme/mcp/server.py` via `subprocess` (1 hops)
 - [taint high] `scripts/release_gate.py` -> `src/testme/cli.py` via `subprocess` (1 hops)
-- [taint high] `scripts/release_gate.py` -> `src/testme/determinism.py` via `subprocess` (2 hops)
 - [taint high] `scripts/release_gate.py` -> `src/testme/sandbox.py` via `subprocess` (2 hops)
+- [taint high] `scripts/release_gate.py` -> `src/testme/determinism.py` via `subprocess` (2 hops)
 - [taint high] `scripts/release_gate.py` -> `src/testme/api.py` via `subprocess` (3 hops)
 - [taint high] `scripts/release_gate.py` -> `src/testme/badge.py` via `subprocess` (4 hops)
 - [taint high] `scripts/release_gate.py` -> `src/testme/kernel.py` via `subprocess` (4 hops)

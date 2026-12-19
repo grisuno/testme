@@ -125,3 +125,27 @@ def test_verify_reports_an_unresolved_import(tmp_path):
     result = api.verify(law, proof="rfl", source=origin)
     assert result.status == "unsupported"
     assert any(diagnostic.code == "TM1005" for diagnostic in result.diagnostics)
+
+
+def test_closure_skips_annotation_only_references(tmp_path):
+    (tmp_path / "mod.py").write_text(
+        "class Spec:\n"
+        "    pass\n\n\n"
+        "def build(items: list[Spec]) -> int:\n"
+        "    return len(items)\n",
+        encoding="utf-8",
+    )
+    source = resolve.function_source(tmp_path / "mod.py", "build")
+    assert "class Spec" not in source
+
+
+def test_closure_skips_isinstance_class_argument(tmp_path):
+    (tmp_path / "mod2.py").write_text(
+        "class Kind:\n"
+        "    pass\n\n\n"
+        "def check(value) -> bool:\n"
+        "    return isinstance(value, Kind)\n",
+        encoding="utf-8",
+    )
+    source = resolve.function_source(tmp_path / "mod2.py", "check")
+    assert "class Kind" not in source

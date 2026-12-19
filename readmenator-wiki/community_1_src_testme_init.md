@@ -1,6 +1,6 @@
 # src/testme: __init__
 
-*Community 0 | 14 files | cohesion 0.76*
+*Community 1 | 14 files | cohesion 0.76*
 
 ## Definition
 
@@ -15,7 +15,7 @@ This community groups 14 file(s) rooted at `tests` with dominant language py (co
 | `src/testme/audit/__init__.py` | py | testing | 5 | no |
 | `src/testme/badge.py` | py | testing | 4 | no |
 | `src/testme/cfront/__init__.py` | py | testing | 46 | yes |
-| `src/testme/emit/__init__.py` | py | testing | 40 | yes |
+| `src/testme/emit/__init__.py` | py | testing | 43 | yes |
 | `src/testme/grounding/__init__.py` | py | testing | 14 | no |
 | `src/testme/mine/__init__.py` | py | testing | 13 | yes |
 | `src/testme/propose/__init__.py` | py | testing | 13 | yes |
@@ -52,11 +52,11 @@ This community groups 14 file(s) rooted at `tests` with dominant language py (co
 - `translate_c` (function, `src/testme/api.py:235`) `def translate_c(source, module)` - Parse pure C source into the same TIR as Python, or reject it.
 - `_law_roots` (function, `src/testme/api.py:252`) `def _law_roots(law)`
 - `_law_closure` (function, `src/testme/api.py:265`) `def _law_closure(text, law, origin)` - Keep only the functions the law reaches; None when it needs none.
-- `verify` (function, `src/testme/api.py:373`) `def verify(law)`
-- `check_axioms` (function, `src/testme/api.py:501`) `def check_axioms(lean_src, filename)`
-- `propose` (function, `src/testme/api.py:507`) `def propose(path)` - Propose `@law` decorators as a diff; never silently rewrites a test body.
-- `mine` (function, `src/testme/api.py:514`) `def mine(target)` - Mine a ReadMenator graph (or a directory through the CLI) into law candidates.
-- `kernel_axioms` (function, `src/testme/api.py:521`) `def kernel_axioms(lean_src)` - Audit the axioms of every theorem with the kernel, per declaration.
+- `verify` (function, `src/testme/api.py:360`) `def verify(law)`
+- `check_axioms` (function, `src/testme/api.py:488`) `def check_axioms(lean_src, filename)`
+- `propose` (function, `src/testme/api.py:494`) `def propose(path)` - Propose `@law` decorators as a diff; never silently rewrites a test body.
+- `mine` (function, `src/testme/api.py:501`) `def mine(target)` - Mine a ReadMenator graph (or a directory through the CLI) into law candidates.
+- `kernel_axioms` (function, `src/testme/api.py:508`) `def kernel_axioms(lean_src)` - Audit the axioms of every theorem with the kernel, per declaration.
 
 ## Internal vs External Edges
 
@@ -65,11 +65,11 @@ This community groups 14 file(s) rooted at `tests` with dominant language py (co
 
 ## Connections
 
-- [EXTRACTED] depends_on community 0 <-> 1 (strength 0.9): Extracted import edge crosses communities: src/testme/api.py imports src/testme/kernel.py.
-- [EXTRACTED] depends_on community 2 <-> 0 (strength 0.9): Extracted import edge crosses communities: src/testme/sandbox.py imports src/testme/api.py.
-- [INFERRED] bridges community 2 <-> 0 (strength 0.5): Inferred cross-community bridge: scripts/release_gate.py reaches tests/test_badge.py in 5 hops.
-- [INFERRED] shares_context community 0 <-> 3 (strength 0.5): Inferred shared context (language py and layer testing) with no import path between community 0 (src/testme: __init__) and community 3 (src/testme: law).
-- [INFERRED] shares_context community 0 <-> 4 (strength 0.5): Inferred shared context (language py and layer testing) with no import path between community 0 (src/testme: __init__) and community 4 (orphans).
+- [EXTRACTED] depends_on community 1 <-> 0 (strength 0.9): Extracted import edge crosses communities: src/testme/api.py imports src/testme/kernel.py.
+- [EXTRACTED] depends_on community 2 <-> 1 (strength 0.9): Extracted import edge crosses communities: src/testme/sandbox.py imports src/testme/api.py.
+- [INFERRED] bridges community 2 <-> 1 (strength 0.5): Inferred cross-community bridge: scripts/release_gate.py reaches tests/test_badge.py in 5 hops.
+- [INFERRED] shares_context community 1 <-> 3 (strength 0.5): Inferred shared context (language py and layer testing) with no import path between community 1 (src/testme: __init__) and community 3 (src/testme: law).
+- [INFERRED] shares_context community 1 <-> 4 (strength 0.5): Inferred shared context (language py and layer testing) with no import path between community 1 (src/testme: __init__) and community 4 (orphans).
 
 ## Risks
 

@@ -10,22 +10,21 @@
   - `test_reject_foreign_import` (function, line 29) `def test_reject_foreign_import()`
   - `test_reject_nested_item_mutation` (function, line 35) `def test_reject_nested_item_mutation()`
   - `test_class_with_only_pass_translates` (function, line 41) `def test_class_with_only_pass_translates()`
-  - `test_reject_class_level_names` (function, line 47) `def test_reject_class_level_names()`
-  - `test_reject_syntax_error` (function, line 52) `def test_reject_syntax_error()`
-  - `test_reject_unknown_callable` (function, line 58) `def test_reject_unknown_callable()`
-  - `test_verify_accepts_source_text` (function, line 64) `def test_verify_accepts_source_text()`
-  - `test_verify_is_structured_and_deterministic` (function, line 71) `def test_verify_is_structured_and_deterministic()`
-  - `test_receipt_shape_matches_schema_contract` (function, line 82) `def test_receipt_shape_matches_schema_contract()`
-  - `test_verify_reports_missing_proof` (function, line 98) `def test_verify_reports_missing_proof()`
-  - `test_check_axioms` (function, line 103) `def test_check_axioms()`
-  - `test_cache_stats` (function, line 108) `def test_cache_stats(tmp_path, monkeypatch)`
-  - `test_help_topics` (function, line 117) `def test_help_topics()`
-  - `test_verify_rejects_vacuous_requires` (function, line 123) `def test_verify_rejects_vacuous_requires()`
-  - `test_translate_list_comprehension_hoists_to_a_loop` (function, line 128) `def test_translate_list_comprehension_hoists_to_a_loop()`
-  - `test_translate_list_comprehension_with_a_filter` (function, line 136) `def test_translate_list_comprehension_with_a_filter()`
-  - `test_comprehension_target_does_not_leak` (function, line 141) `def test_comprehension_target_does_not_leak()`
-  - `test_reject_multi_generator_comprehension` (function, line 148) `def test_reject_multi_generator_comprehension()`
-  - `test_reject_multi_generator_expression` (function, line 154) `def test_reject_multi_generator_expression()`
+  - `test_class_level_names_translate` (function, line 47) `def test_class_level_names_translate()`
+  - `test_reject_syntax_error` (function, line 55) `def test_reject_syntax_error()`
+  - `test_reject_unknown_callable` (function, line 61) `def test_reject_unknown_callable()`
+  - `test_verify_accepts_source_text` (function, line 67) `def test_verify_accepts_source_text()`
+  - `test_verify_is_structured_and_deterministic` (function, line 74) `def test_verify_is_structured_and_deterministic()`
+  - `test_receipt_shape_matches_schema_contract` (function, line 85) `def test_receipt_shape_matches_schema_contract()`
+  - `test_verify_reports_missing_proof` (function, line 101) `def test_verify_reports_missing_proof()`
+  - `test_check_axioms` (function, line 106) `def test_check_axioms()`
+  - `test_cache_stats` (function, line 111) `def test_cache_stats(tmp_path, monkeypatch)`
+  - `test_help_topics` (function, line 120) `def test_help_topics()`
+  - `test_verify_rejects_vacuous_requires` (function, line 126) `def test_verify_rejects_vacuous_requires()`
+  - `test_translate_list_comprehension_hoists_to_a_loop` (function, line 131) `def test_translate_list_comprehension_hoists_to_a_loop()`
+  - `test_translate_list_comprehension_with_a_filter` (function, line 139) `def test_translate_list_comprehension_with_a_filter()`
+  - `test_comprehension_target_does_not_leak` (function, line 144) `def test_comprehension_target_does_not_leak()`
+  - `test_multi_generator_comprehension_translates` (function, line 151) `def test_multi_generator_comprehension_translates()`
   - `test_translate_fills_default_arguments` (function, line 159) `def test_translate_fills_default_arguments()`
   - `test_explicit_argument_wins_over_the_default` (function, line 169) `def test_explicit_argument_wins_over_the_default()`
   - `test_reject_non_literal_default` (function, line 175) `def test_reject_non_literal_default()`
@@ -40,8 +39,9 @@
   - `test_attribute_assignment_translates` (function, line 242) `def test_attribute_assignment_translates()`
   - `test_reject_item_mutation_of_an_aliased_container` (function, line 253) `def test_reject_item_mutation_of_an_aliased_container()`
   - `test_hoist_nested_function` (function, line 259) `def test_hoist_nested_function()`
-  - `test_reject_nested_function_capture` (function, line 273) `def test_reject_nested_function_capture()`
-  - `test_reject_conditional_nested_function` (function, line 281) `def test_reject_conditional_nested_function()`
+  - `test_nested_function_capture_is_lifted` (function, line 273) `def test_nested_function_capture_is_lifted()`
+  - `test_nested_function_capture_of_reassigned_local_translates` (function, line 282) `def test_nested_function_capture_of_reassigned_local_translates()`
+  - `test_reject_conditional_nested_function` (function, line 289) `def test_reject_conditional_nested_function()`
 
 ## tests/test_audit.py
 - Layer: testing
@@ -81,8 +81,8 @@
   - `test_has_at_lowers_identically` (function, line 77) `def test_has_at_lowers_identically()`
   - `test_wide_unsigned_is_typed_and_wrapped` (function, line 84) `def test_wide_unsigned_is_typed_and_wrapped()`
   - `test_emit_floats` (function, line 92) `def test_emit_floats()`
-  - `test_emit_rejects_loops_for_now` (function, line 99) `def test_emit_rejects_loops_for_now()`
-  - `test_prefix_separates_the_two_sides` (function, line 107) `def test_prefix_separates_the_two_sides()`
+  - `test_emit_accepts_loops_with_returns` (function, line 99) `def test_emit_accepts_loops_with_returns()`
+  - `test_prefix_separates_the_two_sides` (function, line 106) `def test_prefix_separates_the_two_sides()`
 - Depends on: `src/testme/api.py`
 
 ## tests/test_cfront_oracle.py
@@ -120,6 +120,16 @@
   - `test_cache_stats` (function, line 54) `def test_cache_stats(tmp_path, monkeypatch, capsys)`
   - `test_receipt_is_identical_across_cli_and_api` (function, line 60) `def test_receipt_is_identical_across_cli_and_api(capsys)`
 - Depends on: `src/testme/cli.py`
+
+## tests/test_comprehensions.py
+- Doc: Comprehension expressions over the modeled values, checked by the kernel.
+- Layer: testing
+- Language: py
+- Symbols:
+  - `test_multi_generator_list_comp_verifies` (function, line 20) `def test_multi_generator_list_comp_verifies()`
+  - `test_dict_comp_verifies` (function, line 28) `def test_dict_comp_verifies()`
+  - `test_set_comp_verifies` (function, line 36) `def test_set_comp_verifies()`
+- Depends on: `src/testme/kernel.py`
 
 ## tests/test_determinism.py
 - Layer: testing
@@ -215,6 +225,11 @@
   - `test_tuple_membership_verifies` (function, line 37) `def test_tuple_membership_verifies()`
   - `test_dict_membership_verifies` (function, line 46) `def test_dict_membership_verifies()`
   - `test_module_constant_verifies` (function, line 55) `def test_module_constant_verifies()`
+  - `test_dict_get_with_default_verifies` (function, line 63) `def test_dict_get_with_default_verifies()`
+  - `test_dict_get_without_default_verifies` (function, line 72) `def test_dict_get_without_default_verifies()`
+  - `test_tuple_unpacking_from_call_verifies` (function, line 80) `def test_tuple_unpacking_from_call_verifies()`
+  - `test_tuple_unpacking_from_list_verifies` (function, line 88) `def test_tuple_unpacking_from_list_verifies()`
+  - `test_tuple_swap_verifies` (function, line 96) `def test_tuple_swap_verifies()`
 - Depends on: `src/testme/kernel.py`
 
 ## tests/test_json.py
@@ -280,23 +295,23 @@
   - `test_for_over_a_tuple_literal_unrolls` (function, line 31) `def test_for_over_a_tuple_literal_unrolls()`
   - `test_for_over_range_unrolls` (function, line 37) `def test_for_over_range_unrolls()`
   - `test_for_over_a_dynamic_iterable_recurses_structurally` (function, line 43) `def test_for_over_a_dynamic_iterable_recurses_structurally()`
-  - `test_return_inside_a_loop_body_is_rejected` (function, line 50) `def test_return_inside_a_loop_body_is_rejected()`
-  - `test_nested_loops_are_rejected` (function, line 56) `def test_nested_loops_are_rejected()`
-  - `test_range_over_the_unroll_cap_is_rejected` (function, line 62) `def test_range_over_the_unroll_cap_is_rejected()`
-  - `test_for_else_is_rejected` (function, line 68) `def test_for_else_is_rejected()`
-  - `test_while_emits_a_fuel_recursor` (function, line 76) `def test_while_emits_a_fuel_recursor()`
-  - `test_while_state_must_be_bound_before_the_loop` (function, line 84) `def test_while_state_must_be_bound_before_the_loop()`
-  - `test_while_else_is_rejected` (function, line 90) `def test_while_else_is_rejected()`
-  - `test_break_exits_the_while_with_its_state` (function, line 97) `def test_break_exits_the_while_with_its_state()`
-  - `test_continue_reenters_the_while_test` (function, line 103) `def test_continue_reenters_the_while_test()`
-  - `test_break_exits_the_for_with_its_state` (function, line 109) `def test_break_exits_the_for_with_its_state()`
-  - `test_break_in_an_unrolled_loop_skips_later_iterations` (function, line 115) `def test_break_in_an_unrolled_loop_skips_later_iterations()`
-  - `test_append_is_a_local_rebinding` (function, line 120) `def test_append_is_a_local_rebinding()`
-  - `test_append_on_an_aliased_list_is_rejected` (function, line 132) `def test_append_on_an_aliased_list_is_rejected()`
-  - `test_append_while_iterating_the_same_list_is_rejected` (function, line 138) `def test_append_while_iterating_the_same_list_is_rejected()`
-  - `test_append_in_an_expression_is_rejected` (function, line 144) `def test_append_in_an_expression_is_rejected()`
-  - `test_append_break_and_continue_verify_with_the_kernel` (function, line 151) `def test_append_break_and_continue_verify_with_the_kernel()`
-  - `test_list_comprehension_verifies_with_the_kernel` (function, line 173) `def test_list_comprehension_verifies_with_the_kernel()`
+  - `test_return_inside_a_loop_body_emits` (function, line 50) `def test_return_inside_a_loop_body_emits()`
+  - `test_nested_loops_are_rejected` (function, line 55) `def test_nested_loops_are_rejected()`
+  - `test_range_over_the_unroll_cap_is_rejected` (function, line 61) `def test_range_over_the_unroll_cap_is_rejected()`
+  - `test_for_else_is_rejected` (function, line 67) `def test_for_else_is_rejected()`
+  - `test_while_emits_a_fuel_recursor` (function, line 75) `def test_while_emits_a_fuel_recursor()`
+  - `test_while_state_must_be_bound_before_the_loop` (function, line 83) `def test_while_state_must_be_bound_before_the_loop()`
+  - `test_while_else_is_rejected` (function, line 89) `def test_while_else_is_rejected()`
+  - `test_break_exits_the_while_with_its_state` (function, line 96) `def test_break_exits_the_while_with_its_state()`
+  - `test_continue_reenters_the_while_test` (function, line 102) `def test_continue_reenters_the_while_test()`
+  - `test_break_exits_the_for_with_its_state` (function, line 108) `def test_break_exits_the_for_with_its_state()`
+  - `test_break_in_an_unrolled_loop_skips_later_iterations` (function, line 114) `def test_break_in_an_unrolled_loop_skips_later_iterations()`
+  - `test_append_is_a_local_rebinding` (function, line 119) `def test_append_is_a_local_rebinding()`
+  - `test_append_on_an_aliased_list_is_rejected` (function, line 131) `def test_append_on_an_aliased_list_is_rejected()`
+  - `test_append_while_iterating_the_same_list_is_rejected` (function, line 137) `def test_append_while_iterating_the_same_list_is_rejected()`
+  - `test_append_in_an_expression_is_rejected` (function, line 143) `def test_append_in_an_expression_is_rejected()`
+  - `test_append_break_and_continue_verify_with_the_kernel` (function, line 150) `def test_append_break_and_continue_verify_with_the_kernel()`
+  - `test_list_comprehension_verifies_with_the_kernel` (function, line 172) `def test_list_comprehension_verifies_with_the_kernel()`
 - Depends on: `src/testme/kernel.py`
 
 ## tests/test_mcp.py
@@ -339,12 +354,13 @@
 - Language: py
 - Symbols:
   - `test_class_translates_to_method_functions` (function, line 98) `def test_class_translates_to_method_functions()`
-  - `test_constructor_and_method_dispatch_emit` (function, line 122) `def test_constructor_and_method_dispatch_emit()`
-  - `test_attribute_mutation_outside_init_rejected` (function, line 145) `def test_attribute_mutation_outside_init_rejected()`
-  - `test_attribute_read_translates` (function, line 160) `def test_attribute_read_translates()`
-  - `test_path_call_and_division_translate` (function, line 168) `def test_path_call_and_division_translate()`
-  - `test_with_translates` (function, line 175) `def test_with_translates()`
-  - `test_object_laws_verify` (function, line 197) `def test_object_laws_verify()`
+  - `test_constructor_and_method_dispatch_emit` (function, line 123) `def test_constructor_and_method_dispatch_emit()`
+  - `test_attribute_mutation_in_method_rebinds_locally` (function, line 146) `def test_attribute_mutation_in_method_rebinds_locally()`
+  - `test_attribute_read_translates` (function, line 162) `def test_attribute_read_translates()`
+  - `test_path_call_and_division_translate` (function, line 170) `def test_path_call_and_division_translate()`
+  - `test_with_translates` (function, line 177) `def test_with_translates()`
+  - `test_object_laws_verify` (function, line 199) `def test_object_laws_verify()`
+  - `test_property_static_and_class_methods_verify` (function, line 218) `def test_property_static_and_class_methods_verify()`
 - Depends on: `src/testme/kernel.py`
 
 ## tests/test_plugin.py
@@ -431,6 +447,8 @@
   - `test_translate_unsupported_loop_target_is_a_diagnostic` (function, line 95) `def test_translate_unsupported_loop_target_is_a_diagnostic()`
   - `test_verify_resolves_an_imported_function` (function, line 103) `def test_verify_resolves_an_imported_function(tmp_path)`
   - `test_verify_reports_an_unresolved_import` (function, line 119) `def test_verify_reports_an_unresolved_import(tmp_path)`
+  - `test_closure_skips_annotation_only_references` (function, line 130) `def test_closure_skips_annotation_only_references(tmp_path)`
+  - `test_closure_skips_isinstance_class_argument` (function, line 142) `def test_closure_skips_isinstance_class_argument(tmp_path)`
 - Depends on: `src/testme/kernel.py`
 
 ## tests/test_sandbox.py
@@ -454,4 +472,7 @@
 - Symbols:
   - `test_fstring_law_verifies_for_an_int` (function, line 18) `def test_fstring_law_verifies_for_an_int()`
   - `test_fstring_law_verifies_for_a_string` (function, line 26) `def test_fstring_law_verifies_for_a_string()`
+  - `test_str_strip_lower_chain_verifies` (function, line 34) `def test_str_strip_lower_chain_verifies()`
+  - `test_str_startswith_verifies` (function, line 42) `def test_str_startswith_verifies()`
+  - `test_str_upper_endswith_verifies` (function, line 51) `def test_str_upper_endswith_verifies()`
 - Depends on: `src/testme/kernel.py`

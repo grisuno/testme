@@ -3,7 +3,31 @@ Previous: [SYMBOLS.md](SYMBOLS.md)
 
 | Symbol | Kind | File:Line | Signature |
 |--------|------|-----------|-----------|
-| `test_while_state_must_be_bound_before_the_loop` | function | `tests/test_loops.py:84` | `def test_while_state_must_be_bound_before_the_loop()` |
+| `test_verify_reports_a_failed_law` | function | `tests/test_kernel.py:65` | `def test_verify_reports_a_failed_law()` |
+| `_lake` | function | `tests/test_lean_build.py:12` | `def _lake()` |
+| `test_lean_library_builds` | function | `tests/test_lean_build.py:21` | `def test_lean_library_builds()` |
+| `emit` | function | `tests/test_loops.py:19` | `def emit(source)` |
+| `test_append_break_and_continue_verify_with_the_kernel` | function | `tests/test_loops.py:150` | `def test_append_break_and_continue_verify_with_the_kernel()` |
+| `test_append_in_an_expression_is_rejected` | function | `tests/test_loops.py:143` | `def test_append_in_an_expression_is_rejected()` |
+| `test_append_is_a_local_rebinding` | function | `tests/test_loops.py:119` | `def test_append_is_a_local_rebinding()` |
+| `test_append_on_an_aliased_list_is_rejected` | function | `tests/test_loops.py:131` | `def test_append_on_an_aliased_list_is_rejected()` |
+| `test_append_while_iterating_the_same_list_is_rejected` | function | `tests/test_loops.py:137` | `def test_append_while_iterating_the_same_list_is_rejected()` |
+| `test_break_exits_the_for_with_its_state` | function | `tests/test_loops.py:108` | `def test_break_exits_the_for_with_its_state()` |
+| `test_break_exits_the_while_with_its_state` | function | `tests/test_loops.py:96` | `def test_break_exits_the_while_with_its_state()` |
+| `test_break_in_an_unrolled_loop_skips_later_iterations` | function | `tests/test_loops.py:114` | `def test_break_in_an_unrolled_loop_skips_later_iterations()` |
+| `test_continue_reenters_the_while_test` | function | `tests/test_loops.py:102` | `def test_continue_reenters_the_while_test()` |
+| `test_for_else_is_rejected` | function | `tests/test_loops.py:67` | `def test_for_else_is_rejected()` |
+| `test_for_over_a_dynamic_iterable_recurses_structurally` | function | `tests/test_loops.py:43` | `def test_for_over_a_dynamic_iterable_recurses_structurally()` |
+| `test_for_over_a_list_literal_unrolls` | function | `tests/test_loops.py:25` | `def test_for_over_a_list_literal_unrolls()` |
+| `test_for_over_a_tuple_literal_unrolls` | function | `tests/test_loops.py:31` | `def test_for_over_a_tuple_literal_unrolls()` |
+| `test_for_over_range_unrolls` | function | `tests/test_loops.py:37` | `def test_for_over_range_unrolls()` |
+| `test_list_comprehension_verifies_with_the_kernel` | function | `tests/test_loops.py:172` | `def test_list_comprehension_verifies_with_the_kernel()` |
+| `test_nested_loops_are_rejected` | function | `tests/test_loops.py:55` | `def test_nested_loops_are_rejected()` |
+| `test_range_over_the_unroll_cap_is_rejected` | function | `tests/test_loops.py:61` | `def test_range_over_the_unroll_cap_is_rejected()` |
+| `test_return_inside_a_loop_body_emits` | function | `tests/test_loops.py:50` | `def test_return_inside_a_loop_body_emits()` |
+| `test_while_else_is_rejected` | function | `tests/test_loops.py:89` | `def test_while_else_is_rejected()` |
+| `test_while_emits_a_fuel_recursor` | function | `tests/test_loops.py:75` | `def test_while_emits_a_fuel_recursor()` |
+| `test_while_state_must_be_bound_before_the_loop` | function | `tests/test_loops.py:83` | `def test_while_state_must_be_bound_before_the_loop()` |
 | `test_run_tool_executes_code_mode` | function | `tests/test_mcp.py:13` | `def test_run_tool_executes_code_mode()` |
 | `test_run_tool_reports_sandbox_violation` | function | `tests/test_mcp.py:26` | `def test_run_tool_reports_sandbox_violation()` |
 | `test_single_run_tool` | function | `tests/test_mcp.py:7` | `def test_single_run_tool()` |
@@ -19,13 +43,14 @@ Previous: [SYMBOLS.md](SYMBOLS.md)
 | `test_tests_are_not_candidates` | function | `tests/test_mine.py:32` | `def test_tests_are_not_candidates()` |
 | `test_forward_call_orders_definitions` | function | `tests/test_nested.py:38` | `def test_forward_call_orders_definitions()` |
 | `test_nested_function_verifies` | function | `tests/test_nested.py:31` | `def test_nested_function_verifies()` |
-| `test_attribute_mutation_outside_init_rejected` | function | `tests/test_objects.py:145` | `def test_attribute_mutation_outside_init_rejected()` |
-| `test_attribute_read_translates` | function | `tests/test_objects.py:160` | `def test_attribute_read_translates()` |
+| `test_attribute_mutation_in_method_rebinds_locally` | function | `tests/test_objects.py:146` | `def test_attribute_mutation_in_method_rebinds_locally()` |
+| `test_attribute_read_translates` | function | `tests/test_objects.py:162` | `def test_attribute_read_translates()` |
 | `test_class_translates_to_method_functions` | function | `tests/test_objects.py:98` | `def test_class_translates_to_method_functions()` |
-| `test_constructor_and_method_dispatch_emit` | function | `tests/test_objects.py:122` | `def test_constructor_and_method_dispatch_emit()` |
-| `test_object_laws_verify` | function | `tests/test_objects.py:197` | `def test_object_laws_verify()` |
-| `test_path_call_and_division_translate` | function | `tests/test_objects.py:168` | `def test_path_call_and_division_translate()` |
-| `test_with_translates` | function | `tests/test_objects.py:175` | `def test_with_translates()` |
+| `test_constructor_and_method_dispatch_emit` | function | `tests/test_objects.py:123` | `def test_constructor_and_method_dispatch_emit()` |
+| `test_object_laws_verify` | function | `tests/test_objects.py:199` | `def test_object_laws_verify()` |
+| `test_path_call_and_division_translate` | function | `tests/test_objects.py:170` | `def test_path_call_and_division_translate()` |
+| `test_property_static_and_class_methods_verify` | function | `tests/test_objects.py:218` | `def test_property_static_and_class_methods_verify()` |
+| `test_with_translates` | function | `tests/test_objects.py:177` | `def test_with_translates()` |
 | `_FakeConfig` | class | `tests/test_plugin.py:31` | `class _FakeConfig` |
 | `_FakeItem` | class | `tests/test_plugin.py:46` | `class _FakeItem` |
 | `_FakeReport` | class | `tests/test_plugin.py:41` | `class _FakeReport` |
@@ -73,6 +98,8 @@ Previous: [SYMBOLS.md](SYMBOLS.md)
 | `test_attack_13_native_decide_at_kernel_level` | function | `tests/test_redteam.py:88` | `def test_attack_13_native_decide_at_kernel_level()` |
 | `test_attack_14_new_axiom_at_kernel_level` | function | `tests/test_redteam.py:96` | `def test_attack_14_new_axiom_at_kernel_level()` |
 | `_write` | function | `tests/test_resolve.py:20` | `def _write(path, text)` |
+| `test_closure_skips_annotation_only_references` | function | `tests/test_resolve.py:130` | `def test_closure_skips_annotation_only_references(tmp_path)` |
+| `test_closure_skips_isinstance_class_argument` | function | `tests/test_resolve.py:142` | `def test_closure_skips_isinstance_class_argument(tmp_path)` |
 | `test_find_module_missing` | function | `tests/test_resolve.py:62` | `def test_find_module_missing(tmp_path)` |
 | `test_find_module_prefers_origin_tree` | function | `tests/test_resolve.py:50` | `def test_find_module_prefers_origin_tree(tmp_path)` |
 | `test_find_module_supports_packages` | function | `tests/test_resolve.py:56` | `def test_find_module_supports_packages(tmp_path)` |
@@ -96,4 +123,7 @@ Previous: [SYMBOLS.md](SYMBOLS.md)
 | `test_user_exception_is_reported` | function | `tests/test_sandbox.py:27` | `def test_user_exception_is_reported()` |
 | `test_fstring_law_verifies_for_a_string` | function | `tests/test_strings.py:26` | `def test_fstring_law_verifies_for_a_string()` |
 | `test_fstring_law_verifies_for_an_int` | function | `tests/test_strings.py:18` | `def test_fstring_law_verifies_for_an_int()` |
+| `test_str_startswith_verifies` | function | `tests/test_strings.py:42` | `def test_str_startswith_verifies()` |
+| `test_str_strip_lower_chain_verifies` | function | `tests/test_strings.py:34` | `def test_str_strip_lower_chain_verifies()` |
+| `test_str_upper_endswith_verifies` | function | `tests/test_strings.py:51` | `def test_str_upper_endswith_verifies()` |
 

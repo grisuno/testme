@@ -517,6 +517,45 @@ def trueDiv : Value → Value → Value
     | some a, some b => pathOf (String.ofList (pathJoinText a.toList b.toList))
     | _, _ => none
 
+/-- Python `d.get(k, default)` over the modeled dict. -/
+def dictGetOr : List Value → Value → Value → Value
+  | [], _, default => default
+  | k :: v :: rest, key, default => if Value.beq k key then v else dictGetOr rest key default
+  | _, _, default => default
+
+/-- Leading whitespace trimmed. -/
+def stripLeftChars : List Char → List Char
+  | c :: rest => if c.isWhitespace then stripLeftChars rest else c :: rest
+  | [] => []
+
+/-- Trailing whitespace trimmed. -/
+def stripRightChars (cs : List Char) : List Char := (stripLeftChars cs.reverse).reverse
+
+/-- Python `s.strip()`. -/
+def strStrip : Value → Outcome
+  | str cs => .ok (str (stripRightChars (stripLeftChars cs)))
+  | _ => .exc (.typeError "strip() expects a string")
+
+/-- Python `s.lower()`. -/
+def strLower : Value → Outcome
+  | str cs => .ok (str (cs.map Char.toLower))
+  | _ => .exc (.typeError "lower() expects a string")
+
+/-- Python `s.upper()`. -/
+def strUpper : Value → Outcome
+  | str cs => .ok (str (cs.map Char.toUpper))
+  | _ => .exc (.typeError "upper() expects a string")
+
+/-- Python `s.startswith(prefix)`. -/
+def strStartsWith : Value → Value → Outcome
+  | str cs, str pre => .ok (bool (pre.isPrefixOf cs))
+  | _, _ => .exc (.typeError "startswith() expects strings")
+
+/-- Python `s.endswith(suffix)`. -/
+def strEndsWith : Value → Value → Outcome
+  | str cs, str suffix => .ok (bool (suffix.reverse.isPrefixOf cs.reverse))
+  | _, _ => .exc (.typeError "endswith() expects strings")
+
 /-- Python attribute read: for a `Path` the path property, else the
 field, else `none` as the documented default. -/
 def getAttr (v : Value) (name : String) : Value :=
@@ -568,5 +607,66 @@ def forLoop (items : List Value) (body : Value → Outcome) : Outcome :=
     | .ok _ => forLoop rest body
     | .exc e => .exc e
     | .exhausted => .exhausted
+
+namespace Value
+
+/-- Truthiness as a boolean value (Python `bool`). -/
+def truthyOf (v : Value) : Value := bool (truthy v)
+
+/-- Python `float` over the modeled scalars; other kinds answer `none`
+(the documented default, like item assignment). -/
+def floatOf : Value → Value
+  | int n => mkFloat n 0
+  | float m e => mkFloat m e
+  | bool b => mkFloat (if b then 1 else 0) 0
+  | _ => none
+
+/-- The larger of two integer values (Python `max` over the modeled ints). -/
+def intMax : Value → Value → Value
+  | int a, int b => int (if a <= b then b else a)
+  | a, b => if truthy a then a else b
+
+/-- The smaller of two integer values (Python `min` over the modeled ints). -/
+def intMin : Value → Value → Value
+  | int a, int b => int (if a <= b then a else b)
+  | a, b => if truthy a then b else a
+
+
+/-- Iteration order of a value in a comprehension (dict yields keys). -/
+def dictKeys : List Value → List Value
+  | k :: _v :: rest => k :: dictKeys rest
+  | _ => []
+
+/-- Iteration order of a value in a comprehension. -/
+def iterList : Value → List Value
+  | .list xs => xs
+  | .tuple xs => xs
+  | .fset xs => xs
+  | .str cs => cs.map (fun c => Value.str [c])
+  | .dict kvs => dictKeys kvs
+  | _ => []
+
+/-- Map over a list, keeping every result (comprehension body). -/
+def compMap (f : Value → Value) : List Value → List Value
+  | [] => []
+  | x :: xs => f x :: compMap f xs
+
+/-- Concatenate the results of `f` over a list (nested generators). -/
+def compFlatMap (f : Value → List Value) : List Value → List Value
+  | [] => []
+  | x :: xs => f x ++ compFlatMap f xs
+
+/-- Keep the items satisfying `p` (`if` clauses of a comprehension). -/
+def compFilter (p : Value → Bool) : List Value → List Value
+  | [] => []
+  | x :: xs => if p x then x :: compFilter p xs else compFilter p xs
+
+/-- Flatten a list of `(key, value)` tuples into the dict pair layout. -/
+def pairsToKvs : List Value → List Value
+  | [] => []
+  | .tuple [k, v] :: rest => k :: v :: pairsToKvs rest
+  | _ :: rest => pairsToKvs rest
+
+end Value
 
 end Testme

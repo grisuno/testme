@@ -1,7 +1,7 @@
 [
   {
-    "community_a": 0,
-    "community_b": 1,
+    "community_a": 1,
+    "community_b": 0,
     "connection_type": "depends_on",
     "explanation": "Extracted import edge crosses communities: src/testme/api.py imports src/testme/kernel.py.",
     "strength": 0.9,
@@ -9,7 +9,7 @@
   },
   {
     "community_a": 2,
-    "community_b": 0,
+    "community_b": 1,
     "connection_type": "depends_on",
     "explanation": "Extracted import edge crosses communities: src/testme/sandbox.py imports src/testme/api.py.",
     "strength": 0.9,
@@ -17,7 +17,7 @@
   },
   {
     "community_a": 2,
-    "community_b": 0,
+    "community_b": 1,
     "connection_type": "bridges",
     "explanation": "Inferred cross-community bridge: scripts/release_gate.py reaches tests/test_badge.py in 5 hops.",
     "strength": 0.5,
@@ -25,7 +25,15 @@
   },
   {
     "community_a": 2,
-    "community_b": 1,
+    "community_b": 0,
+    "connection_type": "bridges",
+    "explanation": "Inferred cross-community bridge: scripts/release_gate.py reaches tests/test_comprehensions.py in 5 hops.",
+    "strength": 0.5,
+    "confidence": "INFERRED"
+  },
+  {
+    "community_a": 2,
+    "community_b": 0,
     "connection_type": "bridges",
     "explanation": "Inferred cross-community bridge: scripts/release_gate.py reaches tests/test_examples.py in 5 hops.",
     "strength": 0.5,
@@ -33,7 +41,7 @@
   },
   {
     "community_a": 2,
-    "community_b": 1,
+    "community_b": 0,
     "connection_type": "bridges",
     "explanation": "Inferred cross-community bridge: scripts/release_gate.py reaches tests/test_exceptions.py in 5 hops.",
     "strength": 0.5,
@@ -41,25 +49,17 @@
   },
   {
     "community_a": 2,
-    "community_b": 1,
+    "community_b": 0,
     "connection_type": "bridges",
     "explanation": "Inferred cross-community bridge: scripts/release_gate.py reaches tests/test_floats.py in 5 hops.",
     "strength": 0.5,
     "confidence": "INFERRED"
   },
   {
-    "community_a": 2,
-    "community_b": 1,
-    "connection_type": "bridges",
-    "explanation": "Inferred cross-community bridge: scripts/release_gate.py reaches tests/test_grounding.py in 5 hops.",
-    "strength": 0.5,
-    "confidence": "INFERRED"
-  },
-  {
     "community_a": 0,
     "community_b": 3,
     "connection_type": "shares_context",
-    "explanation": "Inferred shared context (language py and layer testing) with no import path between community 0 (src/testme: __init__) and community 3 (src/testme: law).",
+    "explanation": "Inferred shared context (language py and layer testing) with no import path between community 0 (src/testme: kernel) and community 3 (src/testme: law).",
     "strength": 0.5,
     "confidence": "INFERRED"
   },
@@ -67,7 +67,7 @@
     "community_a": 0,
     "community_b": 4,
     "connection_type": "shares_context",
-    "explanation": "Inferred shared context (language py and layer testing) with no import path between community 0 (src/testme: __init__) and community 4 (orphans).",
+    "explanation": "Inferred shared context (language py and layer testing) with no import path between community 0 (src/testme: kernel) and community 4 (orphans).",
     "strength": 0.5,
     "confidence": "INFERRED"
   },
@@ -75,7 +75,7 @@
     "community_a": 1,
     "community_b": 3,
     "connection_type": "shares_context",
-    "explanation": "Inferred shared context (language py and layer testing) with no import path between community 1 (src/testme: kernel) and community 3 (src/testme: law).",
+    "explanation": "Inferred shared context (language py and layer testing) with no import path between community 1 (src/testme: __init__) and community 3 (src/testme: law).",
     "strength": 0.5,
     "confidence": "INFERRED"
   },
@@ -83,7 +83,7 @@
     "community_a": 1,
     "community_b": 4,
     "connection_type": "shares_context",
-    "explanation": "Inferred shared context (language py and layer testing) with no import path between community 1 (src/testme: kernel) and community 4 (orphans).",
+    "explanation": "Inferred shared context (language py and layer testing) with no import path between community 1 (src/testme: __init__) and community 4 (orphans).",
     "strength": 0.5,
     "confidence": "INFERRED"
   },

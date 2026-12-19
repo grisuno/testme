@@ -290,23 +290,10 @@ def _law_closure(text: str, law: Law, origin: _Path | None = None) -> str | None
             return None
         from testme import resolve
 
-        imports = resolve.import_table(tree, origin)
-        resolved: set[tuple[str, str]] = set()
-        for name in remote:
-            imported = imports.get(name)
-            if imported is None:
-                return None
-            path = resolve.find_module(imported.module, origin)
-            if path is None:
-                return None
-            key = (str(path), imported.attribute or imported.local)
-            if key in resolved:
-                continue
-            resolved.add(key)
-            source = resolve.function_source(path, imported.attribute or imported.local)
-            if source is None:
-                return None
-            chunks.extend(source)
+        source = resolve.closure_sources(origin, remote)
+        if source is None:
+            return None
+        chunks.extend(source)
     selected: set[str] = set()
     stack = [name for name in roots if name in definitions]
     while stack:

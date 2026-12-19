@@ -7,6 +7,8 @@ from typing import Any
 from testme.api import Diagnostic, Location, TranslationResult
 
 BUILTIN_CLASSES = frozenset({"Path"})
+MAX_UNPACK = 4
+MAX_COMP_GENERATORS = 2
 
 IGNORED_IMPORT_ROOTS = frozenset({"testme", "json", "pathlib"})
 
@@ -36,6 +38,7 @@ PURE_BUILTINS = frozenset(
         "divmod",
         "enumerate",
         "filter",
+        "float",
         "frozenset",
         "int",
         "isinstance",
@@ -129,8 +132,6 @@ FORBIDDEN_NODES: tuple[tuple[type[ast.AST], str, str], ...] = (
     (ast.Lambda, "TM1001", "lambdas are not supported in v1"),
     (ast.Match, "TM1001", "match statements are not supported"),
     (ast.Delete, "TM1002", "deletion mutates state"),
-    (ast.SetComp, "TM1001", "comprehensions are not supported yet"),
-    (ast.DictComp, "TM1001", "comprehensions are not supported yet"),
     (ast.NamedExpr, "TM1001", "assignment expressions are not supported"),
     (ast.Starred, "TM1001", "starred arguments are not supported"),
 )
@@ -232,7 +233,7 @@ def _check_function(node: ast.FunctionDef, defined: set[str], filename: str,
     body_nodes = [child for statement in node.body for child in ast.walk(statement)]
 
     diagnostics.extend(_check_local_mutation(node, filename))
-    diagnostics.extend(_check_local_imports(node, filename))
+    diagnostics.extend(_check_local_imports(node, filename, defined))
 
     for child in body_nodes:
         if isinstance(child, (ast.FunctionDef, ast.Lambda)) and child is not node:
@@ -244,7 +245,7 @@ def _check_function(node: ast.FunctionDef, defined: set[str], filename: str,
                 diagnostics.append(_diagnostic(filename, child, code, message))
         if isinstance(child, ast.Call):
             diagnostics.extend(_check_call(child, defined, local_names, filename, methods))
-        if isinstance(child, ast.Attribute) and child.attr.startswith("_"):
+        if isinstance(child, ast.Attribute) and child.attr.startswith("__") and not child.attr.endswith("__"):
             diagnostics.append(
                 _diagnostic(filename, child, "TM1002", "private or dunder attribute access is not allowed")
             )
@@ -262,13 +263,26 @@ def _check_function(node: ast.FunctionDef, defined: set[str], filename: str,
                     local_names.add(target.id)
                 elif isinstance(target, ast.Attribute) and isinstance(target.value, ast.Name):
                     local_names.add(target.value.id)
+                elif isinstance(target, (ast.Tuple, ast.List)) and all(
+                    isinstance(element, ast.Name) for element in target.elts
+                ):
+                    local_names.update(element.id for element in target.elts)
+                    if len(target.elts) > MAX_UNPACK:
+                        diagnostics.append(
+                            _diagnostic(
+                                filename,
+                                target,
+                                "TM1001",
+                                f"unpacking more than {MAX_UNPACK} names is not supported",
+                            )
+                        )
                 elif isinstance(target, (ast.Tuple, ast.List)):
                     diagnostics.append(
                         _diagnostic(
                             filename,
                             target,
                             "TM1001",
-                            "tuple unpacking assignment is not supported yet",
+                            "only plain names can be unpacked",
                             hint="unpack explicitly: first = call(); a = first[0]; b = first[1]",
                         )
                     )
@@ -286,12 +300,16 @@ def _check_function(node: ast.FunctionDef, defined: set[str], filename: str,
     return diagnostics
 
 
-def _check_local_imports(node: ast.FunctionDef, filename: str) -> list[Diagnostic]:
-    """Reject a local import whose names are used by the function.
+def _check_local_imports(
+    node: ast.FunctionDef, filename: str, defined: set[str]
+) -> list[Diagnostic]:
+    """Reject a local import whose names are used and not defined here.
 
     An unused local import has no effect on the pure semantics, so it is
-    dropped; a used one would need the imported module in the model and is
-    rejected instead of being treated as a no-op.
+    dropped. So is an import of a name the translation already defines (the
+    closure carries that function's source under the same name): the alias
+    is the identity. Anything else would need the imported module in the
+    model and is rejected.
     """
     imported: set[str] = set()
     for child in ast.walk(node):
@@ -303,7 +321,18 @@ def _check_local_imports(node: ast.FunctionDef, filename: str) -> list[Diagnosti
         for child in ast.walk(node)
         if isinstance(child, ast.Name) and isinstance(child.ctx, ast.Load)
     }
-    used = sorted(imported & loaded)
+    assigned = {
+        target.id
+        for child in ast.walk(node)
+        if isinstance(child, (ast.Assign, ast.AugAssign, ast.AnnAssign, ast.For))
+        for target in (
+            child.targets if isinstance(child, ast.Assign)
+            else [child.target] if not isinstance(child, ast.For)
+            else [child.target]
+        )
+        if isinstance(target, ast.Name)
+    }
+    used = sorted(imported & loaded - (defined - assigned))
     if not used:
         return []
     return [
@@ -507,6 +536,32 @@ def _expr(node: ast.expr) -> dict[str, Any]:
         }
     if isinstance(node, ast.List):
         return {"k": "list", "items": [_expr(item) for item in node.elts]}
+    if isinstance(node, (ast.ListComp, ast.SetComp, ast.GeneratorExp, ast.DictComp)):
+        clauses = []
+        for generator in node.generators:
+            if generator.is_async:
+                raise _Unsupported("async comprehensions are not supported")
+            if isinstance(generator.target, ast.Name):
+                targets = [generator.target.id]
+            elif isinstance(generator.target, ast.Tuple) and all(
+                isinstance(element, ast.Name) for element in generator.target.elts
+            ):
+                targets = [element.id for element in generator.target.elts]
+            else:
+                raise _Unsupported("only plain names can be comprehension targets")
+            clauses.append(
+                {
+                    "targets": targets,
+                    "iter": _expr(generator.iter),
+                    "ifs": [_expr(test) for test in generator.ifs],
+                }
+            )
+        if len(clauses) > MAX_COMP_GENERATORS:
+            raise _Unsupported(f"more than {MAX_COMP_GENERATORS} comprehension generators is not supported")
+        if isinstance(node, ast.DictComp):
+            return {"k": "dictcomp", "key": _expr(node.key), "value": _expr(node.value), "clauses": clauses}
+        kind = {ast.ListComp: "listcomp", ast.SetComp: "setcomp", ast.GeneratorExp: "genexp"}[type(node)]
+        return {"k": kind, "elt": _expr(node.elt), "clauses": clauses}
     if isinstance(node, ast.Tuple):
         return {"k": "tuple", "items": [_expr(item) for item in node.elts]}
     if isinstance(node, ast.Set):
@@ -574,6 +629,13 @@ def _statement(node: ast.stmt) -> dict[str, Any] | None:
                 "attr": target.attr,
                 "value": _expr(node.value),
             }
+        if isinstance(target, (ast.Tuple, ast.List)):
+            names: list[str] = []
+            for element in target.elts:
+                if not isinstance(element, ast.Name):
+                    raise _Unsupported("only plain names can be unpacked")
+                names.append(element.id)
+            return {"k": "unpack", "names": names, "value": _expr(node.value)}
         if not isinstance(target, ast.Name):
             raise _Unsupported("only simple name assignment is supported")
         return {"k": "let", "name": target.id, "value": _expr(node.value)}
@@ -764,7 +826,7 @@ class _HoistFirstListComp(ast.NodeTransformer):
             return node
         generator = node.generators[0]
         if len(node.generators) != 1:
-            raise _Unsupported("only single-generator comprehensions are supported")
+            return node
         if not isinstance(generator.target, ast.Name):
             raise _Unsupported("only simple comprehension targets are supported")
         if generator.is_async:
@@ -1039,7 +1101,7 @@ def _hoist_nested_functions(
                 _diagnostic(filename, child, "TM1002", "nested functions can only be called")
             )
 
-    for child, _, ancestors in entries:
+    for child, hoisted_name, ancestors in reversed(entries):
         bound = _argument_names(child) | _stored_names(child)
         loads = {
             node.id
@@ -1049,16 +1111,56 @@ def _hoist_nested_functions(
         captured: set[str] = set()
         for ancestor in ancestors:
             captured |= (loads - bound) & (_argument_names(ancestor) | _stored_names(ancestor))
-        if captured:
+        if not captured:
+            continue
+        names = sorted(captured)
+        if set(names) & bound:
             diagnostics.append(
                 _diagnostic(
                     filename,
                     child,
                     "TM1001",
-                    f"nested function captures enclosing locals: {', '.join(sorted(captured))}",
-                    hint="pass the value as a parameter instead",
+                    f"captured names shadow parameters of {child.name}: {', '.join(names)}",
+                    hint="rename the parameter or the enclosing local",
                 )
             )
+            continue
+        if (
+            child.args.posonlyargs
+            or child.args.kwonlyargs
+            or child.args.defaults
+            or child.args.kw_defaults
+        ):
+            diagnostics.append(
+                _diagnostic(
+                    filename,
+                    child,
+                    "TM1001",
+                    "nested functions with defaults cannot capture enclosing locals",
+                    hint="pass the value as an explicit parameter",
+                )
+            )
+            continue
+        calls = [
+            node
+            for node in ast.walk(root)
+            if isinstance(node, ast.Call)
+            and isinstance(node.func, ast.Name)
+            and node.func.id == hoisted_name
+        ]
+        if any(call.keywords for call in calls):
+            diagnostics.append(
+                _diagnostic(
+                    filename,
+                    child,
+                    "TM1001",
+                    "calls to a lifted nested function cannot use keyword arguments",
+                )
+            )
+            continue
+        for call in calls:
+            call.args = [ast.Name(id=name, ctx=ast.Load()) for name in names] + call.args
+        child.args.args = [ast.arg(arg=name) for name in names] + child.args.args
 
     if diagnostics:
         return [], diagnostics
@@ -1111,31 +1213,39 @@ def translate_source(source: str, module: str = "<string>", filename: str | None
             functions.append(node)
         elif isinstance(node, ast.ClassDef):
             methods: list[dict[str, str]] = []
+            attributes: list[dict[str, Any]] = []
             for statement in node.body:
+                if isinstance(statement, ast.Assign) and len(statement.targets) == 1 and isinstance(statement.targets[0], ast.Name):
+                    try:
+                        attributes.append({"name": statement.targets[0].id, "value": _expr(statement.value)})
+                    except _Unsupported as exc:
+                        diagnostics.append(_diagnostic(name, statement, "TM1004", f"{statement.targets[0].id}: {exc}"))
+                    continue
+                if isinstance(statement, ast.AnnAssign) and isinstance(statement.target, ast.Name):
+                    if statement.value is not None:
+                        try:
+                            attributes.append({"name": statement.target.id, "value": _expr(statement.value)})
+                        except _Unsupported as exc:
+                            diagnostics.append(_diagnostic(name, statement, "TM1004", f"{statement.target.id}: {exc}"))
+                    continue
                 if isinstance(statement, ast.FunctionDef):
                     method_name = f"{node.name}.{statement.name}"
-                    methods.append({"name": statement.name, "function": method_name})
+                    kinds = {
+                        decorator.id
+                        for decorator in statement.decorator_list
+                        if isinstance(decorator, ast.Name)
+                        and decorator.id in ("property", "staticmethod", "classmethod")
+                    }
+                    if kinds:
+                        statement.decorator_list = [
+                            decorator
+                            for decorator in statement.decorator_list
+                            if not (isinstance(decorator, ast.Name) and decorator.id in kinds)
+                        ]
+                    kind = kinds.pop() if kinds else "method"
+                    methods.append({"name": statement.name, "function": method_name, "kind": kind})
                     statement.name = method_name
                     functions.append(statement)
-                    if not method_name.endswith(".__init__"):
-                        for child in ast.walk(statement):
-                            targets = (
-                                child.targets
-                                if isinstance(child, ast.Assign)
-                                else [child.target]
-                                if isinstance(child, (ast.AugAssign, ast.AnnAssign))
-                                else []
-                            )
-                            if any(isinstance(t, ast.Attribute) for t in targets):
-                                diagnostics.append(
-                                    _diagnostic(
-                                        name,
-                                        child,
-                                        "TM1002",
-                                        "attribute mutation outside __init__ is not pure",
-                                        hint="return a new object instead",
-                                    )
-                                )
                 elif isinstance(statement, (ast.Pass, ast.Expr)) and (
                     isinstance(statement, ast.Pass)
                     or isinstance(statement.value, ast.Constant)
@@ -1150,7 +1260,7 @@ def translate_source(source: str, module: str = "<string>", filename: str | None
                             f"unsupported class body construct: {type(statement).__name__}",
                         )
                     )
-            classes[node.name] = methods
+            classes[node.name] = {"methods": methods, "attributes": attributes}
         elif isinstance(node, ast.Expr) and isinstance(node.value, ast.Constant):
             continue
         elif (
@@ -1185,8 +1295,13 @@ def translate_source(source: str, module: str = "<string>", filename: str | None
         hoisted.extend(nested)
     functions.extend(hoisted)
 
-    defined = {function.name for function in functions} | set(classes) | BUILTIN_CLASSES
-    methods = {method["name"] for entries in classes.values() for method in entries}
+    defined = (
+        {function.name for function in functions}
+        | set(classes)
+        | {assignment["name"] for assignment in assignments}
+        | BUILTIN_CLASSES
+    )
+    methods = {method["name"] for entries in classes.values() for method in entries["methods"]}
     for function in functions:
         diagnostics.extend(_check_function(function, defined, name, methods))
 
@@ -1233,7 +1348,8 @@ def translate_source(source: str, module: str = "<string>", filename: str | None
         "functions": translated,
         "assignments": assignments,
         "classes": [
-            {"name": cls_name, "methods": entries} for cls_name, entries in classes.items()
+            {"name": cls_name, "methods": entries["methods"], "attributes": entries["attributes"]}
+            for cls_name, entries in classes.items()
         ],
     }
     return TranslationResult(

@@ -41,12 +41,15 @@ def test_reject_nested_item_mutation():
 def test_class_with_only_pass_translates():
     result = api.translate("class C:\n    pass\n")
     assert result.ok, result.diagnostics
-    assert result.tir["classes"] == [{"name": "C", "methods": []}]
+    assert result.tir["classes"] == [{"name": "C", "methods": [], "attributes": []}]
 
 
-def test_reject_class_level_names():
+def test_class_level_names_translate():
     result = api.translate("class C:\n    x = 1\n")
-    assert not result.ok
+    assert result.ok, result.diagnostics
+    attribute = result.tir["classes"][0]["attributes"][0]
+    assert attribute["name"] == "x"
+    assert attribute["value"]["value"] == 1
 
 
 def test_reject_syntax_error():
@@ -145,15 +148,12 @@ def test_comprehension_target_does_not_leak():
     assert loop["target"] == "_comp0_x"
 
 
-def test_reject_multi_generator_comprehension():
+def test_multi_generator_comprehension_translates():
     result = api.translate("def f(xs, ys):\n    return [(x, y) for x in xs for y in ys]\n")
-    assert not result.ok
-    assert any(d.code == "TM1004" for d in result.diagnostics)
-
-
-def test_reject_multi_generator_expression():
-    result = api.translate("def f(xs, ys):\n    return sum(x + y for x in xs for y in ys)\n")
-    assert not result.ok
+    assert result.ok, result.diagnostics
+    value = result.tir["functions"][0]["body"][0]["value"]
+    assert value["k"] == "listcomp"
+    assert len(value["clauses"]) == 2
 
 
 def test_translate_fills_default_arguments():
@@ -270,12 +270,20 @@ def test_hoist_nested_function():
     assert names == ["outer", "outer__biggest"]
 
 
-def test_reject_nested_function_capture():
+def test_nested_function_capture_is_lifted():
     result = api.translate(
         "def outer(x):\n    def inner():\n        return x\n    return inner()\n"
     )
-    assert not result.ok
-    assert any(d.code == "TM1001" and "captures" in d.message for d in result.diagnostics)
+    assert result.ok
+    inner = next(fn for fn in result.tir["functions"] if fn["name"] == "outer__inner")
+    assert [param for param in inner["params"]] == ["x"]
+
+
+def test_nested_function_capture_of_reassigned_local_translates():
+    result = api.translate(
+        "def outer():\n    x = 1\n    def inner():\n        return x\n    x = 2\n    return inner()\n"
+    )
+    assert result.ok, result.diagnostics
 
 
 def test_reject_conditional_nested_function():

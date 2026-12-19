@@ -57,3 +57,44 @@ def test_module_constant_verifies():
     law = api.Law(name="test_within", requires="True", ensures="within(2) == True", proof="rfl")
     result = api.verify(law, proof="rfl", source=source)
     assert result.status == "verified", result.to_json()
+
+
+@needs_lean
+def test_dict_get_with_default_verifies():
+    source = "def f(d):\n    return d.get('a', 0)\n"
+    for ensures in ("f({'a': 5}) == 5", "f({}) == 0"):
+        law = api.Law(name="test_dict_get", requires="True", ensures=ensures, proof="rfl")
+        result = api.verify(law, proof="rfl", source=source)
+        assert result.status == "verified", result.to_json()
+
+
+@needs_lean
+def test_dict_get_without_default_verifies():
+    source = "def f(d):\n    return d.get('a')\n"
+    law = api.Law(name="test_dict_get_one", requires="True", ensures="f({'a': 5}) == 5", proof="rfl")
+    result = api.verify(law, proof="rfl", source=source)
+    assert result.status == "verified", result.to_json()
+
+
+@needs_lean
+def test_tuple_unpacking_from_call_verifies():
+    source = "def pair():\n    return 1, 2\n\n\ndef use():\n    a, b = pair()\n    return a + b\n"
+    law = api.Law(name="test_unpack_call", requires="True", ensures="use() == 3", proof="rfl")
+    result = api.verify(law, proof="rfl", source=source)
+    assert result.status == "verified", result.to_json()
+
+
+@needs_lean
+def test_tuple_unpacking_from_list_verifies():
+    source = "def use(xs):\n    a, b = xs\n    return a\n"
+    law = api.Law(name="test_unpack_list", requires="True", ensures="use([5, 6]) == 5", proof="rfl")
+    result = api.verify(law, proof="rfl", source=source)
+    assert result.status == "verified", result.to_json()
+
+
+@needs_lean
+def test_tuple_swap_verifies():
+    source = "def swap(a, b):\n    a, b = b, a\n    return a\n"
+    law = api.Law(name="test_swap", requires="True", ensures="swap(1, 2) == 2", proof="rfl")
+    result = api.verify(law, proof="rfl", source=source)
+    assert result.status == "verified", result.to_json()

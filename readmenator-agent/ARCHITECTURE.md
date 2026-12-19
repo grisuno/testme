@@ -29,6 +29,7 @@
 - `tests/test_cfront_oracle.py` -> `src/testme/api.py`
 - `tests/test_cfront_oracle.py` -> `src/testme/kernel.py`
 - `tests/test_cli.py` -> `src/testme/cli.py`
+- `tests/test_comprehensions.py` -> `src/testme/kernel.py`
 - `tests/test_emit.py` -> `src/testme/api.py`
 - `tests/test_examples.py` -> `src/testme/kernel.py`
 - `tests/test_exceptions.py` -> `src/testme/kernel.py`
@@ -68,7 +69,7 @@
 - `src/testme/mine/__init__.py` -> __future__, dataclasses, json, pathlib, shutil, subprocess, testme.tir, typing
 - `src/testme/plugin.py` -> __future__, os, pytest, testme
 - `src/testme/propose/__init__.py` -> __future__, ast, dataclasses, difflib, pathlib, testme, typing
-- `src/testme/resolve.py` -> __future__, ast, dataclasses, pathlib, sys
+- `src/testme/resolve.py` -> __future__, ast, dataclasses, pathlib, sys, sysconfig
 - `src/testme/sandbox.py` -> __future__, ast, dataclasses, json, os, pathlib, resource, subprocess, sys, tempfile, testme, typing
 - `src/testme/tir/__init__.py` -> __future__, ast, copy, typing
 - `tests/test_api.py` -> testme
@@ -76,6 +77,7 @@
 - `tests/test_cfront.py` -> pytest, testme.emit
 - `tests/test_cfront_oracle.py` -> pytest, shutil, subprocess, testme.emit
 - `tests/test_cli.py` -> json, testme
+- `tests/test_comprehensions.py` -> __future__, pathlib, pytest, testme
 - `tests/test_determinism.py` -> pytest, testme
 - `tests/test_emit.py` -> testme.emit
 - `tests/test_examples.py` -> pathlib, pytest, testme

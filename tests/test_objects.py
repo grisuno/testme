@@ -111,9 +111,10 @@ class Counter:
     assert result.tir["classes"] == [
         {
             "name": "Counter",
+            "attributes": [],
             "methods": [
-                {"name": "__init__", "function": "Counter.__init__"},
-                {"name": "value", "function": "Counter.value"},
+                {"name": "__init__", "function": "Counter.__init__", "kind": "method"},
+                {"name": "value", "function": "Counter.value", "kind": "method"},
             ],
         }
     ]
@@ -142,7 +143,7 @@ def read(x):
     assert '.attributeError "value"' in emitted.lean
 
 
-def test_attribute_mutation_outside_init_rejected():
+def test_attribute_mutation_in_method_rebinds_locally():
     source = """
 class Counter:
     def __init__(self):
@@ -153,8 +154,9 @@ class Counter:
         return self.count
 """
     result = api.translate(source)
-    assert not result.ok
-    assert any("attribute mutation outside __init__" in d.message for d in result.diagnostics)
+    assert result.ok
+    bump = next(fn for fn in result.tir["functions"] if fn["name"] == "Counter.bump")
+    assert any(stmt.get("k") == "setattr" for stmt in bump["body"])
 
 
 def test_attribute_read_translates():
@@ -210,3 +212,28 @@ def test_object_laws_verify():
         law = api.Law(name=name, requires="True", ensures=ensures, proof="rfl")
         result = api.verify(law, proof="rfl", source=OBJECTS_SOURCE)
         assert result.status == "verified", (ensures, result.to_json())
+
+
+@needs_lean
+def test_property_static_and_class_methods_verify():
+    source = (
+        "class Circle:\n"
+        "    scale: int = 2\n\n"
+        "    def __init__(self, radius: int) -> None:\n"
+        "        self.radius = radius\n\n"
+        "    @property\n"
+        "    def area(self) -> int:\n"
+        "        return self.radius * self.radius * self.scale\n\n"
+        "    @staticmethod\n"
+        "    def unit() -> int:\n"
+        "        return 1\n\n"
+        "    @classmethod\n"
+        "    def default_area(cls) -> int:\n"
+        "        return Circle(3).area\n\n\n"
+        "def report(radius):\n"
+        "    circle = Circle(radius)\n"
+        "    return circle.area + Circle.unit() + Circle.default_area()\n"
+    )
+    law = api.Law(name="test_report", requires="True", ensures="report(2) == 8 + 1 + 18", proof="rfl")
+    result = api.verify(law, proof="rfl", source=source)
+    assert result.status == "verified", result.to_json()

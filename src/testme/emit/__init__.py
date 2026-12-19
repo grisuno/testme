@@ -110,26 +110,47 @@ PATH_METHODS = {
     for name in PATH_METHOD_NAMES
 }
 
+STR_METHODS = {
+    "lower": "strLower",
+    "upper": "strUpper",
+    "strip": "strStrip",
+    "startswith": "strStartsWith",
+    "endswith": "strEndsWith",
+}
+
 
 def _method_dispatch(tir: dict, target: str, name: str, args: list[str]) -> str:
     """The runtime dispatch of a method call by the receiver's class."""
     classes = tir.get("classes") or []
     receivers = [
-        (entry["name"], _prefix_name(tir, method["function"]))
+        (entry["name"], _prefix_name(tir, method["function"]), method.get("kind", "method"))
         for entry in classes
         for method in entry["methods"]
         if method["name"] == name
     ]
     path_fn = PATH_METHODS.get(name)
-    if not receivers and path_fn is None:
+    str_fn = STR_METHODS.get(name)
+    dict_get = name == "get" and len(args) in (1, 2)
+    if not receivers and path_fn is None and str_fn is None and not dict_get:
         raise _Unsupported(f"the method {name!r} is not modeled")
     rendered = (" " + " ".join(args)) if args else ""
-    arms = [
-        f'| .object "{cls}" _ => {function} {target}{rendered}'
-        for cls, function in receivers
-    ]
+    arms = []
+    for cls, function, kind in receivers:
+        if kind == "staticmethod":
+            arms.append(f'| .object "{cls}" _ => {function}{rendered}')
+        elif kind == "classmethod":
+            arms.append(f'| .object "{cls}" _ => {function} (.object "{cls}" []){rendered}')
+        else:
+            arms.append(f'| .object "{cls}" _ => {function} {target}{rendered}')
     if path_fn is not None:
         arms.append(f'| .object "Path" _ => Value.{path_fn} {target}{rendered}')
+    if str_fn is not None:
+        arms.append(f'| .str _ => Value.{str_fn} {target}{rendered}')
+    if dict_get:
+        if len(args) == 1:
+            arms.append(f"| .dict kvs => .ok (Value.dictGet kvs {args[0]})")
+        else:
+            arms.append(f"| .dict kvs => .ok (Value.dictGetOr kvs {args[0]} {args[1]})")
     joined = "\n  ".join(arms)
     return f'(match {target} with\n  {joined}\n  | _ => .exc (.attributeError "{name}"))'
 
@@ -158,7 +179,25 @@ def _expr(node: dict, tir: dict) -> str:
     if k == "var":
         return _name(node["name"])
     if k == "getattr":
-        return f'(Value.getAttr {_expr(node["value"], tir)} "{node["attr"]}")'
+        target = _expr(node["value"], tir)
+        properties = [
+            (entry["name"], _prefix_name(tir, method["function"]))
+            for entry in tir.get("classes") or []
+            for method in entry["methods"]
+            if method["name"] == node["attr"] and method.get("kind") == "property"
+        ]
+        if properties:
+            arms = "\n  ".join(
+                f'| .object "{cls}" _ => (match {function} {target} with\n'
+                f"      | .ok \u00abprop\u00bb => \u00abprop\u00bb\n"
+                f"      | _ => Value.none)"
+                for cls, function in properties
+            )
+            return (
+                f"(match {target} with\n  {arms}\n"
+                f'  | _ => Value.getAttr {target} "{node["attr"]}")'
+            )
+        return f'(Value.getAttr {target} "{node["attr"]}")'
 
     if k == "binop":
         op = BINOPS.get(node["op"])
@@ -229,6 +268,8 @@ def _expr(node: dict, tir: dict) -> str:
         kind = {"list": "list", "tuple": "tuple", "set": "fset"}[k]
         items = ", ".join(_expr(item, tir) for item in node["items"])
         return f"Value.{kind} [{items}]"
+    if k in ("listcomp", "setcomp", "genexp", "dictcomp"):
+        return _comprehension(node, tir)
     if k == "dict":
         pairs: list[str] = []
         for item in node["items"]:
@@ -259,7 +300,51 @@ def _expr(node: dict, tir: dict) -> str:
     raise _Unsupported(f"{k} expressions are not emitted yet")
 
 
+def _comprehension(node: dict, tir: dict) -> str:
+    """Emit a comprehension as nested compFlatMap/compFilter folds."""
+    clauses = node["clauses"]
+    if node["k"] == "dictcomp":
+        body = f"Value.tuple [({_expr(node['key'], tir)}), ({_expr(node['value'], tir)})]"
+    else:
+        body = _expr(node["elt"], tir)
+
+    def build(index: int) -> str:
+        if index >= len(clauses):
+            return f"[{body}]"
+        clause = clauses[index]
+        names = [_name(name) for name in clause["targets"]]
+        conditions = " && ".join(f"Value.truthy ({_expr(cond, tir)})" for cond in clause["ifs"])
+        source = f"(Value.iterList ({_expr(clause['iter'], tir)}))"
+        if len(names) == 1:
+            target = names[0]
+            if conditions:
+                source = f"(Value.compFilter (fun {target} => {conditions}) {source})"
+            return f"(Value.compFlatMap (fun {target} => {build(index + 1)}) {source})"
+        unpacked = f"\u00abcomp{index}\u00bb"
+        pattern = f"[{', '.join(names)}]"
+        guarded = f"(if {conditions} then {build(index + 1)} else [])" if conditions else build(index + 1)
+        return (
+            f"(Value.compFlatMap (fun {unpacked} =>\n"
+            f"    match {unpacked} with\n"
+            f"    | .tuple {pattern} => {guarded}\n"
+            f"    | .list {pattern} => {guarded}\n"
+            f"    | _ => []) {source})"
+        )
+
+    inner = build(0)
+    if node["k"] == "dictcomp":
+        return f"(Value.dict (Value.pairsToKvs {inner}))"
+    if node["k"] == "setcomp":
+        return f"(Value.fset {inner})"
+    return f"(Value.list {inner})"
+
+
 BUILTINS = {
+    "bool": "truthyOf",
+    "float": "floatOf",
+    "max": "intMax",
+    "min": "intMin",
+    "frozenset": "fset",
     "contains": "contains",
     "is_int_list": "isIntList",
     "str_eq": "eq",
@@ -272,8 +357,47 @@ BUILTINS = {
 LAW_PREDICATES = frozenset({"is_int", "is_int_list"})
 
 
+def _isinstance(target: dict, classes: dict, tir: dict) -> str:
+    """Tag check against the class names: classes are not values in the model."""
+    if classes.get("k") == "var":
+        names = [classes["name"]]
+    elif classes.get("k") == "tuple":
+        names = [item["name"] for item in classes["items"] if item.get("k") == "var"]
+        if len(names) != len(classes["items"]):
+            raise _Unsupported("isinstance needs plain class names")
+    else:
+        raise _Unsupported("isinstance needs plain class names")
+    rendered = _expr(target, tir)
+    scalar_arms = {
+        "str": "| .str _ => Value.bool true",
+        "int": "| .int _ => Value.bool true",
+        "bool": "| .bool _ => Value.bool true",
+        "float": "| .float _ _ => Value.bool true",
+        "list": "| .list _ => Value.bool true",
+        "tuple": "| .tuple _ => Value.bool true",
+        "dict": "| .dict _ => Value.bool true",
+        "frozenset": "| .fset _ => Value.bool true",
+        "Path": "| .path _ => Value.bool true",
+    }
+    arms = []
+    for class_name in names:
+        if class_name in scalar_arms:
+            arms.append(scalar_arms[class_name])
+        else:
+            arms.append(f'| .object "{class_name}" _ => Value.bool true')
+    arms.append("| _ => Value.bool false")
+    return f"(match {rendered} with\n  " + "\n  ".join(arms) + ")"
+
+
 def _builtin(node: dict, tir: dict) -> str:
     name = node["name"]
+    if name == "isinstance" and len(node.get("args") or []) == 2:
+        return _isinstance(node["args"][0], node["args"][1], tir)
+    if name == "frozenset" and len(node.get("args") or []) == 1 and node["args"][0].get("k") == "set":
+        return _expr(node["args"][0], tir)
+    if name in ("min", "max") and len(node.get("args") or []) != 2:
+        raise _Unsupported(f"{name} over an iterable is not modeled yet",
+                           hint="pass exactly two values")
     mapped = BUILTINS.get(name)
     if mapped is None:
         raise _Unsupported(f"the builtin {name!r} is not modeled yet")
@@ -299,7 +423,10 @@ def _call(node: dict, tir: dict) -> str:
     counter = [0]
     bindings: list[tuple[str, dict]] = []
     args = [_rewrite_calls(arg, counter, bindings) for arg in node.get("args") or []]
-    inner = _call_plain({**node, "args": args}, tir)
+    fn = node["fn"]
+    if fn.get("k") == "attr" and _has_call(fn.get("value") or {}):
+        fn = {**fn, "value": _rewrite_calls(fn["value"], counter, bindings)}
+    inner = _call_plain({**node, "fn": fn, "args": args}, tir)
     for name, call in reversed(bindings):
         inner = f"(match {_call_plain(call, tir)} with\n  | .ok {name} => {inner}\n  | e => e)"
     return inner
@@ -315,13 +442,19 @@ def _call_plain(node: dict, tir: dict) -> str:
                     raise _Unsupported("keyword arguments are not modeled yet")
                 args = " ".join(f"({_expr(arg, tir)})" for arg in node.get("args") or [])
                 init = next((m for m in entry["methods"] if m["name"] == "__init__"), None)
+                defaults = entry.get("attributes") or []
+                fields = ", ".join(
+                    f'Value.str {_chars(attribute["name"])}, {_expr(attribute["value"], tir)}'
+                    for attribute in defaults
+                )
+                instance = f'(.object "{entry["name"]}" [{fields}])'
                 if init is None:
                     if args:
                         raise _Unsupported(
                             f"the class {entry['name']!r} takes no arguments without __init__"
                         )
-                    return f'(.ok (.object "{entry["name"]}" []))'
-                call = f'{_prefix_name(tir, init["function"])} (.object "{entry["name"]}" [])'
+                    return f'(.ok {instance})'
+                call = f'{_prefix_name(tir, init["function"])} {instance}'
                 return f'({call} {args})' if args else f'({call})'
         if fn["name"] == "Path":
             if node.get("kwargs"):
@@ -334,6 +467,21 @@ def _call_plain(node: dict, tir: dict) -> str:
         if node.get("kwargs"):
             raise _Unsupported("keyword arguments are not modeled yet")
         args = [f"({_expr(arg, tir)})" for arg in node.get("args") or []]
+        if fn["value"].get("k") == "var":
+            for entry in classes:
+                if entry["name"] == fn["value"]["name"]:
+                    method = next(
+                        (m for m in entry["methods"] if m["name"] == fn["name"]), None
+                    )
+                    if method is None or method.get("kind") == "property":
+                        raise _Unsupported(
+                            f"the method {fn['name']!r} of {entry['name']!r} is not callable"
+                        )
+                    function = _prefix_name(tir, method["function"])
+                    rendered = (" " + " ".join(args)) if args else ""
+                    if method.get("kind") == "classmethod":
+                        return f'({function} (.object "{entry["name"]}" []){rendered})'
+                    return f"({function}{rendered})"
         return _method_dispatch(tir, _expr(fn["value"], tir), fn["name"], args)
     if fn.get("k") != "var":
         raise _Unsupported("only calls to named functions are modeled")
@@ -364,7 +512,7 @@ def _rewrite_calls(node: Any, counter: list[int], bindings: list[tuple[str, dict
     if not isinstance(node, dict):
         return node
     k = node.get("k")
-    if k == "call" and node.get("fn", {}).get("k") == "var":
+    if k == "call" and node.get("fn", {}).get("k") in ("var", "attr"):
         if not strict:
             raise _Unsupported("a call in a short-circuit position is not modeled yet")
         rewritten = dict(node)
@@ -427,6 +575,14 @@ def _stmts(body: list, tir: dict, cont: str = DEFAULT_END,
         value = first["value"]
         if _is_call(value):
             return _call(value, tir)
+        if _has_call(value):
+            counter = [0]
+            bindings = []
+            rewritten = _rewrite_calls(value, counter, bindings)
+            inner = f".ok ({_expr(rewritten, tir)})"
+            for name, call in reversed(bindings):
+                inner = f"(match {_call_plain(call, tir)} with\n  | .ok {name} => {inner}\n  | e => e)"
+            return inner
         return f".ok ({_expr(value, tir)})"
     if k == "break":
         if brk is None:
@@ -473,8 +629,40 @@ def _stmts(body: list, tir: dict, cont: str = DEFAULT_END,
             inner = _stmts(rest, tir, cont, owner=owner, loops=loops,
                            bound=inner_bound, brk=brk, cont_loop=cont_loop)
             return f"(match {_call(value, tir)} with\n  | .ok {name} => {inner}\n  | e => e)"
+        if _has_call(value):
+            counter = [0]
+            bindings = []
+            rewritten = _rewrite_calls(value, counter, bindings)
+            inner = (f"(let {name} := {_expr(rewritten, tir)}; "
+                     f"{_stmts(rest, tir, cont, owner=owner, loops=loops, bound=inner_bound, brk=brk, cont_loop=cont_loop)})")
+            for binding_name, call in reversed(bindings):
+                inner = (f"(match {_call_plain(call, tir)} with\n  | .ok {binding_name} => {inner}\n  | e => e)")
+            return inner
         return (f"(let {name} := {_expr(value, tir)}; "
                 f"{_stmts(rest, tir, cont, owner=owner, loops=loops, bound=inner_bound, brk=brk, cont_loop=cont_loop)})")
+    if k == "unpack":
+        counter = [0]
+        unpack_bindings: list[tuple[str, dict]] = []
+        original = first["value"]
+        names = [_name(name) for name in first["names"]]
+        inner = _stmts(rest, tir, cont, owner=owner, loops=loops,
+                      bound=bound | set(first["names"]), brk=brk, cont_loop=cont_loop)
+        if _is_call(original):
+            scrutinee = _call(original, tir)
+        else:
+            value = _rewrite_calls(original, counter, unpack_bindings)
+            scrutinee = f"(.ok ({_expr(value, tir)}) : Outcome)"
+        pattern = f"[{', '.join(names)}]"
+        arms = [
+            f"  | .ok (.tuple {pattern}) => {inner}",
+            f"  | .ok (.list {pattern}) => {inner}",
+            '  | .ok _ => .exc (.valueError "unpack length mismatch")',
+            "  | e => e",
+        ]
+        result = f"(match {scrutinee} with\n" + "\n".join(arms) + ")"
+        for name, call in reversed(unpack_bindings):
+            result = f"(match {_call_plain(call, tir)} with\n  | .ok {name} => {result}\n  | e => e)"
+        return result
     if k == "with":
         if _has_early_exit(first["body"]):
             raise _Unsupported(
@@ -802,8 +990,7 @@ def _loop_writes(body: list, writes: set[str]) -> None:
             for handler in statement["handlers"]:
                 _loop_writes(handler["body"], writes)
         elif k == "return":
-            raise _Unsupported("return inside a loop body is not modeled yet",
-                               hint="bind the result and return after the loop")
+            continue
         elif k not in ("assert", "callstmt", "print", "break", "continue", "raise"):
             raise _Unsupported(f"{k} inside a loop body is not modeled yet")
 
@@ -877,7 +1064,9 @@ def emit_law(
     from testme.tir import translate_expression
 
     context = tir or {}
-    defined = frozenset(fn["name"] for fn in context.get("functions", []))
+    defined = frozenset(fn["name"] for fn in context.get("functions", [])) | {
+        entry["name"] for entry in context.get("classes", [])
+    }
     variables = frozenset(params)
     ident = law_ident(law.name)
     arity = len(params)
@@ -987,7 +1176,7 @@ def emit_module(tir: dict[str, Any]) -> EmitResult:
     if not tir or tir.get("schema") != "testme.tir/v1":
         return EmitResult(False, None, (Diagnostic("TM1003", "not a testme.tir/v1 module"),))
     functions = tir.get("functions", [])
-    if not functions:
+    if not functions and not tir.get("assignments"):
         return EmitResult(False, None, (Diagnostic("TM1003", "the module defines no function"),))
     parts: list[str] = []
     diagnostics: list[Diagnostic] = []

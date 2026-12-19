@@ -96,12 +96,11 @@ def test_emit_floats():
     assert emitted.ok, emitted.diagnostics
 
 
-def test_emit_rejects_loops_for_now():
+def test_emit_accepts_loops_with_returns():
     result = tm.translate("def f(xs: list[int]) -> int:\n    for x in xs:\n        return x\n    return 0\n")
     assert result.ok
     emitted = emit_module(result.tir)
-    assert not emitted.ok
-    assert emitted.diagnostics[0].code == "TM1003"
+    assert emitted.ok, emitted.diagnostics
 
 
 def test_prefix_separates_the_two_sides():

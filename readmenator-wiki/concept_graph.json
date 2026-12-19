@@ -48,7 +48,7 @@
         "tests/test_resolve.py",
         "tests/test_strings.py"
       ],
-      "mentions": 38,
+      "mentions": 40,
       "confidence": "EXTRACTED"
     },
     {
@@ -78,6 +78,7 @@
         "src/testme/api.py",
         "src/testme/kernel.py",
         "tests/test_cfront_oracle.py",
+        "tests/test_comprehensions.py",
         "tests/test_exceptions.py",
         "tests/test_floats.py",
         "tests/test_items.py",
@@ -89,7 +90,27 @@
         "tests/test_redteam.py",
         "tests/test_strings.py"
       ],
-      "mentions": 29,
+      "mentions": 30,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "only",
+      "files": [
+        "src/testme/api.py",
+        "src/testme/audit/__init__.py",
+        "src/testme/cfront/__init__.py",
+        "src/testme/emit/__init__.py",
+        "src/testme/kernel.py",
+        "src/testme/propose/__init__.py",
+        "src/testme/resolve.py",
+        "src/testme/tir/__init__.py",
+        "tests/test_api.py",
+        "tests/test_audit.py",
+        "tests/test_cfront_oracle.py",
+        "tests/test_propose.py",
+        "tests/test_resolve.py"
+      ],
+      "mentions": 18,
       "confidence": "EXTRACTED"
     },
     {
@@ -112,6 +133,43 @@
       "confidence": "EXTRACTED"
     },
     {
+      "name": "without",
+      "files": [
+        "src/testme/api.py",
+        "src/testme/emit/__init__.py",
+        "src/testme/propose/__init__.py",
+        "src/testme/resolve.py",
+        "src/testme/tir/__init__.py",
+        "tests/test_badge.py",
+        "tests/test_examples.py",
+        "tests/test_grounding.py",
+        "tests/test_items.py",
+        "tests/test_kernel.py",
+        "tests/test_plugin.py",
+        "tests/test_propose.py"
+      ],
+      "mentions": 16,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "translate",
+      "files": [
+        "src/testme/api.py",
+        "src/testme/cfront/__init__.py",
+        "src/testme/cli.py",
+        "src/testme/resolve.py",
+        "src/testme/tir/__init__.py",
+        "tests/test_api.py",
+        "tests/test_cli.py",
+        "tests/test_exceptions.py",
+        "tests/test_floats.py",
+        "tests/test_objects.py",
+        "tests/test_resolve.py"
+      ],
+      "mentions": 25,
+      "confidence": "EXTRACTED"
+    },
+    {
       "name": "source",
       "files": [
         "src/testme/api.py",
@@ -126,7 +184,7 @@
         "tests/test_audit.py",
         "tests/test_resolve.py"
       ],
-      "mentions": 22,
+      "mentions": 24,
       "confidence": "EXTRACTED"
     },
     {
@@ -144,7 +202,7 @@
         "tests/test_mine.py",
         "tests/test_propose.py"
       ],
-      "mentions": 19,
+      "mentions": 22,
       "confidence": "EXTRACTED"
     },
     {
@@ -162,43 +220,7 @@
         "tests/test_plugin.py",
         "tests/test_resolve.py"
       ],
-      "mentions": 19,
-      "confidence": "EXTRACTED"
-    },
-    {
-      "name": "only",
-      "files": [
-        "src/testme/api.py",
-        "src/testme/audit/__init__.py",
-        "src/testme/cfront/__init__.py",
-        "src/testme/emit/__init__.py",
-        "src/testme/kernel.py",
-        "src/testme/propose/__init__.py",
-        "src/testme/tir/__init__.py",
-        "tests/test_api.py",
-        "tests/test_audit.py",
-        "tests/test_cfront_oracle.py",
-        "tests/test_propose.py"
-      ],
-      "mentions": 16,
-      "confidence": "EXTRACTED"
-    },
-    {
-      "name": "without",
-      "files": [
-        "src/testme/api.py",
-        "src/testme/emit/__init__.py",
-        "src/testme/propose/__init__.py",
-        "src/testme/resolve.py",
-        "src/testme/tir/__init__.py",
-        "tests/test_badge.py",
-        "tests/test_examples.py",
-        "tests/test_grounding.py",
-        "tests/test_kernel.py",
-        "tests/test_plugin.py",
-        "tests/test_propose.py"
-      ],
-      "mentions": 15,
+      "mentions": 20,
       "confidence": "EXTRACTED"
     },
     {
@@ -215,7 +237,7 @@
         "tests/test_resolve.py",
         "tests/test_sandbox.py"
       ],
-      "mentions": 41,
+      "mentions": 50,
       "confidence": "EXTRACTED"
     },
     {
@@ -232,41 +254,40 @@
         "tests/test_nested.py",
         "tests/test_resolve.py"
       ],
-      "mentions": 29,
+      "mentions": 33,
       "confidence": "EXTRACTED"
     },
     {
-      "name": "translate",
+      "name": "functions",
       "files": [
         "src/testme/api.py",
         "src/testme/cfront/__init__.py",
-        "src/testme/cli.py",
+        "src/testme/emit/__init__.py",
+        "src/testme/mine/__init__.py",
+        "src/testme/propose/__init__.py",
+        "src/testme/resolve.py",
         "src/testme/tir/__init__.py",
-        "tests/test_api.py",
-        "tests/test_cli.py",
-        "tests/test_exceptions.py",
-        "tests/test_floats.py",
+        "tests/test_nested.py",
         "tests/test_objects.py",
-        "tests/test_resolve.py"
+        "tests/test_propose.py"
       ],
-      "mentions": 23,
+      "mentions": 17,
       "confidence": "EXTRACTED"
     },
     {
-      "name": "rejected",
+      "name": "verifies",
       "files": [
-        "src/testme/cfront/__init__.py",
-        "src/testme/emit/__init__.py",
-        "src/testme/tir/__init__.py",
-        "tests/test_api.py",
-        "tests/test_cli.py",
-        "tests/test_emit.py",
+        "src/testme/api.py",
+        "tests/test_comprehensions.py",
+        "tests/test_examples.py",
+        "tests/test_items.py",
+        "tests/test_json.py",
+        "tests/test_kernel.py",
         "tests/test_loops.py",
-        "tests/test_mine.py",
-        "tests/test_objects.py",
-        "tests/test_redteam.py"
+        "tests/test_nested.py",
+        "tests/test_strings.py"
       ],
-      "mentions": 22,
+      "mentions": 36,
       "confidence": "EXTRACTED"
     },
     {
@@ -282,7 +303,23 @@
         "tests/test_determinism.py",
         "tests/test_propose.py"
       ],
-      "mentions": 19,
+      "mentions": 23,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "rejected",
+      "files": [
+        "src/testme/cfront/__init__.py",
+        "src/testme/emit/__init__.py",
+        "src/testme/tir/__init__.py",
+        "tests/test_api.py",
+        "tests/test_cli.py",
+        "tests/test_emit.py",
+        "tests/test_loops.py",
+        "tests/test_mine.py",
+        "tests/test_redteam.py"
+      ],
+      "mentions": 20,
       "confidence": "EXTRACTED"
     },
     {
@@ -298,23 +335,7 @@
         "tests/test_loops.py",
         "tests/test_mine.py"
       ],
-      "mentions": 18,
-      "confidence": "EXTRACTED"
-    },
-    {
-      "name": "functions",
-      "files": [
-        "src/testme/api.py",
-        "src/testme/cfront/__init__.py",
-        "src/testme/emit/__init__.py",
-        "src/testme/mine/__init__.py",
-        "src/testme/propose/__init__.py",
-        "src/testme/tir/__init__.py",
-        "tests/test_nested.py",
-        "tests/test_objects.py",
-        "tests/test_propose.py"
-      ],
-      "mentions": 16,
+      "mentions": 19,
       "confidence": "EXTRACTED"
     },
     {
@@ -330,22 +351,39 @@
         "tests/test_plugin.py",
         "tests/test_propose.py"
       ],
+      "mentions": 15,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "over",
+      "files": [
+        "src/testme/emit/__init__.py",
+        "src/testme/mine/__init__.py",
+        "src/testme/resolve.py",
+        "tests/test_api.py",
+        "tests/test_comprehensions.py",
+        "tests/test_items.py",
+        "tests/test_json.py",
+        "tests/test_loops.py",
+        "tests/test_objects.py"
+      ],
       "mentions": 13,
       "confidence": "EXTRACTED"
     },
     {
-      "name": "verifies",
+      "name": "body",
       "files": [
         "src/testme/api.py",
-        "tests/test_examples.py",
-        "tests/test_items.py",
-        "tests/test_json.py",
-        "tests/test_kernel.py",
+        "src/testme/cfront/__init__.py",
+        "src/testme/emit/__init__.py",
+        "src/testme/propose/__init__.py",
+        "src/testme/resolve.py",
+        "src/testme/tir/__init__.py",
+        "tests/test_exceptions.py",
         "tests/test_loops.py",
-        "tests/test_nested.py",
-        "tests/test_strings.py"
+        "tests/test_propose.py"
       ],
-      "mentions": 25,
+      "mentions": 11,
       "confidence": "EXTRACTED"
     },
     {
@@ -360,7 +398,37 @@
         "tests/test_mine.py",
         "tests/test_resolve.py"
       ],
-      "mentions": 23,
+      "mentions": 26,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "call",
+      "files": [
+        "src/testme/cfront/__init__.py",
+        "src/testme/emit/__init__.py",
+        "src/testme/grounding/__init__.py",
+        "src/testme/mine/__init__.py",
+        "src/testme/tir/__init__.py",
+        "tests/test_items.py",
+        "tests/test_nested.py",
+        "tests/test_objects.py"
+      ],
+      "mentions": 20,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "list",
+      "files": [
+        "src/testme/cfront/__init__.py",
+        "src/testme/emit/__init__.py",
+        "src/testme/tir/__init__.py",
+        "tests/test_api.py",
+        "tests/test_comprehensions.py",
+        "tests/test_items.py",
+        "tests/test_json.py",
+        "tests/test_loops.py"
+      ],
+      "mentions": 20,
       "confidence": "EXTRACTED"
     },
     {
@@ -376,21 +444,6 @@
         "tests/test_plugin.py"
       ],
       "mentions": 13,
-      "confidence": "EXTRACTED"
-    },
-    {
-      "name": "body",
-      "files": [
-        "src/testme/api.py",
-        "src/testme/cfront/__init__.py",
-        "src/testme/emit/__init__.py",
-        "src/testme/propose/__init__.py",
-        "src/testme/tir/__init__.py",
-        "tests/test_exceptions.py",
-        "tests/test_loops.py",
-        "tests/test_propose.py"
-      ],
-      "mentions": 10,
       "confidence": "EXTRACTED"
     },
     {
@@ -434,7 +487,7 @@
         "tests/test_resolve.py",
         "tests/test_sandbox.py"
       ],
-      "mentions": 27,
+      "mentions": 30,
       "confidence": "EXTRACTED"
     },
     {
@@ -448,21 +501,7 @@
         "tests/test_exceptions.py",
         "tests/test_json.py"
       ],
-      "mentions": 26,
-      "confidence": "EXTRACTED"
-    },
-    {
-      "name": "call",
-      "files": [
-        "src/testme/cfront/__init__.py",
-        "src/testme/emit/__init__.py",
-        "src/testme/grounding/__init__.py",
-        "src/testme/mine/__init__.py",
-        "src/testme/tir/__init__.py",
-        "tests/test_nested.py",
-        "tests/test_objects.py"
-      ],
-      "mentions": 19,
+      "mentions": 22,
       "confidence": "EXTRACTED"
     },
     {
@@ -475,20 +514,6 @@
         "tests/test_audit.py",
         "tests/test_cli.py",
         "tests/test_kernel.py"
-      ],
-      "mentions": 18,
-      "confidence": "EXTRACTED"
-    },
-    {
-      "name": "list",
-      "files": [
-        "src/testme/cfront/__init__.py",
-        "src/testme/emit/__init__.py",
-        "src/testme/tir/__init__.py",
-        "tests/test_api.py",
-        "tests/test_items.py",
-        "tests/test_json.py",
-        "tests/test_loops.py"
       ],
       "mentions": 18,
       "confidence": "EXTRACTED"
@@ -536,15 +561,15 @@
       "confidence": "EXTRACTED"
     },
     {
-      "name": "over",
+      "name": "same",
       "files": [
+        "src/testme/api.py",
+        "src/testme/cfront/__init__.py",
         "src/testme/emit/__init__.py",
-        "src/testme/mine/__init__.py",
-        "tests/test_api.py",
-        "tests/test_items.py",
-        "tests/test_json.py",
-        "tests/test_loops.py",
-        "tests/test_objects.py"
+        "src/testme/resolve.py",
+        "src/testme/tir/__init__.py",
+        "tests/test_floats.py",
+        "tests/test_loops.py"
       ],
       "mentions": 11,
       "confidence": "EXTRACTED"
@@ -564,6 +589,48 @@
       "confidence": "EXTRACTED"
     },
     {
+      "name": "calls",
+      "files": [
+        "src/testme/api.py",
+        "src/testme/cfront/__init__.py",
+        "src/testme/emit/__init__.py",
+        "src/testme/mine/__init__.py",
+        "src/testme/resolve.py",
+        "src/testme/tir/__init__.py",
+        "tests/test_mine.py"
+      ],
+      "mentions": 9,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "modeled",
+      "files": [
+        "src/testme/cfront/__init__.py",
+        "src/testme/tir/__init__.py",
+        "tests/test_comprehensions.py",
+        "tests/test_emit.py",
+        "tests/test_items.py",
+        "tests/test_json.py",
+        "tests/test_objects.py"
+      ],
+      "mentions": 9,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "checked",
+      "files": [
+        "src/testme/kernel.py",
+        "tests/test_comprehensions.py",
+        "tests/test_floats.py",
+        "tests/test_items.py",
+        "tests/test_json.py",
+        "tests/test_nested.py",
+        "tests/test_objects.py"
+      ],
+      "mentions": 7,
+      "confidence": "EXTRACTED"
+    },
+    {
       "name": "unknown",
       "files": [
         "src/testme/emit/__init__.py",
@@ -573,6 +640,20 @@
         "tests/test_grounding.py",
         "tests/test_kernel.py",
         "tests/test_redteam.py"
+      ],
+      "mentions": 7,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "values",
+      "files": [
+        "src/testme/cfront/__init__.py",
+        "src/testme/emit/__init__.py",
+        "src/testme/grounding/__init__.py",
+        "tests/test_comprehensions.py",
+        "tests/test_items.py",
+        "tests/test_json.py",
+        "tests/test_objects.py"
       ],
       "mentions": 7,
       "confidence": "EXTRACTED"
@@ -591,16 +672,29 @@
       "confidence": "EXTRACTED"
     },
     {
-      "name": "return",
+      "name": "closure",
       "files": [
-        "src/testme/cfront/__init__.py",
-        "src/testme/emit/__init__.py",
+        "src/testme/api.py",
+        "src/testme/mine/__init__.py",
         "src/testme/resolve.py",
         "src/testme/tir/__init__.py",
-        "tests/test_emit.py",
-        "tests/test_loops.py"
+        "tests/test_mine.py",
+        "tests/test_resolve.py"
       ],
-      "mentions": 15,
+      "mentions": 16,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "names",
+      "files": [
+        "src/testme/api.py",
+        "src/testme/emit/__init__.py",
+        "src/testme/kernel.py",
+        "src/testme/resolve.py",
+        "src/testme/tir/__init__.py",
+        "tests/test_api.py"
+      ],
+      "mentions": 16,
       "confidence": "EXTRACTED"
     },
     {
@@ -613,7 +707,20 @@
         "tests/test_loops.py",
         "tests/test_objects.py"
       ],
-      "mentions": 14,
+      "mentions": 15,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "return",
+      "files": [
+        "src/testme/cfront/__init__.py",
+        "src/testme/emit/__init__.py",
+        "src/testme/resolve.py",
+        "src/testme/tir/__init__.py",
+        "tests/test_emit.py",
+        "tests/test_loops.py"
+      ],
+      "mentions": 15,
       "confidence": "EXTRACTED"
     },
     {
@@ -630,6 +737,19 @@
       "confidence": "EXTRACTED"
     },
     {
+      "name": "imports",
+      "files": [
+        "src/testme/api.py",
+        "src/testme/kernel.py",
+        "src/testme/mine/__init__.py",
+        "src/testme/resolve.py",
+        "src/testme/tir/__init__.py",
+        "tests/test_resolve.py"
+      ],
+      "mentions": 12,
+      "confidence": "EXTRACTED"
+    },
+    {
       "name": "expression",
       "files": [
         "src/testme/cfront/__init__.py",
@@ -639,7 +759,7 @@
         "tests/test_emit.py",
         "tests/test_loops.py"
       ],
-      "mentions": 12,
+      "mentions": 11,
       "confidence": "EXTRACTED"
     },
     {
@@ -656,19 +776,6 @@
       "confidence": "EXTRACTED"
     },
     {
-      "name": "imports",
-      "files": [
-        "src/testme/api.py",
-        "src/testme/kernel.py",
-        "src/testme/mine/__init__.py",
-        "src/testme/resolve.py",
-        "src/testme/tir/__init__.py",
-        "tests/test_resolve.py"
-      ],
-      "mentions": 9,
-      "confidence": "EXTRACTED"
-    },
-    {
       "name": "int",
       "files": [
         "src/testme/cfront/__init__.py",
@@ -680,100 +787,47 @@
       ],
       "mentions": 9,
       "confidence": "EXTRACTED"
-    },
-    {
-      "name": "same",
-      "files": [
-        "src/testme/api.py",
-        "src/testme/cfront/__init__.py",
-        "src/testme/emit/__init__.py",
-        "src/testme/resolve.py",
-        "tests/test_floats.py",
-        "tests/test_loops.py"
-      ],
-      "mentions": 9,
-      "confidence": "EXTRACTED"
-    },
-    {
-      "name": "calls",
-      "files": [
-        "src/testme/api.py",
-        "src/testme/cfront/__init__.py",
-        "src/testme/emit/__init__.py",
-        "src/testme/mine/__init__.py",
-        "src/testme/tir/__init__.py",
-        "tests/test_mine.py"
-      ],
-      "mentions": 8,
-      "confidence": "EXTRACTED"
-    },
-    {
-      "name": "first",
-      "files": [
-        "src/testme/emit/__init__.py",
-        "src/testme/kernel.py",
-        "src/testme/resolve.py",
-        "src/testme/tir/__init__.py",
-        "tests/test_loops.py",
-        "tests/test_resolve.py"
-      ],
-      "mentions": 8,
-      "confidence": "EXTRACTED"
-    },
-    {
-      "name": "modeled",
-      "files": [
-        "src/testme/cfront/__init__.py",
-        "src/testme/tir/__init__.py",
-        "tests/test_emit.py",
-        "tests/test_items.py",
-        "tests/test_json.py",
-        "tests/test_objects.py"
-      ],
-      "mentions": 8,
-      "confidence": "EXTRACTED"
-    },
-    {
-      "name": "never",
-      "files": [
-        "src/testme/api.py",
-        "src/testme/cfront/__init__.py",
-        "src/testme/emit/__init__.py",
-        "src/testme/propose/__init__.py",
-        "src/testme/resolve.py",
-        "tests/test_cfront_oracle.py"
-      ],
-      "mentions": 8,
-      "confidence": "EXTRACTED"
-    },
-    {
-      "name": "cache",
-      "files": [
-        "src/testme/api.py",
-        "src/testme/cli.py",
-        "src/testme/determinism.py",
-        "tests/test_api.py",
-        "tests/test_cli.py",
-        "tests/test_determinism.py"
-      ],
-      "mentions": 7,
-      "confidence": "EXTRACTED"
-    },
-    {
-      "name": "checked",
-      "files": [
-        "src/testme/kernel.py",
-        "tests/test_floats.py",
-        "tests/test_items.py",
-        "tests/test_json.py",
-        "tests/test_nested.py",
-        "tests/test_objects.py"
-      ],
-      "mentions": 6,
-      "confidence": "EXTRACTED"
     }
   ],
   "relations": [
+    {
+      "source": "kernel",
+      "target": "testme",
+      "verb": "depends_on",
+      "strength": 1.0,
+      "confidence": "INFERRED",
+      "evidence": [
+        "src/testme/api.py->src/testme/badge.py",
+        "src/testme/api.py->src/testme/kernel.py",
+        "src/testme/kernel.py->src/testme/api.py",
+        "tests/test_cfront_oracle.py->src/testme/api.py",
+        "tests/test_cfront_oracle.py->src/testme/kernel.py",
+        "tests/test_comprehensions.py->src/testme/kernel.py",
+        "tests/test_exceptions.py->src/testme/kernel.py",
+        "tests/test_floats.py->src/testme/kernel.py",
+        "tests/test_items.py->src/testme/kernel.py",
+        "tests/test_json.py->src/testme/kernel.py"
+      ]
+    },
+    {
+      "source": "kernel",
+      "target": "when",
+      "verb": "depends_on",
+      "strength": 1.0,
+      "confidence": "INFERRED",
+      "evidence": [
+        "src/testme/api.py->src/testme/badge.py",
+        "src/testme/api.py->src/testme/kernel.py",
+        "src/testme/kernel.py->src/testme/api.py",
+        "tests/test_cfront_oracle.py->src/testme/api.py",
+        "tests/test_cfront_oracle.py->src/testme/kernel.py",
+        "tests/test_comprehensions.py->src/testme/kernel.py",
+        "tests/test_exceptions.py->src/testme/kernel.py",
+        "tests/test_floats.py->src/testme/kernel.py",
+        "tests/test_items.py->src/testme/kernel.py",
+        "tests/test_json.py->src/testme/kernel.py"
+      ]
+    },
     {
       "source": "lean",
       "target": "testme",
@@ -795,287 +849,268 @@
     },
     {
       "source": "kernel",
-      "target": "testme",
-      "verb": "depends_on",
-      "strength": 0.94,
-      "confidence": "INFERRED",
-      "evidence": [
-        "src/testme/api.py->src/testme/badge.py",
-        "src/testme/api.py->src/testme/kernel.py",
-        "src/testme/kernel.py->src/testme/api.py",
-        "tests/test_cfront_oracle.py->src/testme/api.py",
-        "tests/test_cfront_oracle.py->src/testme/kernel.py",
-        "tests/test_exceptions.py->src/testme/kernel.py",
-        "tests/test_floats.py->src/testme/kernel.py",
-        "tests/test_items.py->src/testme/kernel.py",
-        "tests/test_json.py->src/testme/kernel.py",
-        "tests/test_kernel.py->src/testme/kernel.py"
-      ]
-    },
-    {
-      "source": "kernel",
-      "target": "when",
-      "verb": "depends_on",
-      "strength": 0.94,
-      "confidence": "INFERRED",
-      "evidence": [
-        "src/testme/api.py->src/testme/badge.py",
-        "src/testme/api.py->src/testme/kernel.py",
-        "src/testme/kernel.py->src/testme/api.py",
-        "tests/test_cfront_oracle.py->src/testme/api.py",
-        "tests/test_cfront_oracle.py->src/testme/kernel.py",
-        "tests/test_exceptions.py->src/testme/kernel.py",
-        "tests/test_floats.py->src/testme/kernel.py",
-        "tests/test_items.py->src/testme/kernel.py",
-        "tests/test_json.py->src/testme/kernel.py",
-        "tests/test_kernel.py->src/testme/kernel.py"
-      ]
-    },
-    {
-      "source": "kernel",
       "target": "audit",
       "verb": "depends_on",
-      "strength": 0.88,
+      "strength": 0.94,
       "confidence": "INFERRED",
       "evidence": [
         "src/testme/api.py->src/testme/kernel.py",
         "src/testme/kernel.py->src/testme/api.py",
         "tests/test_cfront_oracle.py->src/testme/api.py",
         "tests/test_cfront_oracle.py->src/testme/kernel.py",
+        "tests/test_comprehensions.py->src/testme/kernel.py",
         "tests/test_exceptions.py->src/testme/kernel.py",
         "tests/test_floats.py->src/testme/kernel.py",
         "tests/test_items.py->src/testme/kernel.py",
         "tests/test_json.py->src/testme/kernel.py",
-        "tests/test_kernel.py->src/testme/kernel.py",
-        "tests/test_loops.py->src/testme/kernel.py"
+        "tests/test_kernel.py->src/testme/kernel.py"
       ]
     },
     {
       "source": "kernel",
       "target": "axiom",
       "verb": "depends_on",
-      "strength": 0.88,
+      "strength": 0.94,
       "confidence": "INFERRED",
       "evidence": [
         "src/testme/api.py->src/testme/kernel.py",
         "src/testme/kernel.py->src/testme/api.py",
         "tests/test_cfront_oracle.py->src/testme/api.py",
         "tests/test_cfront_oracle.py->src/testme/kernel.py",
+        "tests/test_comprehensions.py->src/testme/kernel.py",
         "tests/test_exceptions.py->src/testme/kernel.py",
         "tests/test_floats.py->src/testme/kernel.py",
         "tests/test_items.py->src/testme/kernel.py",
         "tests/test_json.py->src/testme/kernel.py",
-        "tests/test_kernel.py->src/testme/kernel.py",
-        "tests/test_loops.py->src/testme/kernel.py"
+        "tests/test_kernel.py->src/testme/kernel.py"
       ]
     },
     {
       "source": "kernel",
       "target": "axioms",
       "verb": "depends_on",
-      "strength": 0.88,
+      "strength": 0.94,
       "confidence": "INFERRED",
       "evidence": [
         "src/testme/api.py->src/testme/kernel.py",
         "src/testme/kernel.py->src/testme/api.py",
         "tests/test_cfront_oracle.py->src/testme/api.py",
         "tests/test_cfront_oracle.py->src/testme/kernel.py",
+        "tests/test_comprehensions.py->src/testme/kernel.py",
         "tests/test_exceptions.py->src/testme/kernel.py",
         "tests/test_floats.py->src/testme/kernel.py",
         "tests/test_items.py->src/testme/kernel.py",
         "tests/test_json.py->src/testme/kernel.py",
-        "tests/test_kernel.py->src/testme/kernel.py",
-        "tests/test_loops.py->src/testme/kernel.py"
+        "tests/test_kernel.py->src/testme/kernel.py"
       ]
     },
     {
       "source": "kernel",
       "target": "every",
       "verb": "depends_on",
-      "strength": 0.88,
+      "strength": 0.94,
       "confidence": "INFERRED",
       "evidence": [
         "src/testme/api.py->src/testme/kernel.py",
         "src/testme/kernel.py->src/testme/api.py",
         "tests/test_cfront_oracle.py->src/testme/api.py",
         "tests/test_cfront_oracle.py->src/testme/kernel.py",
+        "tests/test_comprehensions.py->src/testme/kernel.py",
         "tests/test_exceptions.py->src/testme/kernel.py",
         "tests/test_floats.py->src/testme/kernel.py",
         "tests/test_items.py->src/testme/kernel.py",
         "tests/test_json.py->src/testme/kernel.py",
-        "tests/test_kernel.py->src/testme/kernel.py",
-        "tests/test_loops.py->src/testme/kernel.py"
+        "tests/test_kernel.py->src/testme/kernel.py"
       ]
     },
     {
       "source": "kernel",
       "target": "file",
       "verb": "depends_on",
-      "strength": 0.88,
+      "strength": 0.94,
       "confidence": "INFERRED",
       "evidence": [
         "src/testme/api.py->src/testme/kernel.py",
         "src/testme/kernel.py->src/testme/api.py",
         "tests/test_cfront_oracle.py->src/testme/api.py",
         "tests/test_cfront_oracle.py->src/testme/kernel.py",
+        "tests/test_comprehensions.py->src/testme/kernel.py",
         "tests/test_exceptions.py->src/testme/kernel.py",
         "tests/test_floats.py->src/testme/kernel.py",
         "tests/test_items.py->src/testme/kernel.py",
         "tests/test_json.py->src/testme/kernel.py",
-        "tests/test_kernel.py->src/testme/kernel.py",
-        "tests/test_loops.py->src/testme/kernel.py"
+        "tests/test_kernel.py->src/testme/kernel.py"
       ]
     },
     {
       "source": "kernel",
       "target": "imports",
       "verb": "depends_on",
-      "strength": 0.88,
+      "strength": 0.94,
       "confidence": "INFERRED",
       "evidence": [
         "src/testme/api.py->src/testme/kernel.py",
         "src/testme/kernel.py->src/testme/api.py",
         "tests/test_cfront_oracle.py->src/testme/api.py",
         "tests/test_cfront_oracle.py->src/testme/kernel.py",
+        "tests/test_comprehensions.py->src/testme/kernel.py",
         "tests/test_exceptions.py->src/testme/kernel.py",
         "tests/test_floats.py->src/testme/kernel.py",
         "tests/test_items.py->src/testme/kernel.py",
         "tests/test_json.py->src/testme/kernel.py",
-        "tests/test_kernel.py->src/testme/kernel.py",
-        "tests/test_loops.py->src/testme/kernel.py"
+        "tests/test_kernel.py->src/testme/kernel.py"
       ]
     },
     {
       "source": "kernel",
       "target": "json",
       "verb": "depends_on",
-      "strength": 0.88,
+      "strength": 0.94,
       "confidence": "INFERRED",
       "evidence": [
         "src/testme/api.py->src/testme/kernel.py",
         "src/testme/kernel.py->src/testme/api.py",
         "tests/test_cfront_oracle.py->src/testme/api.py",
         "tests/test_cfront_oracle.py->src/testme/kernel.py",
+        "tests/test_comprehensions.py->src/testme/kernel.py",
         "tests/test_exceptions.py->src/testme/kernel.py",
         "tests/test_floats.py->src/testme/kernel.py",
         "tests/test_items.py->src/testme/kernel.py",
         "tests/test_json.py->src/testme/kernel.py",
-        "tests/test_kernel.py->src/testme/kernel.py",
-        "tests/test_loops.py->src/testme/kernel.py"
+        "tests/test_kernel.py->src/testme/kernel.py"
       ]
     },
     {
       "source": "kernel",
       "target": "lean",
       "verb": "depends_on",
-      "strength": 0.88,
+      "strength": 0.94,
       "confidence": "INFERRED",
       "evidence": [
         "src/testme/api.py->src/testme/kernel.py",
         "src/testme/kernel.py->src/testme/api.py",
         "tests/test_cfront_oracle.py->src/testme/api.py",
         "tests/test_cfront_oracle.py->src/testme/kernel.py",
+        "tests/test_comprehensions.py->src/testme/kernel.py",
         "tests/test_exceptions.py->src/testme/kernel.py",
         "tests/test_floats.py->src/testme/kernel.py",
         "tests/test_items.py->src/testme/kernel.py",
         "tests/test_json.py->src/testme/kernel.py",
-        "tests/test_kernel.py->src/testme/kernel.py",
-        "tests/test_loops.py->src/testme/kernel.py"
+        "tests/test_kernel.py->src/testme/kernel.py"
       ]
     },
     {
       "source": "kernel",
       "target": "name",
       "verb": "depends_on",
-      "strength": 0.88,
+      "strength": 0.94,
       "confidence": "INFERRED",
       "evidence": [
         "src/testme/api.py->src/testme/kernel.py",
         "src/testme/kernel.py->src/testme/api.py",
         "tests/test_cfront_oracle.py->src/testme/api.py",
         "tests/test_cfront_oracle.py->src/testme/kernel.py",
+        "tests/test_comprehensions.py->src/testme/kernel.py",
         "tests/test_exceptions.py->src/testme/kernel.py",
         "tests/test_floats.py->src/testme/kernel.py",
         "tests/test_items.py->src/testme/kernel.py",
         "tests/test_json.py->src/testme/kernel.py",
-        "tests/test_kernel.py->src/testme/kernel.py",
-        "tests/test_loops.py->src/testme/kernel.py"
+        "tests/test_kernel.py->src/testme/kernel.py"
+      ]
+    },
+    {
+      "source": "kernel",
+      "target": "names",
+      "verb": "depends_on",
+      "strength": 0.94,
+      "confidence": "INFERRED",
+      "evidence": [
+        "src/testme/api.py->src/testme/kernel.py",
+        "src/testme/kernel.py->src/testme/api.py",
+        "tests/test_cfront_oracle.py->src/testme/api.py",
+        "tests/test_cfront_oracle.py->src/testme/kernel.py",
+        "tests/test_comprehensions.py->src/testme/kernel.py",
+        "tests/test_exceptions.py->src/testme/kernel.py",
+        "tests/test_floats.py->src/testme/kernel.py",
+        "tests/test_items.py->src/testme/kernel.py",
+        "tests/test_json.py->src/testme/kernel.py",
+        "tests/test_kernel.py->src/testme/kernel.py"
       ]
     },
     {
       "source": "kernel",
       "target": "only",
       "verb": "depends_on",
-      "strength": 0.88,
+      "strength": 0.94,
       "confidence": "INFERRED",
       "evidence": [
         "src/testme/api.py->src/testme/kernel.py",
         "src/testme/kernel.py->src/testme/api.py",
         "tests/test_cfront_oracle.py->src/testme/api.py",
         "tests/test_cfront_oracle.py->src/testme/kernel.py",
+        "tests/test_comprehensions.py->src/testme/kernel.py",
         "tests/test_exceptions.py->src/testme/kernel.py",
         "tests/test_floats.py->src/testme/kernel.py",
         "tests/test_items.py->src/testme/kernel.py",
         "tests/test_json.py->src/testme/kernel.py",
-        "tests/test_kernel.py->src/testme/kernel.py",
-        "tests/test_loops.py->src/testme/kernel.py"
+        "tests/test_kernel.py->src/testme/kernel.py"
       ]
     },
     {
       "source": "kernel",
       "target": "read",
       "verb": "depends_on",
-      "strength": 0.88,
+      "strength": 0.94,
       "confidence": "INFERRED",
       "evidence": [
         "src/testme/api.py->src/testme/kernel.py",
         "src/testme/kernel.py->src/testme/api.py",
         "tests/test_cfront_oracle.py->src/testme/api.py",
         "tests/test_cfront_oracle.py->src/testme/kernel.py",
+        "tests/test_comprehensions.py->src/testme/kernel.py",
         "tests/test_exceptions.py->src/testme/kernel.py",
         "tests/test_floats.py->src/testme/kernel.py",
         "tests/test_items.py->src/testme/kernel.py",
         "tests/test_json.py->src/testme/kernel.py",
-        "tests/test_kernel.py->src/testme/kernel.py",
-        "tests/test_loops.py->src/testme/kernel.py"
+        "tests/test_kernel.py->src/testme/kernel.py"
       ]
     },
     {
       "source": "kernel",
       "target": "report",
       "verb": "depends_on",
-      "strength": 0.88,
+      "strength": 0.94,
       "confidence": "INFERRED",
       "evidence": [
         "src/testme/api.py->src/testme/kernel.py",
         "src/testme/kernel.py->src/testme/api.py",
         "tests/test_cfront_oracle.py->src/testme/api.py",
         "tests/test_cfront_oracle.py->src/testme/kernel.py",
+        "tests/test_comprehensions.py->src/testme/kernel.py",
         "tests/test_exceptions.py->src/testme/kernel.py",
         "tests/test_floats.py->src/testme/kernel.py",
         "tests/test_items.py->src/testme/kernel.py",
         "tests/test_json.py->src/testme/kernel.py",
-        "tests/test_kernel.py->src/testme/kernel.py",
-        "tests/test_loops.py->src/testme/kernel.py"
+        "tests/test_kernel.py->src/testme/kernel.py"
       ]
     },
     {
       "source": "kernel",
       "target": "source",
       "verb": "depends_on",
-      "strength": 0.88,
+      "strength": 0.94,
       "confidence": "INFERRED",
       "evidence": [
         "src/testme/api.py->src/testme/kernel.py",
         "src/testme/kernel.py->src/testme/api.py",
         "tests/test_cfront_oracle.py->src/testme/api.py",
         "tests/test_cfront_oracle.py->src/testme/kernel.py",
+        "tests/test_comprehensions.py->src/testme/kernel.py",
         "tests/test_exceptions.py->src/testme/kernel.py",
         "tests/test_floats.py->src/testme/kernel.py",
         "tests/test_items.py->src/testme/kernel.py",
         "tests/test_json.py->src/testme/kernel.py",
-        "tests/test_kernel.py->src/testme/kernel.py",
-        "tests/test_loops.py->src/testme/kernel.py"
+        "tests/test_kernel.py->src/testme/kernel.py"
       ]
     },
     {
@@ -1117,6 +1152,82 @@
       ]
     },
     {
+      "source": "kernel",
+      "target": "checked",
+      "verb": "depends_on",
+      "strength": 0.81,
+      "confidence": "INFERRED",
+      "evidence": [
+        "src/testme/api.py->src/testme/kernel.py",
+        "tests/test_cfront_oracle.py->src/testme/kernel.py",
+        "tests/test_comprehensions.py->src/testme/kernel.py",
+        "tests/test_exceptions.py->src/testme/kernel.py",
+        "tests/test_floats.py->src/testme/kernel.py",
+        "tests/test_items.py->src/testme/kernel.py",
+        "tests/test_json.py->src/testme/kernel.py",
+        "tests/test_kernel.py->src/testme/kernel.py",
+        "tests/test_loops.py->src/testme/kernel.py",
+        "tests/test_nested.py->src/testme/kernel.py"
+      ]
+    },
+    {
+      "source": "kernel",
+      "target": "its",
+      "verb": "depends_on",
+      "strength": 0.81,
+      "confidence": "INFERRED",
+      "evidence": [
+        "src/testme/api.py->src/testme/kernel.py",
+        "tests/test_cfront_oracle.py->src/testme/kernel.py",
+        "tests/test_comprehensions.py->src/testme/kernel.py",
+        "tests/test_exceptions.py->src/testme/kernel.py",
+        "tests/test_floats.py->src/testme/kernel.py",
+        "tests/test_items.py->src/testme/kernel.py",
+        "tests/test_json.py->src/testme/kernel.py",
+        "tests/test_kernel.py->src/testme/kernel.py",
+        "tests/test_loops.py->src/testme/kernel.py",
+        "tests/test_nested.py->src/testme/kernel.py"
+      ]
+    },
+    {
+      "source": "kernel",
+      "target": "not",
+      "verb": "depends_on",
+      "strength": 0.81,
+      "confidence": "INFERRED",
+      "evidence": [
+        "src/testme/api.py->src/testme/kernel.py",
+        "tests/test_cfront_oracle.py->src/testme/kernel.py",
+        "tests/test_comprehensions.py->src/testme/kernel.py",
+        "tests/test_exceptions.py->src/testme/kernel.py",
+        "tests/test_floats.py->src/testme/kernel.py",
+        "tests/test_items.py->src/testme/kernel.py",
+        "tests/test_json.py->src/testme/kernel.py",
+        "tests/test_kernel.py->src/testme/kernel.py",
+        "tests/test_loops.py->src/testme/kernel.py",
+        "tests/test_nested.py->src/testme/kernel.py"
+      ]
+    },
+    {
+      "source": "kernel",
+      "target": "run",
+      "verb": "depends_on",
+      "strength": 0.81,
+      "confidence": "INFERRED",
+      "evidence": [
+        "src/testme/api.py->src/testme/kernel.py",
+        "tests/test_cfront_oracle.py->src/testme/kernel.py",
+        "tests/test_comprehensions.py->src/testme/kernel.py",
+        "tests/test_exceptions.py->src/testme/kernel.py",
+        "tests/test_floats.py->src/testme/kernel.py",
+        "tests/test_items.py->src/testme/kernel.py",
+        "tests/test_json.py->src/testme/kernel.py",
+        "tests/test_kernel.py->src/testme/kernel.py",
+        "tests/test_loops.py->src/testme/kernel.py",
+        "tests/test_nested.py->src/testme/kernel.py"
+      ]
+    },
+    {
       "source": "lean",
       "target": "when",
       "verb": "depends_on",
@@ -1152,101 +1263,6 @@
         "src/testme/grounding/__init__.py->src/testme/kernel.py",
         "src/testme/kernel.py->src/testme/api.py",
         "src/testme/mine/__init__.py->src/testme/api.py"
-      ]
-    },
-    {
-      "source": "kernel",
-      "target": "checked",
-      "verb": "depends_on",
-      "strength": 0.75,
-      "confidence": "INFERRED",
-      "evidence": [
-        "src/testme/api.py->src/testme/kernel.py",
-        "tests/test_cfront_oracle.py->src/testme/kernel.py",
-        "tests/test_exceptions.py->src/testme/kernel.py",
-        "tests/test_floats.py->src/testme/kernel.py",
-        "tests/test_items.py->src/testme/kernel.py",
-        "tests/test_json.py->src/testme/kernel.py",
-        "tests/test_kernel.py->src/testme/kernel.py",
-        "tests/test_loops.py->src/testme/kernel.py",
-        "tests/test_nested.py->src/testme/kernel.py",
-        "tests/test_objects.py->src/testme/kernel.py"
-      ]
-    },
-    {
-      "source": "kernel",
-      "target": "first",
-      "verb": "depends_on",
-      "strength": 0.75,
-      "confidence": "INFERRED",
-      "evidence": [
-        "src/testme/api.py->src/testme/kernel.py",
-        "tests/test_cfront_oracle.py->src/testme/kernel.py",
-        "tests/test_exceptions.py->src/testme/kernel.py",
-        "tests/test_floats.py->src/testme/kernel.py",
-        "tests/test_items.py->src/testme/kernel.py",
-        "tests/test_json.py->src/testme/kernel.py",
-        "tests/test_kernel.py->src/testme/kernel.py",
-        "tests/test_loops.py->src/testme/kernel.py",
-        "tests/test_nested.py->src/testme/kernel.py",
-        "tests/test_objects.py->src/testme/kernel.py"
-      ]
-    },
-    {
-      "source": "kernel",
-      "target": "its",
-      "verb": "depends_on",
-      "strength": 0.75,
-      "confidence": "INFERRED",
-      "evidence": [
-        "src/testme/api.py->src/testme/kernel.py",
-        "tests/test_cfront_oracle.py->src/testme/kernel.py",
-        "tests/test_exceptions.py->src/testme/kernel.py",
-        "tests/test_floats.py->src/testme/kernel.py",
-        "tests/test_items.py->src/testme/kernel.py",
-        "tests/test_json.py->src/testme/kernel.py",
-        "tests/test_kernel.py->src/testme/kernel.py",
-        "tests/test_loops.py->src/testme/kernel.py",
-        "tests/test_nested.py->src/testme/kernel.py",
-        "tests/test_objects.py->src/testme/kernel.py"
-      ]
-    },
-    {
-      "source": "kernel",
-      "target": "not",
-      "verb": "depends_on",
-      "strength": 0.75,
-      "confidence": "INFERRED",
-      "evidence": [
-        "src/testme/api.py->src/testme/kernel.py",
-        "tests/test_cfront_oracle.py->src/testme/kernel.py",
-        "tests/test_exceptions.py->src/testme/kernel.py",
-        "tests/test_floats.py->src/testme/kernel.py",
-        "tests/test_items.py->src/testme/kernel.py",
-        "tests/test_json.py->src/testme/kernel.py",
-        "tests/test_kernel.py->src/testme/kernel.py",
-        "tests/test_loops.py->src/testme/kernel.py",
-        "tests/test_nested.py->src/testme/kernel.py",
-        "tests/test_objects.py->src/testme/kernel.py"
-      ]
-    },
-    {
-      "source": "kernel",
-      "target": "run",
-      "verb": "depends_on",
-      "strength": 0.75,
-      "confidence": "INFERRED",
-      "evidence": [
-        "src/testme/api.py->src/testme/kernel.py",
-        "tests/test_cfront_oracle.py->src/testme/kernel.py",
-        "tests/test_exceptions.py->src/testme/kernel.py",
-        "tests/test_floats.py->src/testme/kernel.py",
-        "tests/test_items.py->src/testme/kernel.py",
-        "tests/test_json.py->src/testme/kernel.py",
-        "tests/test_kernel.py->src/testme/kernel.py",
-        "tests/test_loops.py->src/testme/kernel.py",
-        "tests/test_nested.py->src/testme/kernel.py",
-        "tests/test_objects.py->src/testme/kernel.py"
       ]
     },
     {
@@ -1403,6 +1419,25 @@
     },
     {
       "source": "lean",
+      "target": "names",
+      "verb": "depends_on",
+      "strength": 0.75,
+      "confidence": "INFERRED",
+      "evidence": [
+        "src/testme/api.py->src/testme/kernel.py",
+        "src/testme/audit/__init__.py->src/testme/api.py",
+        "src/testme/emit/__init__.py->src/testme/api.py",
+        "src/testme/grounding/__init__.py->src/testme/api.py",
+        "src/testme/grounding/__init__.py->src/testme/kernel.py",
+        "src/testme/kernel.py->src/testme/api.py",
+        "src/testme/tir/__init__.py->src/testme/api.py",
+        "tests/test_cfront.py->src/testme/api.py",
+        "tests/test_cfront_oracle.py->src/testme/api.py",
+        "tests/test_cfront_oracle.py->src/testme/kernel.py"
+      ]
+    },
+    {
+      "source": "lean",
       "target": "only",
       "verb": "depends_on",
       "strength": 0.75,
@@ -1475,25 +1510,6 @@
         "tests/test_cfront.py->src/testme/api.py",
         "tests/test_cfront_oracle.py->src/testme/api.py",
         "tests/test_cfront_oracle.py->src/testme/kernel.py"
-      ]
-    },
-    {
-      "source": "testme",
-      "target": "cache",
-      "verb": "depends_on",
-      "strength": 0.75,
-      "confidence": "INFERRED",
-      "evidence": [
-        "scripts/release_gate.py->src/testme/cli.py",
-        "src/testme/__main__.py->src/testme/cli.py",
-        "src/testme/audit/__init__.py->src/testme/api.py",
-        "src/testme/cfront/__init__.py->src/testme/api.py",
-        "src/testme/emit/__init__.py->src/testme/api.py",
-        "src/testme/grounding/__init__.py->src/testme/api.py",
-        "src/testme/kernel.py->src/testme/api.py",
-        "src/testme/mcp/server.py->src/testme/determinism.py",
-        "src/testme/mine/__init__.py->src/testme/api.py",
-        "src/testme/propose/__init__.py->src/testme/api.py"
       ]
     },
     {
@@ -1611,6 +1627,44 @@
       ]
     },
     {
+      "source": "only",
+      "target": "testme",
+      "verb": "depends_on",
+      "strength": 0.69,
+      "confidence": "INFERRED",
+      "evidence": [
+        "src/testme/api.py->src/testme/badge.py",
+        "src/testme/api.py->src/testme/kernel.py",
+        "src/testme/audit/__init__.py->src/testme/api.py",
+        "src/testme/cfront/__init__.py->src/testme/api.py",
+        "src/testme/emit/__init__.py->src/testme/api.py",
+        "src/testme/kernel.py->src/testme/api.py",
+        "src/testme/propose/__init__.py->src/testme/api.py",
+        "src/testme/tir/__init__.py->src/testme/api.py",
+        "tests/test_cfront_oracle.py->src/testme/api.py",
+        "tests/test_cfront_oracle.py->src/testme/kernel.py"
+      ]
+    },
+    {
+      "source": "only",
+      "target": "when",
+      "verb": "depends_on",
+      "strength": 0.69,
+      "confidence": "INFERRED",
+      "evidence": [
+        "src/testme/api.py->src/testme/badge.py",
+        "src/testme/api.py->src/testme/kernel.py",
+        "src/testme/audit/__init__.py->src/testme/api.py",
+        "src/testme/cfront/__init__.py->src/testme/api.py",
+        "src/testme/emit/__init__.py->src/testme/api.py",
+        "src/testme/kernel.py->src/testme/api.py",
+        "src/testme/propose/__init__.py->src/testme/api.py",
+        "src/testme/tir/__init__.py->src/testme/api.py",
+        "tests/test_cfront_oracle.py->src/testme/api.py",
+        "tests/test_cfront_oracle.py->src/testme/kernel.py"
+      ]
+    },
+    {
       "source": "testme",
       "target": "axiom",
       "verb": "depends_on",
@@ -1727,6 +1781,25 @@
     {
       "source": "testme",
       "target": "name",
+      "verb": "depends_on",
+      "strength": 0.69,
+      "confidence": "INFERRED",
+      "evidence": [
+        "src/testme/api.py->src/testme/kernel.py",
+        "src/testme/audit/__init__.py->src/testme/api.py",
+        "src/testme/cfront/__init__.py->src/testme/api.py",
+        "src/testme/emit/__init__.py->src/testme/api.py",
+        "src/testme/grounding/__init__.py->src/testme/api.py",
+        "src/testme/grounding/__init__.py->src/testme/kernel.py",
+        "src/testme/kernel.py->src/testme/api.py",
+        "src/testme/mine/__init__.py->src/testme/api.py",
+        "src/testme/propose/__init__.py->src/testme/api.py",
+        "src/testme/sandbox.py->src/testme/api.py"
+      ]
+    },
+    {
+      "source": "testme",
+      "target": "names",
       "verb": "depends_on",
       "strength": 0.69,
       "confidence": "INFERRED",
@@ -1877,6 +1950,25 @@
       ]
     },
     {
+      "source": "without",
+      "target": "testme",
+      "verb": "depends_on",
+      "strength": 0.69,
+      "confidence": "INFERRED",
+      "evidence": [
+        "src/testme/api.py->src/testme/badge.py",
+        "src/testme/api.py->src/testme/kernel.py",
+        "src/testme/emit/__init__.py->src/testme/api.py",
+        "src/testme/propose/__init__.py->src/testme/api.py",
+        "src/testme/tir/__init__.py->src/testme/api.py",
+        "tests/test_badge.py->src/testme/badge.py",
+        "tests/test_examples.py->src/testme/kernel.py",
+        "tests/test_grounding.py->src/testme/kernel.py",
+        "tests/test_items.py->src/testme/kernel.py",
+        "tests/test_kernel.py->src/testme/kernel.py"
+      ]
+    },
+    {
       "source": "json",
       "target": "audit",
       "verb": "depends_on",
@@ -2049,6 +2141,25 @@
     },
     {
       "source": "json",
+      "target": "names",
+      "verb": "depends_on",
+      "strength": 0.62,
+      "confidence": "INFERRED",
+      "evidence": [
+        "src/testme/api.py->src/testme/kernel.py",
+        "src/testme/audit/__init__.py->src/testme/api.py",
+        "src/testme/emit/__init__.py->src/testme/api.py",
+        "src/testme/grounding/__init__.py->src/testme/api.py",
+        "src/testme/grounding/__init__.py->src/testme/kernel.py",
+        "src/testme/kernel.py->src/testme/api.py",
+        "src/testme/mine/__init__.py->src/testme/api.py",
+        "src/testme/propose/__init__.py->src/testme/api.py",
+        "src/testme/sandbox.py->src/testme/api.py",
+        "tests/test_json.py->src/testme/kernel.py"
+      ]
+    },
+    {
+      "source": "json",
       "target": "only",
       "verb": "depends_on",
       "strength": 0.62,
@@ -2144,25 +2255,6 @@
     },
     {
       "source": "lean",
-      "target": "cache",
-      "verb": "depends_on",
-      "strength": 0.62,
-      "confidence": "INFERRED",
-      "evidence": [
-        "scripts/release_gate.py->src/testme/cli.py",
-        "src/testme/audit/__init__.py->src/testme/api.py",
-        "src/testme/emit/__init__.py->src/testme/api.py",
-        "src/testme/grounding/__init__.py->src/testme/api.py",
-        "src/testme/kernel.py->src/testme/api.py",
-        "src/testme/tir/__init__.py->src/testme/api.py",
-        "tests/test_cfront.py->src/testme/api.py",
-        "tests/test_cfront_oracle.py->src/testme/api.py",
-        "tests/test_cli.py->src/testme/cli.py",
-        "tests/test_emit.py->src/testme/api.py"
-      ]
-    },
-    {
-      "source": "lean",
       "target": "translate",
       "verb": "depends_on",
       "strength": 0.62,
@@ -2201,12 +2293,11 @@
     },
     {
       "source": "only",
-      "target": "testme",
+      "target": "audit",
       "verb": "depends_on",
       "strength": 0.62,
       "confidence": "INFERRED",
       "evidence": [
-        "src/testme/api.py->src/testme/badge.py",
         "src/testme/api.py->src/testme/kernel.py",
         "src/testme/audit/__init__.py->src/testme/api.py",
         "src/testme/cfront/__init__.py->src/testme/api.py",
@@ -2215,17 +2306,17 @@
         "src/testme/propose/__init__.py->src/testme/api.py",
         "src/testme/tir/__init__.py->src/testme/api.py",
         "tests/test_cfront_oracle.py->src/testme/api.py",
-        "tests/test_cfront_oracle.py->src/testme/kernel.py"
+        "tests/test_cfront_oracle.py->src/testme/kernel.py",
+        "tests/test_resolve.py->src/testme/kernel.py"
       ]
     },
     {
       "source": "only",
-      "target": "when",
+      "target": "axiom",
       "verb": "depends_on",
       "strength": 0.62,
       "confidence": "INFERRED",
       "evidence": [
-        "src/testme/api.py->src/testme/badge.py",
         "src/testme/api.py->src/testme/kernel.py",
         "src/testme/audit/__init__.py->src/testme/api.py",
         "src/testme/cfront/__init__.py->src/testme/api.py",
@@ -2234,7 +2325,236 @@
         "src/testme/propose/__init__.py->src/testme/api.py",
         "src/testme/tir/__init__.py->src/testme/api.py",
         "tests/test_cfront_oracle.py->src/testme/api.py",
-        "tests/test_cfront_oracle.py->src/testme/kernel.py"
+        "tests/test_cfront_oracle.py->src/testme/kernel.py",
+        "tests/test_resolve.py->src/testme/kernel.py"
+      ]
+    },
+    {
+      "source": "only",
+      "target": "axioms",
+      "verb": "depends_on",
+      "strength": 0.62,
+      "confidence": "INFERRED",
+      "evidence": [
+        "src/testme/api.py->src/testme/kernel.py",
+        "src/testme/audit/__init__.py->src/testme/api.py",
+        "src/testme/cfront/__init__.py->src/testme/api.py",
+        "src/testme/emit/__init__.py->src/testme/api.py",
+        "src/testme/kernel.py->src/testme/api.py",
+        "src/testme/propose/__init__.py->src/testme/api.py",
+        "src/testme/tir/__init__.py->src/testme/api.py",
+        "tests/test_cfront_oracle.py->src/testme/api.py",
+        "tests/test_cfront_oracle.py->src/testme/kernel.py",
+        "tests/test_resolve.py->src/testme/kernel.py"
+      ]
+    },
+    {
+      "source": "only",
+      "target": "every",
+      "verb": "depends_on",
+      "strength": 0.62,
+      "confidence": "INFERRED",
+      "evidence": [
+        "src/testme/api.py->src/testme/kernel.py",
+        "src/testme/audit/__init__.py->src/testme/api.py",
+        "src/testme/cfront/__init__.py->src/testme/api.py",
+        "src/testme/emit/__init__.py->src/testme/api.py",
+        "src/testme/kernel.py->src/testme/api.py",
+        "src/testme/propose/__init__.py->src/testme/api.py",
+        "src/testme/tir/__init__.py->src/testme/api.py",
+        "tests/test_cfront_oracle.py->src/testme/api.py",
+        "tests/test_cfront_oracle.py->src/testme/kernel.py",
+        "tests/test_resolve.py->src/testme/kernel.py"
+      ]
+    },
+    {
+      "source": "only",
+      "target": "file",
+      "verb": "depends_on",
+      "strength": 0.62,
+      "confidence": "INFERRED",
+      "evidence": [
+        "src/testme/api.py->src/testme/kernel.py",
+        "src/testme/audit/__init__.py->src/testme/api.py",
+        "src/testme/cfront/__init__.py->src/testme/api.py",
+        "src/testme/emit/__init__.py->src/testme/api.py",
+        "src/testme/kernel.py->src/testme/api.py",
+        "src/testme/propose/__init__.py->src/testme/api.py",
+        "src/testme/tir/__init__.py->src/testme/api.py",
+        "tests/test_cfront_oracle.py->src/testme/api.py",
+        "tests/test_cfront_oracle.py->src/testme/kernel.py",
+        "tests/test_resolve.py->src/testme/kernel.py"
+      ]
+    },
+    {
+      "source": "only",
+      "target": "imports",
+      "verb": "depends_on",
+      "strength": 0.62,
+      "confidence": "INFERRED",
+      "evidence": [
+        "src/testme/api.py->src/testme/kernel.py",
+        "src/testme/audit/__init__.py->src/testme/api.py",
+        "src/testme/cfront/__init__.py->src/testme/api.py",
+        "src/testme/emit/__init__.py->src/testme/api.py",
+        "src/testme/kernel.py->src/testme/api.py",
+        "src/testme/propose/__init__.py->src/testme/api.py",
+        "src/testme/tir/__init__.py->src/testme/api.py",
+        "tests/test_cfront_oracle.py->src/testme/api.py",
+        "tests/test_cfront_oracle.py->src/testme/kernel.py",
+        "tests/test_resolve.py->src/testme/kernel.py"
+      ]
+    },
+    {
+      "source": "only",
+      "target": "json",
+      "verb": "depends_on",
+      "strength": 0.62,
+      "confidence": "INFERRED",
+      "evidence": [
+        "src/testme/api.py->src/testme/kernel.py",
+        "src/testme/audit/__init__.py->src/testme/api.py",
+        "src/testme/cfront/__init__.py->src/testme/api.py",
+        "src/testme/emit/__init__.py->src/testme/api.py",
+        "src/testme/kernel.py->src/testme/api.py",
+        "src/testme/propose/__init__.py->src/testme/api.py",
+        "src/testme/tir/__init__.py->src/testme/api.py",
+        "tests/test_cfront_oracle.py->src/testme/api.py",
+        "tests/test_cfront_oracle.py->src/testme/kernel.py",
+        "tests/test_resolve.py->src/testme/kernel.py"
+      ]
+    },
+    {
+      "source": "only",
+      "target": "kernel",
+      "verb": "depends_on",
+      "strength": 0.62,
+      "confidence": "INFERRED",
+      "evidence": [
+        "src/testme/api.py->src/testme/kernel.py",
+        "src/testme/audit/__init__.py->src/testme/api.py",
+        "src/testme/cfront/__init__.py->src/testme/api.py",
+        "src/testme/emit/__init__.py->src/testme/api.py",
+        "src/testme/kernel.py->src/testme/api.py",
+        "src/testme/propose/__init__.py->src/testme/api.py",
+        "src/testme/tir/__init__.py->src/testme/api.py",
+        "tests/test_cfront_oracle.py->src/testme/api.py",
+        "tests/test_cfront_oracle.py->src/testme/kernel.py",
+        "tests/test_resolve.py->src/testme/kernel.py"
+      ]
+    },
+    {
+      "source": "only",
+      "target": "lean",
+      "verb": "depends_on",
+      "strength": 0.62,
+      "confidence": "INFERRED",
+      "evidence": [
+        "src/testme/api.py->src/testme/kernel.py",
+        "src/testme/audit/__init__.py->src/testme/api.py",
+        "src/testme/cfront/__init__.py->src/testme/api.py",
+        "src/testme/emit/__init__.py->src/testme/api.py",
+        "src/testme/kernel.py->src/testme/api.py",
+        "src/testme/propose/__init__.py->src/testme/api.py",
+        "src/testme/tir/__init__.py->src/testme/api.py",
+        "tests/test_cfront_oracle.py->src/testme/api.py",
+        "tests/test_cfront_oracle.py->src/testme/kernel.py",
+        "tests/test_resolve.py->src/testme/kernel.py"
+      ]
+    },
+    {
+      "source": "only",
+      "target": "name",
+      "verb": "depends_on",
+      "strength": 0.62,
+      "confidence": "INFERRED",
+      "evidence": [
+        "src/testme/api.py->src/testme/kernel.py",
+        "src/testme/audit/__init__.py->src/testme/api.py",
+        "src/testme/cfront/__init__.py->src/testme/api.py",
+        "src/testme/emit/__init__.py->src/testme/api.py",
+        "src/testme/kernel.py->src/testme/api.py",
+        "src/testme/propose/__init__.py->src/testme/api.py",
+        "src/testme/tir/__init__.py->src/testme/api.py",
+        "tests/test_cfront_oracle.py->src/testme/api.py",
+        "tests/test_cfront_oracle.py->src/testme/kernel.py",
+        "tests/test_resolve.py->src/testme/kernel.py"
+      ]
+    },
+    {
+      "source": "only",
+      "target": "names",
+      "verb": "depends_on",
+      "strength": 0.62,
+      "confidence": "INFERRED",
+      "evidence": [
+        "src/testme/api.py->src/testme/kernel.py",
+        "src/testme/audit/__init__.py->src/testme/api.py",
+        "src/testme/cfront/__init__.py->src/testme/api.py",
+        "src/testme/emit/__init__.py->src/testme/api.py",
+        "src/testme/kernel.py->src/testme/api.py",
+        "src/testme/propose/__init__.py->src/testme/api.py",
+        "src/testme/tir/__init__.py->src/testme/api.py",
+        "tests/test_cfront_oracle.py->src/testme/api.py",
+        "tests/test_cfront_oracle.py->src/testme/kernel.py",
+        "tests/test_resolve.py->src/testme/kernel.py"
+      ]
+    },
+    {
+      "source": "only",
+      "target": "read",
+      "verb": "depends_on",
+      "strength": 0.62,
+      "confidence": "INFERRED",
+      "evidence": [
+        "src/testme/api.py->src/testme/kernel.py",
+        "src/testme/audit/__init__.py->src/testme/api.py",
+        "src/testme/cfront/__init__.py->src/testme/api.py",
+        "src/testme/emit/__init__.py->src/testme/api.py",
+        "src/testme/kernel.py->src/testme/api.py",
+        "src/testme/propose/__init__.py->src/testme/api.py",
+        "src/testme/tir/__init__.py->src/testme/api.py",
+        "tests/test_cfront_oracle.py->src/testme/api.py",
+        "tests/test_cfront_oracle.py->src/testme/kernel.py",
+        "tests/test_resolve.py->src/testme/kernel.py"
+      ]
+    },
+    {
+      "source": "only",
+      "target": "report",
+      "verb": "depends_on",
+      "strength": 0.62,
+      "confidence": "INFERRED",
+      "evidence": [
+        "src/testme/api.py->src/testme/kernel.py",
+        "src/testme/audit/__init__.py->src/testme/api.py",
+        "src/testme/cfront/__init__.py->src/testme/api.py",
+        "src/testme/emit/__init__.py->src/testme/api.py",
+        "src/testme/kernel.py->src/testme/api.py",
+        "src/testme/propose/__init__.py->src/testme/api.py",
+        "src/testme/tir/__init__.py->src/testme/api.py",
+        "tests/test_cfront_oracle.py->src/testme/api.py",
+        "tests/test_cfront_oracle.py->src/testme/kernel.py",
+        "tests/test_resolve.py->src/testme/kernel.py"
+      ]
+    },
+    {
+      "source": "only",
+      "target": "source",
+      "verb": "depends_on",
+      "strength": 0.62,
+      "confidence": "INFERRED",
+      "evidence": [
+        "src/testme/api.py->src/testme/kernel.py",
+        "src/testme/audit/__init__.py->src/testme/api.py",
+        "src/testme/cfront/__init__.py->src/testme/api.py",
+        "src/testme/emit/__init__.py->src/testme/api.py",
+        "src/testme/kernel.py->src/testme/api.py",
+        "src/testme/propose/__init__.py->src/testme/api.py",
+        "src/testme/tir/__init__.py->src/testme/api.py",
+        "tests/test_cfront_oracle.py->src/testme/api.py",
+        "tests/test_cfront_oracle.py->src/testme/kernel.py",
+        "tests/test_resolve.py->src/testme/kernel.py"
       ]
     },
     {
@@ -2314,6 +2634,44 @@
       ]
     },
     {
+      "source": "verifies",
+      "target": "testme",
+      "verb": "depends_on",
+      "strength": 0.62,
+      "confidence": "INFERRED",
+      "evidence": [
+        "src/testme/api.py->src/testme/badge.py",
+        "src/testme/api.py->src/testme/kernel.py",
+        "tests/test_comprehensions.py->src/testme/kernel.py",
+        "tests/test_examples.py->src/testme/kernel.py",
+        "tests/test_items.py->src/testme/kernel.py",
+        "tests/test_json.py->src/testme/kernel.py",
+        "tests/test_kernel.py->src/testme/kernel.py",
+        "tests/test_loops.py->src/testme/kernel.py",
+        "tests/test_nested.py->src/testme/kernel.py",
+        "tests/test_strings.py->src/testme/kernel.py"
+      ]
+    },
+    {
+      "source": "verifies",
+      "target": "when",
+      "verb": "depends_on",
+      "strength": 0.62,
+      "confidence": "INFERRED",
+      "evidence": [
+        "src/testme/api.py->src/testme/badge.py",
+        "src/testme/api.py->src/testme/kernel.py",
+        "tests/test_comprehensions.py->src/testme/kernel.py",
+        "tests/test_examples.py->src/testme/kernel.py",
+        "tests/test_items.py->src/testme/kernel.py",
+        "tests/test_json.py->src/testme/kernel.py",
+        "tests/test_kernel.py->src/testme/kernel.py",
+        "tests/test_loops.py->src/testme/kernel.py",
+        "tests/test_nested.py->src/testme/kernel.py",
+        "tests/test_strings.py->src/testme/kernel.py"
+      ]
+    },
+    {
       "source": "verify",
       "target": "run",
       "verb": "depends_on",
@@ -2331,343 +2689,18 @@
         "tests/test_objects.py->src/testme/kernel.py",
         "tests/test_resolve.py->src/testme/kernel.py"
       ]
-    },
-    {
-      "source": "without",
-      "target": "testme",
-      "verb": "depends_on",
-      "strength": 0.62,
-      "confidence": "INFERRED",
-      "evidence": [
-        "src/testme/api.py->src/testme/badge.py",
-        "src/testme/api.py->src/testme/kernel.py",
-        "src/testme/emit/__init__.py->src/testme/api.py",
-        "src/testme/propose/__init__.py->src/testme/api.py",
-        "src/testme/tir/__init__.py->src/testme/api.py",
-        "tests/test_badge.py->src/testme/badge.py",
-        "tests/test_examples.py->src/testme/kernel.py",
-        "tests/test_grounding.py->src/testme/kernel.py",
-        "tests/test_kernel.py->src/testme/kernel.py",
-        "tests/test_plugin.py->src/testme/law.py"
-      ]
-    },
-    {
-      "source": "every",
-      "target": "testme",
-      "verb": "depends_on",
-      "strength": 0.56,
-      "confidence": "INFERRED",
-      "evidence": [
-        "scripts/release_gate.py->src/testme/cli.py",
-        "scripts/release_gate.py->src/testme/mcp/server.py",
-        "src/testme/api.py->src/testme/badge.py",
-        "src/testme/api.py->src/testme/kernel.py",
-        "src/testme/emit/__init__.py->src/testme/api.py",
-        "src/testme/kernel.py->src/testme/api.py",
-        "src/testme/mine/__init__.py->src/testme/api.py",
-        "src/testme/propose/__init__.py->src/testme/api.py",
-        "tests/test_plugin.py->src/testme/law.py"
-      ]
-    },
-    {
-      "source": "functions",
-      "target": "testme",
-      "verb": "depends_on",
-      "strength": 0.56,
-      "confidence": "INFERRED",
-      "evidence": [
-        "src/testme/api.py->src/testme/badge.py",
-        "src/testme/api.py->src/testme/kernel.py",
-        "src/testme/cfront/__init__.py->src/testme/api.py",
-        "src/testme/emit/__init__.py->src/testme/api.py",
-        "src/testme/mine/__init__.py->src/testme/api.py",
-        "src/testme/propose/__init__.py->src/testme/api.py",
-        "src/testme/tir/__init__.py->src/testme/api.py",
-        "tests/test_nested.py->src/testme/kernel.py",
-        "tests/test_objects.py->src/testme/kernel.py"
-      ]
-    },
-    {
-      "source": "functions",
-      "target": "when",
-      "verb": "depends_on",
-      "strength": 0.56,
-      "confidence": "INFERRED",
-      "evidence": [
-        "src/testme/api.py->src/testme/badge.py",
-        "src/testme/api.py->src/testme/kernel.py",
-        "src/testme/cfront/__init__.py->src/testme/api.py",
-        "src/testme/emit/__init__.py->src/testme/api.py",
-        "src/testme/mine/__init__.py->src/testme/api.py",
-        "src/testme/propose/__init__.py->src/testme/api.py",
-        "src/testme/tir/__init__.py->src/testme/api.py",
-        "tests/test_nested.py->src/testme/kernel.py",
-        "tests/test_objects.py->src/testme/kernel.py"
-      ]
-    },
-    {
-      "source": "law",
-      "target": "audit",
-      "verb": "depends_on",
-      "strength": 0.56,
-      "confidence": "INFERRED",
-      "evidence": [
-        "src/testme/api.py->src/testme/kernel.py",
-        "src/testme/emit/__init__.py->src/testme/api.py",
-        "src/testme/mine/__init__.py->src/testme/api.py",
-        "src/testme/propose/__init__.py->src/testme/api.py",
-        "src/testme/tir/__init__.py->src/testme/api.py",
-        "tests/test_examples.py->src/testme/kernel.py",
-        "tests/test_kernel.py->src/testme/kernel.py",
-        "tests/test_resolve.py->src/testme/kernel.py",
-        "tests/test_strings.py->src/testme/kernel.py"
-      ]
-    },
-    {
-      "source": "law",
-      "target": "axiom",
-      "verb": "depends_on",
-      "strength": 0.56,
-      "confidence": "INFERRED",
-      "evidence": [
-        "src/testme/api.py->src/testme/kernel.py",
-        "src/testme/emit/__init__.py->src/testme/api.py",
-        "src/testme/mine/__init__.py->src/testme/api.py",
-        "src/testme/propose/__init__.py->src/testme/api.py",
-        "src/testme/tir/__init__.py->src/testme/api.py",
-        "tests/test_examples.py->src/testme/kernel.py",
-        "tests/test_kernel.py->src/testme/kernel.py",
-        "tests/test_resolve.py->src/testme/kernel.py",
-        "tests/test_strings.py->src/testme/kernel.py"
-      ]
-    },
-    {
-      "source": "law",
-      "target": "axioms",
-      "verb": "depends_on",
-      "strength": 0.56,
-      "confidence": "INFERRED",
-      "evidence": [
-        "src/testme/api.py->src/testme/kernel.py",
-        "src/testme/emit/__init__.py->src/testme/api.py",
-        "src/testme/mine/__init__.py->src/testme/api.py",
-        "src/testme/propose/__init__.py->src/testme/api.py",
-        "src/testme/tir/__init__.py->src/testme/api.py",
-        "tests/test_examples.py->src/testme/kernel.py",
-        "tests/test_kernel.py->src/testme/kernel.py",
-        "tests/test_resolve.py->src/testme/kernel.py",
-        "tests/test_strings.py->src/testme/kernel.py"
-      ]
-    },
-    {
-      "source": "law",
-      "target": "every",
-      "verb": "depends_on",
-      "strength": 0.56,
-      "confidence": "INFERRED",
-      "evidence": [
-        "src/testme/api.py->src/testme/kernel.py",
-        "src/testme/emit/__init__.py->src/testme/api.py",
-        "src/testme/mine/__init__.py->src/testme/api.py",
-        "src/testme/propose/__init__.py->src/testme/api.py",
-        "src/testme/tir/__init__.py->src/testme/api.py",
-        "tests/test_examples.py->src/testme/kernel.py",
-        "tests/test_kernel.py->src/testme/kernel.py",
-        "tests/test_resolve.py->src/testme/kernel.py",
-        "tests/test_strings.py->src/testme/kernel.py"
-      ]
-    },
-    {
-      "source": "law",
-      "target": "file",
-      "verb": "depends_on",
-      "strength": 0.56,
-      "confidence": "INFERRED",
-      "evidence": [
-        "src/testme/api.py->src/testme/kernel.py",
-        "src/testme/emit/__init__.py->src/testme/api.py",
-        "src/testme/mine/__init__.py->src/testme/api.py",
-        "src/testme/propose/__init__.py->src/testme/api.py",
-        "src/testme/tir/__init__.py->src/testme/api.py",
-        "tests/test_examples.py->src/testme/kernel.py",
-        "tests/test_kernel.py->src/testme/kernel.py",
-        "tests/test_resolve.py->src/testme/kernel.py",
-        "tests/test_strings.py->src/testme/kernel.py"
-      ]
-    },
-    {
-      "source": "law",
-      "target": "imports",
-      "verb": "depends_on",
-      "strength": 0.56,
-      "confidence": "INFERRED",
-      "evidence": [
-        "src/testme/api.py->src/testme/kernel.py",
-        "src/testme/emit/__init__.py->src/testme/api.py",
-        "src/testme/mine/__init__.py->src/testme/api.py",
-        "src/testme/propose/__init__.py->src/testme/api.py",
-        "src/testme/tir/__init__.py->src/testme/api.py",
-        "tests/test_examples.py->src/testme/kernel.py",
-        "tests/test_kernel.py->src/testme/kernel.py",
-        "tests/test_resolve.py->src/testme/kernel.py",
-        "tests/test_strings.py->src/testme/kernel.py"
-      ]
-    },
-    {
-      "source": "law",
-      "target": "json",
-      "verb": "depends_on",
-      "strength": 0.56,
-      "confidence": "INFERRED",
-      "evidence": [
-        "src/testme/api.py->src/testme/kernel.py",
-        "src/testme/emit/__init__.py->src/testme/api.py",
-        "src/testme/mine/__init__.py->src/testme/api.py",
-        "src/testme/propose/__init__.py->src/testme/api.py",
-        "src/testme/tir/__init__.py->src/testme/api.py",
-        "tests/test_examples.py->src/testme/kernel.py",
-        "tests/test_kernel.py->src/testme/kernel.py",
-        "tests/test_resolve.py->src/testme/kernel.py",
-        "tests/test_strings.py->src/testme/kernel.py"
-      ]
-    },
-    {
-      "source": "law",
-      "target": "kernel",
-      "verb": "depends_on",
-      "strength": 0.56,
-      "confidence": "INFERRED",
-      "evidence": [
-        "src/testme/api.py->src/testme/kernel.py",
-        "src/testme/emit/__init__.py->src/testme/api.py",
-        "src/testme/mine/__init__.py->src/testme/api.py",
-        "src/testme/propose/__init__.py->src/testme/api.py",
-        "src/testme/tir/__init__.py->src/testme/api.py",
-        "tests/test_examples.py->src/testme/kernel.py",
-        "tests/test_kernel.py->src/testme/kernel.py",
-        "tests/test_resolve.py->src/testme/kernel.py",
-        "tests/test_strings.py->src/testme/kernel.py"
-      ]
-    },
-    {
-      "source": "law",
-      "target": "lean",
-      "verb": "depends_on",
-      "strength": 0.56,
-      "confidence": "INFERRED",
-      "evidence": [
-        "src/testme/api.py->src/testme/kernel.py",
-        "src/testme/emit/__init__.py->src/testme/api.py",
-        "src/testme/mine/__init__.py->src/testme/api.py",
-        "src/testme/propose/__init__.py->src/testme/api.py",
-        "src/testme/tir/__init__.py->src/testme/api.py",
-        "tests/test_examples.py->src/testme/kernel.py",
-        "tests/test_kernel.py->src/testme/kernel.py",
-        "tests/test_resolve.py->src/testme/kernel.py",
-        "tests/test_strings.py->src/testme/kernel.py"
-      ]
-    },
-    {
-      "source": "law",
-      "target": "name",
-      "verb": "depends_on",
-      "strength": 0.56,
-      "confidence": "INFERRED",
-      "evidence": [
-        "src/testme/api.py->src/testme/kernel.py",
-        "src/testme/emit/__init__.py->src/testme/api.py",
-        "src/testme/mine/__init__.py->src/testme/api.py",
-        "src/testme/propose/__init__.py->src/testme/api.py",
-        "src/testme/tir/__init__.py->src/testme/api.py",
-        "tests/test_examples.py->src/testme/kernel.py",
-        "tests/test_kernel.py->src/testme/kernel.py",
-        "tests/test_resolve.py->src/testme/kernel.py",
-        "tests/test_strings.py->src/testme/kernel.py"
-      ]
-    },
-    {
-      "source": "law",
-      "target": "only",
-      "verb": "depends_on",
-      "strength": 0.56,
-      "confidence": "INFERRED",
-      "evidence": [
-        "src/testme/api.py->src/testme/kernel.py",
-        "src/testme/emit/__init__.py->src/testme/api.py",
-        "src/testme/mine/__init__.py->src/testme/api.py",
-        "src/testme/propose/__init__.py->src/testme/api.py",
-        "src/testme/tir/__init__.py->src/testme/api.py",
-        "tests/test_examples.py->src/testme/kernel.py",
-        "tests/test_kernel.py->src/testme/kernel.py",
-        "tests/test_resolve.py->src/testme/kernel.py",
-        "tests/test_strings.py->src/testme/kernel.py"
-      ]
-    },
-    {
-      "source": "law",
-      "target": "read",
-      "verb": "depends_on",
-      "strength": 0.56,
-      "confidence": "INFERRED",
-      "evidence": [
-        "src/testme/api.py->src/testme/kernel.py",
-        "src/testme/emit/__init__.py->src/testme/api.py",
-        "src/testme/mine/__init__.py->src/testme/api.py",
-        "src/testme/propose/__init__.py->src/testme/api.py",
-        "src/testme/tir/__init__.py->src/testme/api.py",
-        "tests/test_examples.py->src/testme/kernel.py",
-        "tests/test_kernel.py->src/testme/kernel.py",
-        "tests/test_resolve.py->src/testme/kernel.py",
-        "tests/test_strings.py->src/testme/kernel.py"
-      ]
-    },
-    {
-      "source": "law",
-      "target": "report",
-      "verb": "depends_on",
-      "strength": 0.56,
-      "confidence": "INFERRED",
-      "evidence": [
-        "src/testme/api.py->src/testme/kernel.py",
-        "src/testme/emit/__init__.py->src/testme/api.py",
-        "src/testme/mine/__init__.py->src/testme/api.py",
-        "src/testme/propose/__init__.py->src/testme/api.py",
-        "src/testme/tir/__init__.py->src/testme/api.py",
-        "tests/test_examples.py->src/testme/kernel.py",
-        "tests/test_kernel.py->src/testme/kernel.py",
-        "tests/test_resolve.py->src/testme/kernel.py",
-        "tests/test_strings.py->src/testme/kernel.py"
-      ]
-    },
-    {
-      "source": "law",
-      "target": "source",
-      "verb": "depends_on",
-      "strength": 0.56,
-      "confidence": "INFERRED",
-      "evidence": [
-        "src/testme/api.py->src/testme/kernel.py",
-        "src/testme/emit/__init__.py->src/testme/api.py",
-        "src/testme/mine/__init__.py->src/testme/api.py",
-        "src/testme/propose/__init__.py->src/testme/api.py",
-        "src/testme/tir/__init__.py->src/testme/api.py",
-        "tests/test_examples.py->src/testme/kernel.py",
-        "tests/test_kernel.py->src/testme/kernel.py",
-        "tests/test_resolve.py->src/testme/kernel.py",
-        "tests/test_strings.py->src/testme/kernel.py"
-      ]
     }
   ],
   "dialectic": [
     "Thesis: `audit` centralizes 7 files; Antithesis: `axiom` pulls 6 files with 5 shared (Jaccard 0.62); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
     "Thesis: `audit` centralizes 7 files; Antithesis: `axioms` pulls 6 files with 5 shared (Jaccard 0.62); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
-    "Thesis: `audit` centralizes 7 files; Antithesis: `cache` pulls 6 files with 3 shared (Jaccard 0.30); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
     "Thesis: `audit` centralizes 7 files; Antithesis: `lean` pulls 14 files with 5 shared (Jaccard 0.31); Synthesis: should they merge, split by layer, or keep `depends_on` explicit?",
     "Thesis: `axiom` centralizes 6 files; Antithesis: `axioms` pulls 6 files with 5 shared (Jaccard 0.71); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
-    "Thesis: `axiom` centralizes 6 files; Antithesis: `only` pulls 11 files with 4 shared (Jaccard 0.31); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
     "Thesis: `axiom` centralizes 6 files; Antithesis: `proof` pulls 6 files with 3 shared (Jaccard 0.33); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
     "Thesis: `axiom` centralizes 6 files; Antithesis: `source` pulls 11 files with 4 shared (Jaccard 0.31); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
-    "Thesis: `axioms` centralizes 6 files; Antithesis: `only` pulls 11 files with 5 shared (Jaccard 0.42); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
-    "Thesis: `axioms` centralizes 6 files; Antithesis: `proof` pulls 6 files with 3 shared (Jaccard 0.33); Synthesis: should they merge, split by layer, or keep `bridges` explicit?"
+    "Thesis: `axioms` centralizes 6 files; Antithesis: `names` pulls 6 files with 3 shared (Jaccard 0.33); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
+    "Thesis: `axioms` centralizes 6 files; Antithesis: `only` pulls 13 files with 5 shared (Jaccard 0.36); Synthesis: should they merge, split by layer, or keep `depends_on` explicit?",
+    "Thesis: `axioms` centralizes 6 files; Antithesis: `proof` pulls 6 files with 3 shared (Jaccard 0.33); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
+    "Thesis: `axioms` centralizes 6 files; Antithesis: `reject` pulls 7 files with 3 shared (Jaccard 0.30); Synthesis: should they merge, split by layer, or keep `bridges` explicit?"
   ]
 }

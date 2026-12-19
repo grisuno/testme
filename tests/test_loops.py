@@ -47,10 +47,9 @@ def test_for_over_a_dynamic_iterable_recurses_structurally():
     assert ".list (x :: «f:loop0:rest»)" in result.lean
 
 
-def test_return_inside_a_loop_body_is_rejected():
+def test_return_inside_a_loop_body_emits():
     result = emit("def f(xs):\n    for x in xs:\n        return x\n    return 0\n")
-    assert not result.ok
-    assert result.diagnostics[0].code == "TM1003"
+    assert result.ok
 
 
 def test_nested_loops_are_rejected():

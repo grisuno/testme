@@ -1,6 +1,6 @@
 # src/testme: kernel
 
-src/testme: kernel groups 14 files (py) around KernelResult, to_json, exit_code, find_lake, lean_project_dir. Run generated Lean through the kernel and audit the axioms it used.
+src/testme: kernel groups 15 files (py) around KernelResult, to_json, exit_code, find_lake, lean_project_dir. Run generated Lean through the kernel and audit the axioms it used.
 
 ```mermaid
 graph LR
@@ -9,17 +9,18 @@ graph LR
     tests -- "calls into" --> src
 ```
 
-## src (2.1)
+## src (1.1)
 
 src groups 1 files (py) around KernelResult, to_json, exit_code, find_lake, lean_project_dir. Run generated Lean through the kernel and audit the axioms it used.
 
-## tests (2.2)
+## tests (1.2)
 
-tests groups 13 files (py) around test_suma_append_verifies, test_sum_empty_verifies, test_buggy_suma_fails_the_law_without_weakening_it, test_total_loop_verifies, test_sum_all_dynamic_loop_verifies. The MVP of PLAN.md M3: the example laws really verify.
+tests groups 14 files (py) around test_multi_generator_list_comp_verifies, test_dict_comp_verifies, test_set_comp_verifies, test_suma_append_verifies, test_sum_empty_verifies. Comprehension expressions over the modeled values, checked by the kernel.
 
 **Files**:
 
 - src/testme/kernel.py
+- tests/test_comprehensions.py
 - tests/test_examples.py
 - tests/test_exceptions.py
 - tests/test_floats.py

@@ -11,15 +11,15 @@ graph LR
     tests -- "calls into" --> src
 ```
 
-## examples (1.1)
+## examples (2.1)
 
 examples groups 1 files (py).
 
-## src (1.2)
+## src (2.2)
 
 src groups 9 files (py) around TestmeError, __init__, to_json, Location, to_json. translate_c: Parse pure C source into the same TIR as Python, or reject it.
 
-## tests (1.3)
+## tests (2.3)
 
 tests groups 4 files (py) around test_footer_line_is_english_without_emoji, test_footer_block_is_anchored, test_ensure_footer_appends_when_missing, test_ensure_footer_is_idempotent, test_ensure_footer_wraps_plain_line. Tests for the C front end and the Lean emitter.
 

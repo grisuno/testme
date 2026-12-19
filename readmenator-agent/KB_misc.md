@@ -91,38 +91,41 @@
   - `_float` (function, line 94) `def _float(value)`
   - `_name` (function, line 100) `def _name(name)`
   - `_prefix_name` (function, line 104) `def _prefix_name(tir, name)`
-  - `_method_dispatch` (function, line 114) `def _method_dispatch(tir, target, name, args)`
-  - `_is_call` (function, line 137) `def _is_call(node)`
-  - `_expr` (function, line 141) `def _expr(node, tir)`
-  - `_builtin` (function, line 275) `def _builtin(node, tir)`
-  - `_has_call` (function, line 286) `def _has_call(node)`
-  - `_call` (function, line 297) `def _call(node, tir)`
-  - `_call_plain` (function, line 308) `def _call_plain(node, tir)`
-  - `_rewrite_calls` (function, line 355) `def _rewrite_calls(node, counter, bindings, strict)`
-  - `_outcome_expr` (function, line 387) `def _outcome_expr(node, tir)`
-  - `_references` (function, line 397) `def _references(body)`
-  - `_stmts` (function, line 414) `def _stmts(body, tir, cont, owner, loops, bound, brk, cont_loop)`
-  - `_lean_string` (function, line 666) `def _lean_string(text)`
-  - `_exception_message` (function, line 677) `def _exception_message(node)`
-  - `_has_early_exit` (function, line 684) `def _has_early_exit(body)`
-  - `_handlers` (function, line 702) `def _handlers(handlers, tir, rest)`
-  - `_returns` (function, line 728) `def _returns(body)`
-  - `_literal_falsy` (function, line 749) `def _literal_falsy(expr)`
-  - `_exit_may_suppress` (function, line 757) `def _exit_may_suppress(tir, context)`
-  - `_try_writes` (function, line 774) `def _try_writes(body, writes)`
-  - `_loop_writes` (function, line 789) `def _loop_writes(body, writes)`
-  - `_unroll` (function, line 816) `def _unroll(node)`
-  - `_function` (function, line 834) `def _function(fn, tir)`
-  - `law_ident` (function, line 845) `def law_ident(name)`
-  - `_law_def` (function, line 849) `def _law_def(ident, kind, arity, expr, params, context)`
-  - `_proof_block` (function, line 858) `def _proof_block(proof)`
-  - `emit_law` (function, line 863) `def emit_law(law)`
-  - `_call_dependencies` (function, line 947) `def _call_dependencies(function)`
-  - `_order_functions` (function, line 963) `def _order_functions(functions)`
-  - `emit_module` (function, line 986) `def emit_module(tir)`
+  - `_method_dispatch` (function, line 122) `def _method_dispatch(tir, target, name, args)`
+  - `_is_call` (function, line 158) `def _is_call(node)`
+  - `_expr` (function, line 162) `def _expr(node, tir)`
+  - `_comprehension` (function, line 303) `def _comprehension(node, tir)`
+  - `_isinstance` (function, line 360) `def _isinstance(target, classes, tir)`
+  - `_builtin` (function, line 392) `def _builtin(node, tir)`
+  - `_has_call` (function, line 410) `def _has_call(node)`
+  - `_call` (function, line 421) `def _call(node, tir)`
+  - `_call_plain` (function, line 435) `def _call_plain(node, tir)`
+  - `_rewrite_calls` (function, line 503) `def _rewrite_calls(node, counter, bindings, strict)`
+  - `_outcome_expr` (function, line 535) `def _outcome_expr(node, tir)`
+  - `_references` (function, line 545) `def _references(body)`
+  - `_stmts` (function, line 562) `def _stmts(body, tir, cont, owner, loops, bound, brk, cont_loop)`
+  - `_lean_string` (function, line 854) `def _lean_string(text)`
+  - `_exception_message` (function, line 865) `def _exception_message(node)`
+  - `_has_early_exit` (function, line 872) `def _has_early_exit(body)`
+  - `_handlers` (function, line 890) `def _handlers(handlers, tir, rest)`
+  - `_returns` (function, line 916) `def _returns(body)`
+  - `_literal_falsy` (function, line 937) `def _literal_falsy(expr)`
+  - `_exit_may_suppress` (function, line 945) `def _exit_may_suppress(tir, context)`
+  - `_try_writes` (function, line 962) `def _try_writes(body, writes)`
+  - `_loop_writes` (function, line 977) `def _loop_writes(body, writes)`
+  - `_unroll` (function, line 1003) `def _unroll(node)`
+  - `_function` (function, line 1021) `def _function(fn, tir)`
+  - `law_ident` (function, line 1032) `def law_ident(name)`
+  - `_law_def` (function, line 1036) `def _law_def(ident, kind, arity, expr, params, context)`
+  - `_proof_block` (function, line 1045) `def _proof_block(proof)`
+  - `emit_law` (function, line 1050) `def emit_law(law)`
+  - `_call_dependencies` (function, line 1136) `def _call_dependencies(function)`
+  - `_order_functions` (function, line 1152) `def _order_functions(functions)`
+  - `emit_module` (function, line 1175) `def emit_module(tir)`
   - `__init__` (method, line 46) `def __init__(self, message, hint)`
   - `to_json` (method, line 58) `def to_json(self)`
-  - `walk` (function, line 400) `def walk(node)`
+  - `build` (function, line 311) `def build(index)`
+  - `walk` (function, line 548) `def walk(node)`
 - Depends on: `src/testme/api.py`
 
 ## src/testme/grounding/__init__.py
@@ -190,40 +193,40 @@
 - Layer: testing
 - Language: py
 - Symbols:
-  - `_Unsupported` (class, line 26) `class _Unsupported(Exception)`
-  - `_location` (function, line 171) `def _location(filename, node)`
-  - `_diagnostic` (function, line 179) `def _diagnostic(filename, node, code, message, hint)`
-  - `_dedupe` (function, line 183) `def _dedupe(diagnostics)`
-  - `_is_law_decorator` (function, line 194) `def _is_law_decorator(node)`
-  - `_check_function` (function, line 202) `def _check_function(node, defined, filename, methods)`
-  - `_check_local_imports` (function, line 289) `def _check_local_imports(node, filename)`
-  - `_check_local_mutation` (function, line 320) `def _check_local_mutation(node, filename)`
-  - `_check_call` (function, line 380) `def _check_call(node, defined, local_names, filename, methods)`
-  - `_expr` (function, line 430) `def _expr(node)`
-  - `_statement` (function, line 555) `def _statement(node)`
-  - `_handler` (function, line 698) `def _handler(node)`
-  - `_rename_loads` (function, line 727) `def _rename_loads(node, old, new)`
-  - `_HoistFirstListComp` (class, line 742) `class _HoistFirstListComp(NodeTransformer)`
-  - `_hoist_comprehensions` (function, line 800) `def _hoist_comprehensions(statements, counter)`
-  - `_is_static_default` (function, line 820) `def _is_static_default(node)`
-  - `_InjectDefaults` (class, line 831) `class _InjectDefaults(NodeTransformer)`
-  - `_function` (function, line 858) `def _function(node)`
-  - `_rewrite_builtins` (function, line 873) `def _rewrite_builtins(node, names)`
-  - `translate_expression` (function, line 895) `def translate_expression(source)`
-  - `_pairs` (function, line 938) `def _pairs(node)`
-  - `_argument_names` (function, line 944) `def _argument_names(function)`
-  - `_stored_names` (function, line 949) `def _stored_names(node)`
-  - `_hoist_nested_functions` (function, line 957) `def _hoist_nested_functions(root, filename, taken)`
-  - `translate_source` (function, line 1077) `def translate_source(source, module, filename)`
-  - `_Rename` (class, line 730) `class _Rename(NodeTransformer)`
-  - `__init__` (method, line 749) `def __init__(self, counter)`
-  - `visit_If` (method, line 753) `def visit_If(self, node)`
-  - `visit_For` (method, line 756) `def visit_For(self, node)`
-  - `visit_While` (method, line 759) `def visit_While(self, node)`
-  - `visit_ListComp` (method, line 762) `def visit_ListComp(self, node)`
-  - `__init__` (method, line 834) `def __init__(self, defaults, arity)`
-  - `visit_Call` (method, line 838) `def visit_Call(self, node)`
-  - `visit` (function, line 979) `def visit(parent, prefix, ancestors)`
-  - `visit_Name` (method, line 731) `def visit_Name(self, name)`
-  - `visit_ListComp` (method, line 736) `def visit_ListComp(self, comp)`
+  - `_Unsupported` (class, line 28) `class _Unsupported(Exception)`
+  - `_location` (function, line 172) `def _location(filename, node)`
+  - `_diagnostic` (function, line 180) `def _diagnostic(filename, node, code, message, hint)`
+  - `_dedupe` (function, line 184) `def _dedupe(diagnostics)`
+  - `_is_law_decorator` (function, line 195) `def _is_law_decorator(node)`
+  - `_check_function` (function, line 203) `def _check_function(node, defined, filename, methods)`
+  - `_check_local_imports` (function, line 303) `def _check_local_imports(node, filename, defined)`
+  - `_check_local_mutation` (function, line 349) `def _check_local_mutation(node, filename)`
+  - `_check_call` (function, line 409) `def _check_call(node, defined, local_names, filename, methods)`
+  - `_expr` (function, line 459) `def _expr(node)`
+  - `_statement` (function, line 610) `def _statement(node)`
+  - `_handler` (function, line 760) `def _handler(node)`
+  - `_rename_loads` (function, line 789) `def _rename_loads(node, old, new)`
+  - `_HoistFirstListComp` (class, line 804) `class _HoistFirstListComp(NodeTransformer)`
+  - `_hoist_comprehensions` (function, line 862) `def _hoist_comprehensions(statements, counter)`
+  - `_is_static_default` (function, line 882) `def _is_static_default(node)`
+  - `_InjectDefaults` (class, line 893) `class _InjectDefaults(NodeTransformer)`
+  - `_function` (function, line 920) `def _function(node)`
+  - `_rewrite_builtins` (function, line 935) `def _rewrite_builtins(node, names)`
+  - `translate_expression` (function, line 957) `def translate_expression(source)`
+  - `_pairs` (function, line 1000) `def _pairs(node)`
+  - `_argument_names` (function, line 1006) `def _argument_names(function)`
+  - `_stored_names` (function, line 1011) `def _stored_names(node)`
+  - `_hoist_nested_functions` (function, line 1019) `def _hoist_nested_functions(root, filename, taken)`
+  - `translate_source` (function, line 1179) `def translate_source(source, module, filename)`
+  - `_Rename` (class, line 792) `class _Rename(NodeTransformer)`
+  - `__init__` (method, line 811) `def __init__(self, counter)`
+  - `visit_If` (method, line 815) `def visit_If(self, node)`
+  - `visit_For` (method, line 818) `def visit_For(self, node)`
+  - `visit_While` (method, line 821) `def visit_While(self, node)`
+  - `visit_ListComp` (method, line 824) `def visit_ListComp(self, node)`
+  - `__init__` (method, line 896) `def __init__(self, defaults, arity)`
+  - `visit_Call` (method, line 900) `def visit_Call(self, node)`
+  - `visit` (function, line 1041) `def visit(parent, prefix, ancestors)`
+  - `visit_Name` (method, line 793) `def visit_Name(self, name)`
+  - `visit_ListComp` (method, line 798) `def visit_ListComp(self, comp)`
 - Depends on: `src/testme/api.py`

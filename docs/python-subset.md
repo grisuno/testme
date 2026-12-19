@@ -60,7 +60,10 @@ hint}`); nothing is silently ignored.
   `RecursionError`, `AttributeError`, `Exception`), `raise` of those types, item reads and
   assignment (`xs[i]`, `d[k]`, `xs[i] = v`, `d[k] = v`) on a single local name,
   and local imports whose names are never used.
-- Nested `def`s declared directly in a function body with no capture: each
+- Nested `def`s declared directly in a function body: a capture of immutable
+  enclosing locals (parameters or single-assignment names) is lambda-lifted
+  into an extra leading parameter, and no capture at all is hoisted as-is.
+  Reassigned captures are rejected. Each
   one is hoisted to `<parent>__<name>` and may call itself, its siblings or
   module functions, never a local of an enclosing function.
 - `if`/`elif`/`else`, `while`, `for` over modeled iterables, `break`,

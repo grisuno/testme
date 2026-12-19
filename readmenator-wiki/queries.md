@@ -4,7 +4,7 @@ Log each answered question here so the wiki compounds. Format: question, answer,
 
 ## Suggested
 
-### Q: What does kernel.py depend on, and what depends on it? (16 connections)
+### Q: What does kernel.py depend on, and what depends on it? (17 connections)
 
 - Status: unanswered
 
@@ -16,7 +16,7 @@ Log each answered question here so the wiki compounds. Format: question, answer,
 
 - Status: unanswered
 
-### Q: How are the 14 files in 'src/testme: __init__' related to each other?
+### Q: How are the 15 files in 'src/testme: kernel' related to each other?
 
 - Status: unanswered
 

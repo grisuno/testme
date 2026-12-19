@@ -22,29 +22,29 @@ Pages: [SYMBOLS.md](SYMBOLS.md), [SYMBOLS_p2.md](SYMBOLS_p2.md)
 | `TestmeError` | class | `src/testme/api.py:41` | `class TestmeError(Exception)` |
 | `TranslationResult` | class | `src/testme/api.py:139` | `class TranslationResult` |
 | `VerifyResult` | class | `src/testme/api.py:157` | `class VerifyResult` |
-| `_Cache` | class | `src/testme/api.py:538` | `class _Cache` |
+| `_Cache` | class | `src/testme/api.py:525` | `class _Cache` |
 | `__init__` | method | `src/testme/api.py:42` | `def __init__(self, code, message, hint)` |
 | `_law_closure` | function | `src/testme/api.py:265` | `def _law_closure(text, law, origin)` |
 | `_law_roots` | function | `src/testme/api.py:252` | `def _law_roots(law)` |
-| `_set_emitter` | function | `src/testme/api.py:581` | `def _set_emitter(emitter)` |
-| `check_axioms` | function | `src/testme/api.py:501` | `def check_axioms(lean_src, filename)` |
-| `emit` | function | `src/testme/api.py:586` | `def emit(value)` |
-| `export` | function | `src/testme/api.py:593` | `def export(name)` |
+| `_set_emitter` | function | `src/testme/api.py:568` | `def _set_emitter(emitter)` |
+| `check_axioms` | function | `src/testme/api.py:488` | `def check_axioms(lean_src, filename)` |
+| `emit` | function | `src/testme/api.py:573` | `def emit(value)` |
+| `export` | function | `src/testme/api.py:580` | `def export(name)` |
 | `find` | function | `src/testme/api.py:181` | `def find(name)` |
 | `format` | method | `src/testme/api.py:173` | `def format(self)` |
-| `ground` | function | `src/testme/api.py:528` | `def ground(builtin, n, seed)` |
-| `help` | function | `src/testme/api.py:679` | `def help(topic)` |
-| `invalidate` | method | `src/testme/api.py:549` | `def invalidate(self)` |
-| `kernel_axioms` | function | `src/testme/api.py:521` | `def kernel_axioms(lean_src)` |
-| `key` | method | `src/testme/api.py:558` | `def key(self)` |
+| `ground` | function | `src/testme/api.py:515` | `def ground(builtin, n, seed)` |
+| `help` | function | `src/testme/api.py:666` | `def help(topic)` |
+| `invalidate` | method | `src/testme/api.py:536` | `def invalidate(self)` |
+| `kernel_axioms` | function | `src/testme/api.py:508` | `def kernel_axioms(lean_src)` |
+| `key` | method | `src/testme/api.py:545` | `def key(self)` |
 | `lean_toolchain` | function | `src/testme/api.py:180` | `def lean_toolchain()` |
-| `mark_tested` | function | `src/testme/api.py:601` | `def mark_tested(project_path)` |
-| `mine` | function | `src/testme/api.py:514` | `def mine(target)` |
+| `mark_tested` | function | `src/testme/api.py:588` | `def mark_tested(project_path)` |
+| `mine` | function | `src/testme/api.py:501` | `def mine(target)` |
 | `project_dir` | function | `src/testme/api.py:188` | `def project_dir()` |
-| `propose` | function | `src/testme/api.py:507` | `def propose(path)` |
-| `report` | function | `src/testme/api.py:608` | `def report(receipt)` |
-| `root` | method | `src/testme/api.py:539` | `def root(self)` |
-| `stats` | method | `src/testme/api.py:542` | `def stats(self)` |
+| `propose` | function | `src/testme/api.py:494` | `def propose(path)` |
+| `report` | function | `src/testme/api.py:595` | `def report(receipt)` |
+| `root` | method | `src/testme/api.py:526` | `def root(self)` |
+| `stats` | method | `src/testme/api.py:529` | `def stats(self)` |
 | `to_json` | method | `src/testme/api.py:48` | `def to_json(self)` |
 | `to_json` | method | `src/testme/api.py:61` | `def to_json(self)` |
 | `to_json` | method | `src/testme/api.py:72` | `def to_json(self)` |
@@ -55,7 +55,7 @@ Pages: [SYMBOLS.md](SYMBOLS.md), [SYMBOLS_p2.md](SYMBOLS_p2.md)
 | `to_json` | method | `src/testme/api.py:164` | `def to_json(self)` |
 | `translate` | function | `src/testme/api.py:218` | `def translate(source, module)` |
 | `translate_c` | function | `src/testme/api.py:235` | `def translate_c(source, module)` |
-| `verify` | function | `src/testme/api.py:373` | `def verify(law)` |
+| `verify` | function | `src/testme/api.py:360` | `def verify(law)` |
 | `AxiomReport` | class | `src/testme/audit/__init__.py:52` | `class AxiomReport` |
 | `audit_axioms` | function | `src/testme/audit/__init__.py:67` | `def audit_axioms(axioms)` |
 | `audit_lean_source` | function | `src/testme/audit/__init__.py:81` | `def audit_lean_source(source, filename)` |
@@ -137,43 +137,46 @@ Pages: [SYMBOLS.md](SYMBOLS.md), [SYMBOLS_p2.md](SYMBOLS_p2.md)
 | `EmitResult` | class | `src/testme/emit/__init__.py:53` | `class EmitResult` |
 | `_Unsupported` | class | `src/testme/emit/__init__.py:45` | `class _Unsupported(Exception)` |
 | `__init__` | method | `src/testme/emit/__init__.py:46` | `def __init__(self, message, hint)` |
-| `_builtin` | function | `src/testme/emit/__init__.py:275` | `def _builtin(node, tir)` |
-| `_call` | function | `src/testme/emit/__init__.py:297` | `def _call(node, tir)` |
-| `_call_dependencies` | function | `src/testme/emit/__init__.py:947` | `def _call_dependencies(function)` |
-| `_call_plain` | function | `src/testme/emit/__init__.py:308` | `def _call_plain(node, tir)` |
+| `_builtin` | function | `src/testme/emit/__init__.py:392` | `def _builtin(node, tir)` |
+| `_call` | function | `src/testme/emit/__init__.py:421` | `def _call(node, tir)` |
+| `_call_dependencies` | function | `src/testme/emit/__init__.py:1136` | `def _call_dependencies(function)` |
+| `_call_plain` | function | `src/testme/emit/__init__.py:435` | `def _call_plain(node, tir)` |
 | `_char` | function | `src/testme/emit/__init__.py:66` | `def _char(c)` |
 | `_chars` | function | `src/testme/emit/__init__.py:84` | `def _chars(text)` |
-| `_exception_message` | function | `src/testme/emit/__init__.py:677` | `def _exception_message(node)` |
-| `_exit_may_suppress` | function | `src/testme/emit/__init__.py:757` | `def _exit_may_suppress(tir, context)` |
-| `_expr` | function | `src/testme/emit/__init__.py:141` | `def _expr(node, tir)` |
+| `_comprehension` | function | `src/testme/emit/__init__.py:303` | `def _comprehension(node, tir)` |
+| `_exception_message` | function | `src/testme/emit/__init__.py:865` | `def _exception_message(node)` |
+| `_exit_may_suppress` | function | `src/testme/emit/__init__.py:945` | `def _exit_may_suppress(tir, context)` |
+| `_expr` | function | `src/testme/emit/__init__.py:162` | `def _expr(node, tir)` |
 | `_float` | function | `src/testme/emit/__init__.py:94` | `def _float(value)` |
-| `_function` | function | `src/testme/emit/__init__.py:834` | `def _function(fn, tir)` |
-| `_handlers` | function | `src/testme/emit/__init__.py:702` | `def _handlers(handlers, tir, rest)` |
-| `_has_call` | function | `src/testme/emit/__init__.py:286` | `def _has_call(node)` |
-| `_has_early_exit` | function | `src/testme/emit/__init__.py:684` | `def _has_early_exit(body)` |
+| `_function` | function | `src/testme/emit/__init__.py:1021` | `def _function(fn, tir)` |
+| `_handlers` | function | `src/testme/emit/__init__.py:890` | `def _handlers(handlers, tir, rest)` |
+| `_has_call` | function | `src/testme/emit/__init__.py:410` | `def _has_call(node)` |
+| `_has_early_exit` | function | `src/testme/emit/__init__.py:872` | `def _has_early_exit(body)` |
 | `_int` | function | `src/testme/emit/__init__.py:90` | `def _int(text)` |
-| `_is_call` | function | `src/testme/emit/__init__.py:137` | `def _is_call(node)` |
-| `_law_def` | function | `src/testme/emit/__init__.py:849` | `def _law_def(ident, kind, arity, expr, params, context)` |
-| `_lean_string` | function | `src/testme/emit/__init__.py:666` | `def _lean_string(text)` |
-| `_literal_falsy` | function | `src/testme/emit/__init__.py:749` | `def _literal_falsy(expr)` |
-| `_loop_writes` | function | `src/testme/emit/__init__.py:789` | `def _loop_writes(body, writes)` |
-| `_method_dispatch` | function | `src/testme/emit/__init__.py:114` | `def _method_dispatch(tir, target, name, args)` |
+| `_is_call` | function | `src/testme/emit/__init__.py:158` | `def _is_call(node)` |
+| `_isinstance` | function | `src/testme/emit/__init__.py:360` | `def _isinstance(target, classes, tir)` |
+| `_law_def` | function | `src/testme/emit/__init__.py:1036` | `def _law_def(ident, kind, arity, expr, params, context)` |
+| `_lean_string` | function | `src/testme/emit/__init__.py:854` | `def _lean_string(text)` |
+| `_literal_falsy` | function | `src/testme/emit/__init__.py:937` | `def _literal_falsy(expr)` |
+| `_loop_writes` | function | `src/testme/emit/__init__.py:977` | `def _loop_writes(body, writes)` |
+| `_method_dispatch` | function | `src/testme/emit/__init__.py:122` | `def _method_dispatch(tir, target, name, args)` |
 | `_name` | function | `src/testme/emit/__init__.py:100` | `def _name(name)` |
-| `_order_functions` | function | `src/testme/emit/__init__.py:963` | `def _order_functions(functions)` |
-| `_outcome_expr` | function | `src/testme/emit/__init__.py:387` | `def _outcome_expr(node, tir)` |
+| `_order_functions` | function | `src/testme/emit/__init__.py:1152` | `def _order_functions(functions)` |
+| `_outcome_expr` | function | `src/testme/emit/__init__.py:535` | `def _outcome_expr(node, tir)` |
 | `_prefix_name` | function | `src/testme/emit/__init__.py:104` | `def _prefix_name(tir, name)` |
-| `_proof_block` | function | `src/testme/emit/__init__.py:858` | `def _proof_block(proof)` |
-| `_references` | function | `src/testme/emit/__init__.py:397` | `def _references(body)` |
-| `_returns` | function | `src/testme/emit/__init__.py:728` | `def _returns(body)` |
-| `_rewrite_calls` | function | `src/testme/emit/__init__.py:355` | `def _rewrite_calls(node, counter, bindings, strict)` |
-| `_stmts` | function | `src/testme/emit/__init__.py:414` | `def _stmts(body, tir, cont, owner, loops, bound, brk, cont_loop)` |
-| `_try_writes` | function | `src/testme/emit/__init__.py:774` | `def _try_writes(body, writes)` |
-| `_unroll` | function | `src/testme/emit/__init__.py:816` | `def _unroll(node)` |
-| `emit_law` | function | `src/testme/emit/__init__.py:863` | `def emit_law(law)` |
-| `emit_module` | function | `src/testme/emit/__init__.py:986` | `def emit_module(tir)` |
-| `law_ident` | function | `src/testme/emit/__init__.py:845` | `def law_ident(name)` |
+| `_proof_block` | function | `src/testme/emit/__init__.py:1045` | `def _proof_block(proof)` |
+| `_references` | function | `src/testme/emit/__init__.py:545` | `def _references(body)` |
+| `_returns` | function | `src/testme/emit/__init__.py:916` | `def _returns(body)` |
+| `_rewrite_calls` | function | `src/testme/emit/__init__.py:503` | `def _rewrite_calls(node, counter, bindings, strict)` |
+| `_stmts` | function | `src/testme/emit/__init__.py:562` | `def _stmts(body, tir, cont, owner, loops, bound, brk, cont_loop)` |
+| `_try_writes` | function | `src/testme/emit/__init__.py:962` | `def _try_writes(body, writes)` |
+| `_unroll` | function | `src/testme/emit/__init__.py:1003` | `def _unroll(node)` |
+| `build` | function | `src/testme/emit/__init__.py:311` | `def build(index)` |
+| `emit_law` | function | `src/testme/emit/__init__.py:1050` | `def emit_law(law)` |
+| `emit_module` | function | `src/testme/emit/__init__.py:1175` | `def emit_module(tir)` |
+| `law_ident` | function | `src/testme/emit/__init__.py:1032` | `def law_ident(name)` |
 | `to_json` | method | `src/testme/emit/__init__.py:58` | `def to_json(self)` |
-| `walk` | function | `src/testme/emit/__init__.py:400` | `def walk(node)` |
+| `walk` | function | `src/testme/emit/__init__.py:548` | `def walk(node)` |
 | `GroundingReport` | class | `src/testme/grounding/__init__.py:18` | `class GroundingReport` |
 | `LeanEvaluator` | class | `src/testme/grounding/__init__.py:170` | `class LeanEvaluator` |
 | `__call__` | method | `src/testme/grounding/__init__.py:174` | `def __call__(self, inputs)` |
@@ -252,15 +255,28 @@ Pages: [SYMBOLS.md](SYMBOLS.md), [SYMBOLS_p2.md](SYMBOLS_p2.md)
 | `to_json` | method | `src/testme/propose/__init__.py:33` | `def to_json(self)` |
 | `to_json` | method | `src/testme/propose/__init__.py:52` | `def to_json(self)` |
 | `ImportedName` | class | `src/testme/resolve.py:22` | `class ImportedName` |
-| `_closure_order` | function | `src/testme/resolve.py:143` | `def _closure_order(name, table)` |
-| `_definitions` | function | `src/testme/resolve.py:139` | `def _definitions(tree)` |
+| `_ModuleState` | class | `src/testme/resolve.py:193` | `class _ModuleState` |
+| `_closure_order` | function | `src/testme/resolve.py:173` | `def _closure_order(name, table)` |
+| `_definitions` | function | `src/testme/resolve.py:169` | `def _definitions(tree)` |
+| `_external_roots` | function | `src/testme/resolve.py:118` | `def _external_roots()` |
+| `_module_state` | function | `src/testme/resolve.py:203` | `def _module_state(path)` |
 | `_package_parts` | function | `src/testme/resolve.py:36` | `def _package_parts(origin)` |
 | `absolute_module` | function | `src/testme/resolve.py:46` | `def absolute_module(module, level, origin)` |
-| `find_module` | function | `src/testme/resolve.py:118` | `def find_module(dotted, origin)` |
-| `function_source` | function | `src/testme/resolve.py:162` | `def function_source(path, name)` |
+| `chunk` | function | `src/testme/resolve.py:258` | `def chunk(path, node, current)` |
+| `closure_sources` | function | `src/testme/resolve.py:232` | `def closure_sources(origin, seeds)` |
+| `find_module` | function | `src/testme/resolve.py:148` | `def find_module(dotted, origin)` |
+| `function_source` | function | `src/testme/resolve.py:365` | `def function_source(path, name)` |
 | `import_table` | function | `src/testme/resolve.py:69` | `def import_table(tree, origin)` |
+| `is_project_module` | function | `src/testme/resolve.py:130` | `def is_project_module(path)` |
+| `loaded` | function | `src/testme/resolve.py:261` | `def loaded(node)` |
+| `local_imports` | function | `src/testme/resolve.py:307` | `def local_imports(node, module_path)` |
 | `search_roots` | function | `src/testme/resolve.py:97` | `def search_roots(origin)` |
-| `visit` | function | `src/testme/resolve.py:148` | `def visit(current)` |
+| `state` | function | `src/testme/resolve.py:253` | `def state(path)` |
+| `visit` | function | `src/testme/resolve.py:178` | `def visit(current)` |
+| `visit` | function | `src/testme/resolve.py:337` | `def visit(module_path, name)` |
+| `visit_dependency` | function | `src/testme/resolve.py:323` | `def visit_dependency(module_path, dependency, locals_table)` |
+| `visit_import` | function | `src/testme/resolve.py:295` | `def visit_import(module_path, local)` |
+| `walk` | function | `src/testme/resolve.py:266` | `def walk(current)` |
 | `RunResult` | class | `src/testme/sandbox.py:119` | `class RunResult` |
 | `_decode` | function | `src/testme/sandbox.py:221` | `def _decode(data)` |
 | `_environment` | function | `src/testme/sandbox.py:193` | `def _environment(home)` |
@@ -270,80 +286,80 @@ Pages: [SYMBOLS.md](SYMBOLS.md), [SYMBOLS_p2.md](SYMBOLS_p2.md)
 | `preflight` | function | `src/testme/sandbox.py:140` | `def preflight(code)` |
 | `run_code` | function | `src/testme/sandbox.py:229` | `def run_code(code)` |
 | `to_json` | method | `src/testme/sandbox.py:128` | `def to_json(self)` |
-| `_HoistFirstListComp` | class | `src/testme/tir/__init__.py:742` | `class _HoistFirstListComp(NodeTransformer)` |
-| `_InjectDefaults` | class | `src/testme/tir/__init__.py:831` | `class _InjectDefaults(NodeTransformer)` |
-| `_Rename` | class | `src/testme/tir/__init__.py:730` | `class _Rename(NodeTransformer)` |
-| `_Unsupported` | class | `src/testme/tir/__init__.py:26` | `class _Unsupported(Exception)` |
-| `__init__` | method | `src/testme/tir/__init__.py:749` | `def __init__(self, counter)` |
-| `__init__` | method | `src/testme/tir/__init__.py:834` | `def __init__(self, defaults, arity)` |
-| `_argument_names` | function | `src/testme/tir/__init__.py:944` | `def _argument_names(function)` |
-| `_check_call` | function | `src/testme/tir/__init__.py:380` | `def _check_call(node, defined, local_names, filename, methods)` |
-| `_check_function` | function | `src/testme/tir/__init__.py:202` | `def _check_function(node, defined, filename, methods)` |
-| `_check_local_imports` | function | `src/testme/tir/__init__.py:289` | `def _check_local_imports(node, filename)` |
-| `_check_local_mutation` | function | `src/testme/tir/__init__.py:320` | `def _check_local_mutation(node, filename)` |
-| `_dedupe` | function | `src/testme/tir/__init__.py:183` | `def _dedupe(diagnostics)` |
-| `_diagnostic` | function | `src/testme/tir/__init__.py:179` | `def _diagnostic(filename, node, code, message, hint)` |
-| `_expr` | function | `src/testme/tir/__init__.py:430` | `def _expr(node)` |
-| `_function` | function | `src/testme/tir/__init__.py:858` | `def _function(node)` |
-| `_handler` | function | `src/testme/tir/__init__.py:698` | `def _handler(node)` |
-| `_hoist_comprehensions` | function | `src/testme/tir/__init__.py:800` | `def _hoist_comprehensions(statements, counter)` |
-| `_hoist_nested_functions` | function | `src/testme/tir/__init__.py:957` | `def _hoist_nested_functions(root, filename, taken)` |
-| `_is_law_decorator` | function | `src/testme/tir/__init__.py:194` | `def _is_law_decorator(node)` |
-| `_is_static_default` | function | `src/testme/tir/__init__.py:820` | `def _is_static_default(node)` |
-| `_location` | function | `src/testme/tir/__init__.py:171` | `def _location(filename, node)` |
-| `_pairs` | function | `src/testme/tir/__init__.py:938` | `def _pairs(node)` |
-| `_rename_loads` | function | `src/testme/tir/__init__.py:727` | `def _rename_loads(node, old, new)` |
-| `_rewrite_builtins` | function | `src/testme/tir/__init__.py:873` | `def _rewrite_builtins(node, names)` |
-| `_statement` | function | `src/testme/tir/__init__.py:555` | `def _statement(node)` |
-| `_stored_names` | function | `src/testme/tir/__init__.py:949` | `def _stored_names(node)` |
-| `translate_expression` | function | `src/testme/tir/__init__.py:895` | `def translate_expression(source)` |
-| `translate_source` | function | `src/testme/tir/__init__.py:1077` | `def translate_source(source, module, filename)` |
-| `visit` | function | `src/testme/tir/__init__.py:979` | `def visit(parent, prefix, ancestors)` |
-| `visit_Call` | method | `src/testme/tir/__init__.py:838` | `def visit_Call(self, node)` |
-| `visit_For` | method | `src/testme/tir/__init__.py:756` | `def visit_For(self, node)` |
-| `visit_If` | method | `src/testme/tir/__init__.py:753` | `def visit_If(self, node)` |
-| `visit_ListComp` | method | `src/testme/tir/__init__.py:736` | `def visit_ListComp(self, comp)` |
-| `visit_ListComp` | method | `src/testme/tir/__init__.py:762` | `def visit_ListComp(self, node)` |
-| `visit_Name` | method | `src/testme/tir/__init__.py:731` | `def visit_Name(self, name)` |
-| `visit_While` | method | `src/testme/tir/__init__.py:759` | `def visit_While(self, node)` |
+| `_HoistFirstListComp` | class | `src/testme/tir/__init__.py:804` | `class _HoistFirstListComp(NodeTransformer)` |
+| `_InjectDefaults` | class | `src/testme/tir/__init__.py:893` | `class _InjectDefaults(NodeTransformer)` |
+| `_Rename` | class | `src/testme/tir/__init__.py:792` | `class _Rename(NodeTransformer)` |
+| `_Unsupported` | class | `src/testme/tir/__init__.py:28` | `class _Unsupported(Exception)` |
+| `__init__` | method | `src/testme/tir/__init__.py:811` | `def __init__(self, counter)` |
+| `__init__` | method | `src/testme/tir/__init__.py:896` | `def __init__(self, defaults, arity)` |
+| `_argument_names` | function | `src/testme/tir/__init__.py:1006` | `def _argument_names(function)` |
+| `_check_call` | function | `src/testme/tir/__init__.py:409` | `def _check_call(node, defined, local_names, filename, methods)` |
+| `_check_function` | function | `src/testme/tir/__init__.py:203` | `def _check_function(node, defined, filename, methods)` |
+| `_check_local_imports` | function | `src/testme/tir/__init__.py:303` | `def _check_local_imports(node, filename, defined)` |
+| `_check_local_mutation` | function | `src/testme/tir/__init__.py:349` | `def _check_local_mutation(node, filename)` |
+| `_dedupe` | function | `src/testme/tir/__init__.py:184` | `def _dedupe(diagnostics)` |
+| `_diagnostic` | function | `src/testme/tir/__init__.py:180` | `def _diagnostic(filename, node, code, message, hint)` |
+| `_expr` | function | `src/testme/tir/__init__.py:459` | `def _expr(node)` |
+| `_function` | function | `src/testme/tir/__init__.py:920` | `def _function(node)` |
+| `_handler` | function | `src/testme/tir/__init__.py:760` | `def _handler(node)` |
+| `_hoist_comprehensions` | function | `src/testme/tir/__init__.py:862` | `def _hoist_comprehensions(statements, counter)` |
+| `_hoist_nested_functions` | function | `src/testme/tir/__init__.py:1019` | `def _hoist_nested_functions(root, filename, taken)` |
+| `_is_law_decorator` | function | `src/testme/tir/__init__.py:195` | `def _is_law_decorator(node)` |
+| `_is_static_default` | function | `src/testme/tir/__init__.py:882` | `def _is_static_default(node)` |
+| `_location` | function | `src/testme/tir/__init__.py:172` | `def _location(filename, node)` |
+| `_pairs` | function | `src/testme/tir/__init__.py:1000` | `def _pairs(node)` |
+| `_rename_loads` | function | `src/testme/tir/__init__.py:789` | `def _rename_loads(node, old, new)` |
+| `_rewrite_builtins` | function | `src/testme/tir/__init__.py:935` | `def _rewrite_builtins(node, names)` |
+| `_statement` | function | `src/testme/tir/__init__.py:610` | `def _statement(node)` |
+| `_stored_names` | function | `src/testme/tir/__init__.py:1011` | `def _stored_names(node)` |
+| `translate_expression` | function | `src/testme/tir/__init__.py:957` | `def translate_expression(source)` |
+| `translate_source` | function | `src/testme/tir/__init__.py:1179` | `def translate_source(source, module, filename)` |
+| `visit` | function | `src/testme/tir/__init__.py:1041` | `def visit(parent, prefix, ancestors)` |
+| `visit_Call` | method | `src/testme/tir/__init__.py:900` | `def visit_Call(self, node)` |
+| `visit_For` | method | `src/testme/tir/__init__.py:818` | `def visit_For(self, node)` |
+| `visit_If` | method | `src/testme/tir/__init__.py:815` | `def visit_If(self, node)` |
+| `visit_ListComp` | method | `src/testme/tir/__init__.py:798` | `def visit_ListComp(self, comp)` |
+| `visit_ListComp` | method | `src/testme/tir/__init__.py:824` | `def visit_ListComp(self, node)` |
+| `visit_Name` | method | `src/testme/tir/__init__.py:793` | `def visit_Name(self, name)` |
+| `visit_While` | method | `src/testme/tir/__init__.py:821` | `def visit_While(self, node)` |
 | `test_attribute_assignment_translates` | function | `tests/test_api.py:242` | `def test_attribute_assignment_translates()` |
-| `test_cache_stats` | function | `tests/test_api.py:108` | `def test_cache_stats(tmp_path, monkeypatch)` |
-| `test_check_axioms` | function | `tests/test_api.py:103` | `def test_check_axioms()` |
+| `test_cache_stats` | function | `tests/test_api.py:111` | `def test_cache_stats(tmp_path, monkeypatch)` |
+| `test_check_axioms` | function | `tests/test_api.py:106` | `def test_check_axioms()` |
+| `test_class_level_names_translate` | function | `tests/test_api.py:47` | `def test_class_level_names_translate()` |
 | `test_class_with_only_pass_translates` | function | `tests/test_api.py:41` | `def test_class_with_only_pass_translates()` |
-| `test_comprehension_target_does_not_leak` | function | `tests/test_api.py:141` | `def test_comprehension_target_does_not_leak()` |
+| `test_comprehension_target_does_not_leak` | function | `tests/test_api.py:144` | `def test_comprehension_target_does_not_leak()` |
 | `test_explicit_argument_wins_over_the_default` | function | `tests/test_api.py:169` | `def test_explicit_argument_wins_over_the_default()` |
-| `test_help_topics` | function | `tests/test_api.py:117` | `def test_help_topics()` |
+| `test_help_topics` | function | `tests/test_api.py:120` | `def test_help_topics()` |
 | `test_hoist_nested_function` | function | `tests/test_api.py:259` | `def test_hoist_nested_function()` |
 | `test_local_import_unused_is_dropped` | function | `tests/test_api.py:213` | `def test_local_import_unused_is_dropped()` |
 | `test_local_import_used_is_rejected` | function | `tests/test_api.py:218` | `def test_local_import_used_is_rejected()` |
-| `test_receipt_shape_matches_schema_contract` | function | `tests/test_api.py:82` | `def test_receipt_shape_matches_schema_contract()` |
-| `test_reject_class_level_names` | function | `tests/test_api.py:47` | `def test_reject_class_level_names()` |
-| `test_reject_conditional_nested_function` | function | `tests/test_api.py:281` | `def test_reject_conditional_nested_function()` |
+| `test_multi_generator_comprehension_translates` | function | `tests/test_api.py:151` | `def test_multi_generator_comprehension_translates()` |
+| `test_nested_function_capture_is_lifted` | function | `tests/test_api.py:273` | `def test_nested_function_capture_is_lifted()` |
+| `test_nested_function_capture_of_reassigned_local_translates` | function | `tests/test_api.py:282` | `def test_nested_function_capture_of_reassigned_local_translates()` |
+| `test_receipt_shape_matches_schema_contract` | function | `tests/test_api.py:85` | `def test_receipt_shape_matches_schema_contract()` |
+| `test_reject_conditional_nested_function` | function | `tests/test_api.py:289` | `def test_reject_conditional_nested_function()` |
 | `test_reject_foreign_import` | function | `tests/test_api.py:29` | `def test_reject_foreign_import()` |
 | `test_reject_fstring_conversion` | function | `tests/test_api.py:207` | `def test_reject_fstring_conversion()` |
 | `test_reject_fstring_format_spec` | function | `tests/test_api.py:201` | `def test_reject_fstring_format_spec()` |
 | `test_reject_impure_builtin` | function | `tests/test_api.py:22` | `def test_reject_impure_builtin()` |
 | `test_reject_item_mutation_of_an_aliased_container` | function | `tests/test_api.py:253` | `def test_reject_item_mutation_of_an_aliased_container()` |
 | `test_reject_keyword_only_default` | function | `tests/test_api.py:181` | `def test_reject_keyword_only_default()` |
-| `test_reject_multi_generator_comprehension` | function | `tests/test_api.py:148` | `def test_reject_multi_generator_comprehension()` |
-| `test_reject_multi_generator_expression` | function | `tests/test_api.py:154` | `def test_reject_multi_generator_expression()` |
-| `test_reject_nested_function_capture` | function | `tests/test_api.py:273` | `def test_reject_nested_function_capture()` |
 | `test_reject_nested_item_mutation` | function | `tests/test_api.py:35` | `def test_reject_nested_item_mutation()` |
 | `test_reject_non_literal_default` | function | `tests/test_api.py:175` | `def test_reject_non_literal_default()` |
-| `test_reject_syntax_error` | function | `tests/test_api.py:52` | `def test_reject_syntax_error()` |
-| `test_reject_unknown_callable` | function | `tests/test_api.py:58` | `def test_reject_unknown_callable()` |
+| `test_reject_syntax_error` | function | `tests/test_api.py:55` | `def test_reject_syntax_error()` |
+| `test_reject_unknown_callable` | function | `tests/test_api.py:61` | `def test_reject_unknown_callable()` |
 | `test_translate_fills_default_arguments` | function | `tests/test_api.py:159` | `def test_translate_fills_default_arguments()` |
 | `test_translate_from_path` | function | `tests/test_api.py:14` | `def test_translate_from_path(tmp_path)` |
 | `test_translate_fstring_concatenates_parts` | function | `tests/test_api.py:187` | `def test_translate_fstring_concatenates_parts()` |
 | `test_translate_generator_expression_materializes` | function | `tests/test_api.py:224` | `def test_translate_generator_expression_materializes()` |
 | `test_translate_item_assignment` | function | `tests/test_api.py:231` | `def test_translate_item_assignment()` |
-| `test_translate_list_comprehension_hoists_to_a_loop` | function | `tests/test_api.py:128` | `def test_translate_list_comprehension_hoists_to_a_loop()` |
-| `test_translate_list_comprehension_with_a_filter` | function | `tests/test_api.py:136` | `def test_translate_list_comprehension_with_a_filter()` |
+| `test_translate_list_comprehension_hoists_to_a_loop` | function | `tests/test_api.py:131` | `def test_translate_list_comprehension_hoists_to_a_loop()` |
+| `test_translate_list_comprehension_with_a_filter` | function | `tests/test_api.py:139` | `def test_translate_list_comprehension_with_a_filter()` |
 | `test_translate_pure_function` | function | `tests/test_api.py:5` | `def test_translate_pure_function()` |
-| `test_verify_accepts_source_text` | function | `tests/test_api.py:64` | `def test_verify_accepts_source_text()` |
-| `test_verify_is_structured_and_deterministic` | function | `tests/test_api.py:71` | `def test_verify_is_structured_and_deterministic()` |
-| `test_verify_rejects_vacuous_requires` | function | `tests/test_api.py:123` | `def test_verify_rejects_vacuous_requires()` |
-| `test_verify_reports_missing_proof` | function | `tests/test_api.py:98` | `def test_verify_reports_missing_proof()` |
+| `test_verify_accepts_source_text` | function | `tests/test_api.py:67` | `def test_verify_accepts_source_text()` |
+| `test_verify_is_structured_and_deterministic` | function | `tests/test_api.py:74` | `def test_verify_is_structured_and_deterministic()` |
+| `test_verify_rejects_vacuous_requires` | function | `tests/test_api.py:126` | `def test_verify_rejects_vacuous_requires()` |
+| `test_verify_reports_missing_proof` | function | `tests/test_api.py:101` | `def test_verify_reports_missing_proof()` |
 | `test_allowed_axioms` | function | `tests/test_audit.py:4` | `def test_allowed_axioms()` |
 | `test_forbidden_axiom` | function | `tests/test_audit.py:10` | `def test_forbidden_axiom()` |
 | `test_lean_source_clean` | function | `tests/test_audit.py:25` | `def test_lean_source_clean()` |
@@ -362,10 +378,10 @@ Pages: [SYMBOLS.md](SYMBOLS.md), [SYMBOLS_p2.md](SYMBOLS_p2.md)
 | `test_c_translation_rejects_pointers_arithmetic` | function | `tests/test_cfront.py:44` | `def test_c_translation_rejects_pointers_arithmetic()` |
 | `test_c_translation_rejects_structs` | function | `tests/test_cfront.py:51` | `def test_c_translation_rejects_structs()` |
 | `test_clamp_lowers_identically` | function | `tests/test_cfront.py:70` | `def test_clamp_lowers_identically()` |
+| `test_emit_accepts_loops_with_returns` | function | `tests/test_cfront.py:99` | `def test_emit_accepts_loops_with_returns()` |
 | `test_emit_floats` | function | `tests/test_cfront.py:92` | `def test_emit_floats()` |
-| `test_emit_rejects_loops_for_now` | function | `tests/test_cfront.py:99` | `def test_emit_rejects_loops_for_now()` |
 | `test_has_at_lowers_identically` | function | `tests/test_cfront.py:77` | `def test_has_at_lowers_identically()` |
-| `test_prefix_separates_the_two_sides` | function | `tests/test_cfront.py:107` | `def test_prefix_separates_the_two_sides()` |
+| `test_prefix_separates_the_two_sides` | function | `tests/test_cfront.py:106` | `def test_prefix_separates_the_two_sides()` |
 | `test_python_division_is_floor` | function | `tests/test_cfront.py:63` | `def test_python_division_is_floor()` |
 | `test_wide_unsigned_is_typed_and_wrapped` | function | `tests/test_cfront.py:84` | `def test_wide_unsigned_is_typed_and_wrapped()` |
 | `clang_outputs` | function | `tests/test_cfront_oracle.py:47` | `def clang_outputs(tmp_path, source, name, inputs, cast, fmt)` |
@@ -391,6 +407,9 @@ Pages: [SYMBOLS.md](SYMBOLS.md), [SYMBOLS_p2.md](SYMBOLS_p2.md)
 | `test_translate_rejected` | function | `tests/test_cli.py:26` | `def test_translate_rejected(tmp_path, capsys)` |
 | `test_verify_prints_receipt` | function | `tests/test_cli.py:33` | `def test_verify_prints_receipt(capsys)` |
 | `test_version` | function | `tests/test_cli.py:6` | `def test_version(capsys)` |
+| `test_dict_comp_verifies` | function | `tests/test_comprehensions.py:28` | `def test_dict_comp_verifies()` |
+| `test_multi_generator_list_comp_verifies` | function | `tests/test_comprehensions.py:20` | `def test_multi_generator_list_comp_verifies()` |
+| `test_set_comp_verifies` | function | `tests/test_comprehensions.py:36` | `def test_set_comp_verifies()` |
 | `test_cache_key_changes_with_proof` | function | `tests/test_determinism.py:26` | `def test_cache_key_changes_with_proof()` |
 | `test_cache_key_is_stable` | function | `tests/test_determinism.py:15` | `def test_cache_key_is_stable()` |
 | `test_canonical_json_rejects_nan` | function | `tests/test_determinism.py:8` | `def test_canonical_json_rejects_nan()` |
@@ -436,11 +455,16 @@ Pages: [SYMBOLS.md](SYMBOLS.md), [SYMBOLS_p2.md](SYMBOLS_p2.md)
 | `test_ground_with_reference_model` | function | `tests/test_grounding.py:27` | `def test_ground_with_reference_model()` |
 | `test_ground_without_lean_is_explicit` | function | `tests/test_grounding.py:21` | `def test_ground_without_lean_is_explicit()` |
 | `test_grounding_scale_acceptance` | function | `tests/test_grounding.py:69` | `def test_grounding_scale_acceptance()` |
+| `test_dict_get_with_default_verifies` | function | `tests/test_items.py:63` | `def test_dict_get_with_default_verifies()` |
+| `test_dict_get_without_default_verifies` | function | `tests/test_items.py:72` | `def test_dict_get_without_default_verifies()` |
 | `test_dict_item_update_verifies` | function | `tests/test_items.py:28` | `def test_dict_item_update_verifies()` |
 | `test_dict_membership_verifies` | function | `tests/test_items.py:46` | `def test_dict_membership_verifies()` |
 | `test_list_item_update_verifies` | function | `tests/test_items.py:20` | `def test_list_item_update_verifies()` |
 | `test_module_constant_verifies` | function | `tests/test_items.py:55` | `def test_module_constant_verifies()` |
 | `test_tuple_membership_verifies` | function | `tests/test_items.py:37` | `def test_tuple_membership_verifies()` |
+| `test_tuple_swap_verifies` | function | `tests/test_items.py:96` | `def test_tuple_swap_verifies()` |
+| `test_tuple_unpacking_from_call_verifies` | function | `tests/test_items.py:80` | `def test_tuple_unpacking_from_call_verifies()` |
+| `test_tuple_unpacking_from_list_verifies` | function | `tests/test_items.py:88` | `def test_tuple_unpacking_from_list_verifies()` |
 | `test_json_dict_verifies` | function | `tests/test_json.py:64` | `def test_json_dict_verifies()` |
 | `test_json_dumps_float_verifies` | function | `tests/test_json.py:132` | `def test_json_dumps_float_verifies()` |
 | `test_json_list_verifies` | function | `tests/test_json.py:55` | `def test_json_list_verifies()` |
@@ -472,29 +496,5 @@ Pages: [SYMBOLS.md](SYMBOLS.md), [SYMBOLS_p2.md](SYMBOLS_p2.md)
 | `test_strict_recheck_rejects_implicit_binders` | function | `tests/test_kernel.py:161` | `def test_strict_recheck_rejects_implicit_binders()` |
 | `test_verify_end_to_end` | function | `tests/test_kernel.py:58` | `def test_verify_end_to_end()` |
 | `test_verify_rejects_unknown_predicate_without_guessing` | function | `tests/test_kernel.py:83` | `def test_verify_rejects_unknown_predicate_without_guessing()` |
-| `test_verify_reports_a_failed_law` | function | `tests/test_kernel.py:65` | `def test_verify_reports_a_failed_law()` |
-| `_lake` | function | `tests/test_lean_build.py:12` | `def _lake()` |
-| `test_lean_library_builds` | function | `tests/test_lean_build.py:21` | `def test_lean_library_builds()` |
-| `emit` | function | `tests/test_loops.py:19` | `def emit(source)` |
-| `test_append_break_and_continue_verify_with_the_kernel` | function | `tests/test_loops.py:151` | `def test_append_break_and_continue_verify_with_the_kernel()` |
-| `test_append_in_an_expression_is_rejected` | function | `tests/test_loops.py:144` | `def test_append_in_an_expression_is_rejected()` |
-| `test_append_is_a_local_rebinding` | function | `tests/test_loops.py:120` | `def test_append_is_a_local_rebinding()` |
-| `test_append_on_an_aliased_list_is_rejected` | function | `tests/test_loops.py:132` | `def test_append_on_an_aliased_list_is_rejected()` |
-| `test_append_while_iterating_the_same_list_is_rejected` | function | `tests/test_loops.py:138` | `def test_append_while_iterating_the_same_list_is_rejected()` |
-| `test_break_exits_the_for_with_its_state` | function | `tests/test_loops.py:109` | `def test_break_exits_the_for_with_its_state()` |
-| `test_break_exits_the_while_with_its_state` | function | `tests/test_loops.py:97` | `def test_break_exits_the_while_with_its_state()` |
-| `test_break_in_an_unrolled_loop_skips_later_iterations` | function | `tests/test_loops.py:115` | `def test_break_in_an_unrolled_loop_skips_later_iterations()` |
-| `test_continue_reenters_the_while_test` | function | `tests/test_loops.py:103` | `def test_continue_reenters_the_while_test()` |
-| `test_for_else_is_rejected` | function | `tests/test_loops.py:68` | `def test_for_else_is_rejected()` |
-| `test_for_over_a_dynamic_iterable_recurses_structurally` | function | `tests/test_loops.py:43` | `def test_for_over_a_dynamic_iterable_recurses_structurally()` |
-| `test_for_over_a_list_literal_unrolls` | function | `tests/test_loops.py:25` | `def test_for_over_a_list_literal_unrolls()` |
-| `test_for_over_a_tuple_literal_unrolls` | function | `tests/test_loops.py:31` | `def test_for_over_a_tuple_literal_unrolls()` |
-| `test_for_over_range_unrolls` | function | `tests/test_loops.py:37` | `def test_for_over_range_unrolls()` |
-| `test_list_comprehension_verifies_with_the_kernel` | function | `tests/test_loops.py:173` | `def test_list_comprehension_verifies_with_the_kernel()` |
-| `test_nested_loops_are_rejected` | function | `tests/test_loops.py:56` | `def test_nested_loops_are_rejected()` |
-| `test_range_over_the_unroll_cap_is_rejected` | function | `tests/test_loops.py:62` | `def test_range_over_the_unroll_cap_is_rejected()` |
-| `test_return_inside_a_loop_body_is_rejected` | function | `tests/test_loops.py:50` | `def test_return_inside_a_loop_body_is_rejected()` |
-| `test_while_else_is_rejected` | function | `tests/test_loops.py:90` | `def test_while_else_is_rejected()` |
-| `test_while_emits_a_fuel_recursor` | function | `tests/test_loops.py:76` | `def test_while_emits_a_fuel_recursor()` |
 
 Next: [SYMBOLS_p2.md](SYMBOLS_p2.md)
